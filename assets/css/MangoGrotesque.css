@@ -1,0 +1,233 @@
+/* Webfont: MangoGrotesque-Black */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-Black.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-Blackd41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-Black.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-Black.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-Black.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: normal;
+    font-weight: 900;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-BlackItalic */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-BlackItalic.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-BlackItalicd41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-BlackItalic.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-BlackItalic.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-BlackItalic.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: italic;
+    font-weight: 900;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-Bold */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-Bold.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-Boldd41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-Bold.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-Bold.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-Bold.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: normal;
+    font-weight: 700;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-BoldItalic */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-BoldItalic.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-BoldItalicd41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-BoldItalic.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-BoldItalic.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-BoldItalic.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: italic;
+    font-weight: 700;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-ExtBdIta */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-ExtBdIta.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-ExtBdItad41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-ExtBdIta.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-ExtBdIta.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-ExtBdIta.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: italic;
+    font-weight: 800;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-ExtLtIta */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-ExtLtIta.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-ExtLtItad41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-ExtLtIta.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-ExtLtIta.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-ExtLtIta.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: italic;
+    font-weight: 200;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-ExtraBold */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-ExtraBold.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-ExtraBoldd41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-ExtraBold.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-ExtraBold.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-ExtraBold.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: normal;
+    font-weight: 800;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-ExtraLight */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-ExtraLight.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-ExtraLightd41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-ExtraLight.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-ExtraLight.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-ExtraLight.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: normal;
+    font-weight: 200;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-Italic */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-Italic.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-Italicd41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-Italic.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-Italic.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-Italic.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: italic;
+    font-weight: 400;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-Light */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-Light.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-Lightd41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-Light.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-Light.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-Light.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: normal;
+    font-weight: 300;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-LightItalic */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-LightItalic.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-LightItalicd41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-LightItalic.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-LightItalic.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-LightItalic.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: italic;
+    font-weight: 300;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-Medium */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-Medium.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-Mediumd41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-Medium.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-Medium.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-Medium.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: normal;
+    font-weight: 500;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-MediumItalic */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-MediumItalic.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-MediumItalicd41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-MediumItalic.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-MediumItalic.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-MediumItalic.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: italic;
+    font-weight: 500;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-Regular */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-Regular.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-Regulard41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-Regular.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-Regular.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-Regular.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: normal;
+    font-weight: 400;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-SemiBold */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-SemiBold.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-SemiBoldd41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-SemiBold.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-SemiBold.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-SemiBold.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: normal;
+    font-weight: 600;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-SemiBoldItalic */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-SemiBoldItalic.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-SemiBoldItalicd41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-SemiBoldItalic.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-SemiBoldItalic.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-SemiBoldItalic.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: italic;
+    font-weight: 600;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-Thin */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-Thin.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-Thind41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-Thin.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-Thin.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-Thin.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: normal;
+    font-weight: 100;
+    text-rendering: optimizeLegibility;
+}
+
+/* Webfont: MangoGrotesque-ThinItalic */
+@font-face {
+    font-family: 'Mango Grotesque';
+    src: url('../fonts/MangoGrotesque-ThinItalic.html'); /* IE9 Compat Modes */
+    src: url('../fonts/MangoGrotesque-ThinItalicd41d.html?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../fonts/MangoGrotesque-ThinItalic.woff') format('woff'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-ThinItalic.woff2') format('woff2'), /* Modern Browsers */
+    url('../fonts/MangoGrotesque-ThinItalic.ttf') format('truetype'); /* Safari, Android, iOS */
+    font-style: italic;
+    font-weight: 100;
+    text-rendering: optimizeLegibility;
+}
