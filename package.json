@@ -3,9 +3,17 @@
   "version": "1.0.0",
   "description": "Adrise Marketing Agency Website",
   "scripts": {
-    "start": "serve ."
+    "dev": "node index.js",
+    "build": "next build",
+    "start": "NODE_ENV=production node index.js",
+    "vercel-build": "npm run build"
   },
   "dependencies": {
-    "serve": "^14.2.0"
+    "next": "^13.4.19",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
   }
 }
