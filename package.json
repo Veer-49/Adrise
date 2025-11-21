@@ -1,0 +1,11 @@
+{
+  "name": "adrise-website",
+  "version": "1.0.0",
+  "description": "Adrise Marketing Agency Website",
+  "scripts": {
+    "start": "serve ."
+  },
+  "dependencies": {
+    "serve": "^14.2.0"
+  }
+}
