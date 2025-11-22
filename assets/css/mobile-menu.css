@@ -7,12 +7,12 @@
         width: 85%;
         max-width: 350px;
         height: 100vh;
-        background: #fff;
-        padding: 80px 30px 30px;
+        background: #000000;
+        padding: 100px 30px 40px;
         transition: all 0.4s cubic-bezier(0.77, 0, 0.175, 1);
         z-index: 9999;
         overflow-y: auto;
-        box-shadow: -5px 0 30px rgba(0, 0, 0, 0.15);
+        box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
         display: block !important;
     }
 
@@ -21,45 +21,78 @@
     }
 
     .navbar-nav {
-        margin: 0 -30px;
-        padding: 0 30px;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        -ms-overflow-style: -ms-autohiding-scrollbar;
+        white-space: nowrap;
     }
 
     .navbar-nav .nav-item {
-        margin: 0;
-        border-bottom: 1px solid #f5f5f5;
+        margin: 0 10px 0 0;
+        border-bottom: none;
+        display: inline-block;
+        float: none;
     }
 
     .navbar-nav .nav-link {
-        padding: 15px 0;
+        padding: 15px 10px;
         font-size: 16px;
         font-weight: 500;
-        color: #333;
-        display: block;
+        color: #E70303;
+        display: inline-block;
         transition: all 0.3s ease;
+        font-family: var(--cityadsFontFamily, 'PolySans', sans-serif);
+        position: relative;
+        letter-spacing: -0.5px;
+        white-space: nowrap;
     }
 
-    .navbar-nav .nav-link:hover {
-        color: #007bff;
-        padding-left: 10px;
+    .navbar-nav .nav-link:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0;
+        height: 2px;
+        background-color: var(--cityadsPrimaryColor, #E70303);
+        transition: width 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link:focus {
+        color: #ffffff;
+        padding-left: 15px;
+    }
+    
+    .navbar-nav .nav-link:hover:before,
+    .navbar-nav .nav-link:focus:before {
+        width: 8px;
+        background-color: var(--cityadsPrimaryColor, #E70303);
     }
 
     .navbar-toggler {
         z-index: 10001;
         position: relative;
-        width: 30px;
+        width: 32px;
         height: 24px;
         padding: 0;
         border: none;
         background: transparent;
         cursor: pointer;
         outline: none;
+        transition: all 0.3s ease;
     }
 
     .toggler-menu {
         display: block;
-        width: 30px;
-        height: 24px;
+        width: 100%;
+        height: 100%;
         position: relative;
         cursor: pointer;
     }
@@ -68,27 +101,34 @@
         position: absolute;
         left: 0;
         width: 100%;
-        height: 2px;
-        background-color: #333;
-        transition: all 0.4s ease;
+        height: 2.5px;
+        background-color: var(--cityadsBlackColor, #050505);
+        transition: all 0.3s ease;
+        border-radius: 2px;
     }
 
     .toggler-menu .d-block:nth-child(1) {
         top: 0;
+        width: 24px;
     }
 
     .toggler-menu .d-block:nth-child(2) {
         top: 50%;
         transform: translateY(-50%);
         opacity: 1;
+        width: 32px;
     }
 
     .toggler-menu .d-block:nth-child(3) {
         bottom: 0;
+        width: 24px;
+        margin-left: 8px;
     }
 
     .navbar-toggler.active .d-block:nth-child(1) {
-        transform: rotate(45deg) translate(5px, 5px);
+        transform: rotate(45deg) translate(5px, 9px);
+        width: 24px;
+        background-color: var(--cityadsPrimaryColor, #E70303);
     }
 
     .navbar-toggler.active .d-block:nth-child(2) {
@@ -97,22 +137,17 @@
     }
 
     .navbar-toggler.active .d-block:nth-child(3) {
-        transform: rotate(-45deg) translate(5px, -5px);
+        transform: rotate(-45deg) translate(5px, -9px);
+        width: 24px;
+        margin-left: 0;
+        background-color: var(--cityadsPrimaryColor, #E70303);
     }
 
     .mobile-menu-visible {
         overflow: hidden;
-    }
-
-    .mobile-menu-visible::before {
-        content: '';
         position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0, 0, 0, 0.6);
-        z-index: 9998;
+        width: 100%;
+        height: 100%;
         transition: all 0.4s ease;
     }
 
