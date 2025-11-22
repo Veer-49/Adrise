@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="assets/css/PolySans.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/mobile-menu.css">
 
 <!-- Top Header -->
 <div class="top-header-area">
@@ -58,14 +59,41 @@
 <!-- End Top Header -->
 
 <!-- Navbar -->
+<style>
+    /* Custom navbar height and spacing */
+    .navbar-area {
+        padding: 0.5rem 0;
+    }
+    .navbar-brand {
+        padding: 0;
+        margin-right: 1.5rem;
+    }
+    .navbar-brand {
+        padding: 0;
+        margin-right: 1.5rem;
+        height: 100%;
+        display: flex;
+        align-items: center;
+    }
+    .navbar-brand img {
+        height: 120px; /* Increased from 60px */
+        width: auto;
+        max-height: 100%;
+        object-fit: contain;
+        transition: all 0.3s ease;
+    }
+    .navbar-nav .nav-link {
+        padding: 0.5rem 1rem;
+    }
+</style>
 <div class="navbar-area navbar-sticky" id="navbarArea">
     <div class="container">
         <nav class="navbar navbar-expand-lg">
             <a class="navbar-brand" href="index.html">
-                <img src="assets/images/logo.svg" alt="logo">
+                <img src="assets/images/logo.png" alt="AdRise Logo" width="120">
             </a>
             <a class="navbar-brand d-none" href="index.html">
-                <img src="assets/images/white-logo.svg" alt="white-logo">
+                <img src="assets/images/logo.png" alt="AdRise Logo" width="120">
             </a>
             <button class="navbar-toggler shadow-none p-0 border-0" type="button">
                 <span class="toggler-menu">
@@ -102,29 +130,6 @@
                         </a>
                     </li>
                 </ul>
-                <div class="nav-alternatives d-flex align-items-center">
-                    <div class="item position-relative">
-                        <button type="button" class="search-btn p-0 bg-transparent border-0 lh-1 transition" id="searchBtn">
-                            <i class="ri-search-2-line"></i>
-                        </button>
-                        <div class="search-box transition">
-                            <h3 class="text-uppercase">
-                                What are You Looking For?
-                            </h3>
-                            <form>
-                                <input type="text" class="form-control shadow-none rounded-0" placeholder="Search...">
-                                <button type="submit" class="p-0 bg-transparent border-0 lh-1 transition">
-                                    <i class="ri-search-2-line"></i>
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                    <div class="item">
-                        <button type="button" class="menu-btn fw-light position-relative bg-transparent border-0 lh-1 transition">
-                            Menu <i class="ri-bar-chart-horizontal-line"></i>
-                        </button>
-                    </div>
-                </div>
             </div>
             <button type="button" class="light-dark-btn d-inline-block p-0 bg-transparent border-0 lh-1" id="light-dark-btn">
                 <i class="ri-sun-line"></i>
