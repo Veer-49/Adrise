@@ -667,31 +667,351 @@
                     resizeTimer = setTimeout(updateScrollThumb, 100);
                 });
                 // Filter functionality
+                // Save original services markup so we can restore on 'All'
+                const $servicesContainer = $('#servicesContainer');
+                const originalServicesMarkup = $servicesContainer.html();
+
+                // Radio items data (title + description) - rendered with same .solution-item markup
+                const radioItems = [
+                    { title: 'Bengali radio advertising', desc: 'Bengali radio advertising connects brands with regional listeners through relatable content, strong storytelling, and daily high-reach programming.' },
+                    { title: 'English radio advertising', desc: 'English radio advertising targets urban, educated audiences with crisp messaging aired across premium shows, drive-time slots, and talk segments.' },
+                    { title: 'Gujarati radio advertising', desc: 'Gujarati radio advertising engages regional audiences through localized promotions, cultural references, and high-frequency daily broadcasts.' },
+                    { title: 'Hindi radio advertising', desc: 'Hindi radio advertising delivers massive national reach with impactful ads played across music, talk shows, and prime-time listener segments.' },
+                    { title: 'Kannada radio advertising', desc: 'Kannada radio advertising helps brands reach local listeners through cultural content, regional music shows, and community-focused storytelling.' },
+                    { title: 'Ladakhi radio advertising', desc: 'Ladakhi radio advertising offers niche regional targeting, delivering brand messages to listeners across remote Himalayan communities effectively.' },
+                    { title: 'Malayalam radio advertising', desc: 'Malayalam radio advertising connects deeply with Kerala audiences through localized scripts, cultural themes, and strong daily listenership.' },
+                    { title: 'Assamese radio advertising', desc: 'Assamese radio advertising reaches diverse listeners across Assam using regional music, news, and talk-driven radio shows for strong impact.' },
+                    { title: 'Balti radio advertising', desc: 'Balti radio advertising offers hyper-local communication to Himalayan listeners through community-driven content and regional programming.' },
+                    { title: 'Marathi radio advertising', desc: 'Marathi radio advertising ensures statewide reach with culturally relevant ads aired across popular programs, festivals, and drive-time hours.' },
+                    { title: 'Odia radio advertising', desc: 'Odia radio advertising engages local audiences with region-specific shows, cultural celebrations, and daily programming that enhances recall.' },
+                    { title: 'Punjabi radio advertising', desc: 'Punjabi radio advertising reaches energetic music-loving audiences through lively programs, talk shows, and festival-focused messaging.' },
+                    { title: 'Tamil radio advertising', desc: 'Tamil radio advertising delivers strong regional penetration using local music shows, RJ interactions, and festival-centric ad placements.' },
+                    { title: 'Telugu radio advertising', desc: 'Telugu radio advertising builds deep audience connect through cinema-driven content, cultural programs, and prime-time broadcast segments.' },
+                    { title: 'Tibetan radio advertising', desc: 'Tibetan radio advertising targets niche community audiences with culturally aligned messaging and region-specific broadcast formats.' },
+                    { title: 'Urdu radio advertising', desc: 'Urdu radio advertising appeals to listeners through poetic language, music programs, and emotionally resonant storytelling formats.' },
+                    { title: 'Radio City advertising', desc: 'Radio City advertising offers strong urban reach with catchy ad slots, celebrity RJ shows, and high listener engagement across major cities.' },
+                    { title: 'Radio Indigo advertising', desc: 'Radio Indigo advertising targets premium English-speaking youth with upbeat music-driven content and high-impact prime-time slots.' },
+                    { title: 'Radio Mango advertising', desc: 'Radio Mango advertising connects with Kerala’s youth through energetic shows, humour-driven content, and high-frequency ad placements.' },
+                    { title: 'Big FM advertising', desc: 'Big FM advertising provides mass reach through retro music formats, relatable storytelling, and strong presence across major Indian cities.' },
+                    { title: 'Radio Fever advertising', desc: 'Radio Fever advertising targets young metropolitan audiences with Bollywood-focused content, trendy music, and high-impact ad integration.' },
+                    { title: 'Redtro FM advertising', desc: 'Redtro FM advertising reaches listeners who enjoy classic hits, making it ideal for nostalgic, emotional, and recall-focused brand campaigns.' },
+                    { title: 'Radio Khushi advertising', desc: 'Radio Khushi advertising offers regional engagement through warm, feel-good programming and locally relevant messaging opportunities.' },
+                    { title: 'Vividh Bharati radio advertising', desc: 'Vividh Bharati advertising provides nationwide government-backed reach through timeless music shows and highly trusted broadcast formats.' },
+                    { title: 'Club FM advertising', desc: 'Club FM advertising targets Kerala’s youth with fun programming, contests, and high-energy shows that enhance brand recall easily.' },
+                    { title: 'Hello FM advertising', desc: 'Hello FM advertising engages listeners through humour-driven Tamil content, RJ interactions, and strong daily listener loyalty.' },
+                    { title: 'Suryan FM advertising', desc: 'Suryan FM advertising delivers statewide Tamil Nadu coverage with popular movie-based content and high prime-time listenership.' },
+                    { title: 'Magic FM advertising', desc: 'Magic FM advertising provides premium urban reach with English and retro mixes, appealing strongly to cosmopolitan listeners.' },
+                    { title: 'AIR FM advertising', desc: 'AIR FM advertising offers national credibility with diverse programming across music, news, culture, and government-backed broadcasting.' },
+                    { title: 'Top FM advertising', desc: 'Top FM advertising targets regional listeners with lively music mixes, RJ banter, and strong audience engagement throughout the day.' },
+                    { title: 'Radio Hirakhand advertising', desc: 'Radio Hirakhand advertising delivers Odia regional reach with culturally rooted programs and high local listener participation.' },
+                    { title: 'Radio Kissan advertising', desc: 'Radio Kissan advertising engages rural audiences by focusing on agriculture, community topics, and daily information-driven shows.' },
+                    { title: 'Radio Namaskar advertising', desc: 'Radio Namaskar advertising provides grassroots reach with hyper-local programs, community announcements, and social messaging formats.' },
+                    { title: 'Radio Orange advertising', desc: 'Radio Orange advertising connects with youth through lively programming, contests, and energetic content formats.' },
+                    { title: 'Ishq FM advertising', desc: 'Ishq FM advertising targets young couples and urban listeners through romantic playlists, love-themed shows, and emotional storytelling.' },
+                    { title: 'My FM advertising', desc: 'My FM advertising delivers strong regional city reach across smaller markets with highly interactive and localised programming.' },
+                    { title: 'AIR FM Rainbow advertising', desc: 'AIR FM Rainbow advertising reaches urban, youth-driven audiences with English music shows, RJs, and diverse entertainment content.' },
+                    { title: 'AIR FM Gold advertising', desc: 'AIR FM Gold advertising targets mature listeners with classic Bollywood music, news, and trusted programming formats.' },
+                    { title: 'Radio Tadka advertising', desc: 'Radio Tadka advertising connects with North Indian audiences through humour, Bollywood mixes, and daily entertainment shows.' },
+                    { title: 'Radio Nasha advertising', desc: 'Radio Nasha advertising focuses on retro Bollywood content, reaching nostalgic listeners who enjoy classic hits and iconic moments.' },
+                    { title: 'Radio Dhoom advertising', desc: 'Radio Dhoom advertising targets regional listeners with music-heavy shows, contests, and engaging RJ conversations that boost attention.' },
+                    { title: 'Radio Dhamaal advertising', desc: 'Radio Dhamaal advertising provides strong presence in smaller cities with high-energy content and affordable advertising options.' },
+                    { title: 'Radio Choklate advertising', desc: 'Radio Choklate advertising dominates Odisha’s market with fun, youth-focused content and strong festival-oriented engagement.' },
+                    { title: 'Tomato FM advertising', desc: 'Tomato FM advertising appeals to younger listeners through quirky content, relatable humour, and strong regional show formats.' },
+                    { title: 'All India Radio advertising', desc: 'All India Radio advertising ensures nationwide trust and unmatched reach through government-backed programming and diverse content.' },
+                    { title: 'Radio Mirchi advertising', desc: 'Radio Mirchi advertising offers youth-driven reach with Bollywood hits, energetic RJs, and strong brand activation opportunities.' },
+                    { title: 'Red FM advertising', desc: 'Red FM advertising stands out with bold, humorous, “Bajate Raho” content, making it ideal for high-recall and youth-focused branding.' },
+                    { title: 'Radio One advertising', desc: 'Radio One advertising targets English-speaking urban audiences with international music, premium shows, and high-quality programming.' },
+                    { title: 'Sun Network radio advertising', desc: 'Sun Network radio advertising ensures deep southern market reach with powerful Tamil, Telugu, Malayalam, and Kannada content.' },
+                    { title: 'Jagran Prakashan Network advertising', desc: 'Jagran Prakashan Network advertising offers strong Hindi belt influence with trusted regional broadcasts and mass-market reach.' },
+                    { title: 'Entertainment Network advertising', desc: 'Entertainment Network advertising provides audience engagement through popular FM brands, dynamic shows, and city-wide coverage.' },
+                    { title: 'Tadka Group advertising', desc: 'Tadka Group advertising targets Northern Indian listeners with humorous shows, regional music, and strong local cultural connect.' },
+                    { title: 'Community Radio advertising', desc: 'Community Radio advertising offers hyper-local influence by reaching villages and towns through community issues and local events.' }
+                ];
+
+                function renderRadioItems() {
+                    let html = '<div class="row justify-content-center">';
+                    radioItems.forEach(function(item, idx) {
+                        const num = (idx + 1).toString().padStart(2, '0');
+                        html += `
+                            <div class="col-lg-4 col-sm-6" data-category="radio">
+                                <div class="solution-item">
+                                    <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
+                                    <h3 class="text-uppercase">
+                                        <a href="#">${item.title}</a>
+                                    </h3>
+                                    <p>${item.desc}</p>
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="assets/images/solutions/solution2.jpg" alt="service-image">
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    $servicesContainer.html(html);
+                }
+
+                // Cinema items data
+                const cinemaItems = [
+                    { title: 'PVR Cinemas advertising', desc: 'PVR Cinemas advertising offers premium big-screen visibility with dynamic on-screen ads, lobby branding, and high footfall audience engagement.' },
+                    { title: 'Inox Cinemas advertising', desc: 'Inox Cinemas advertising connects brands with moviegoers through on-screen ads, standees, digital panels, and high-impact foyer placements.' },
+                    { title: 'Abirami Cinemas advertising', desc: 'Abirami Cinemas advertising provides strong local reach using on-screen ads, wall branding, and promotional spaces across busy multiplex areas.' },
+                    { title: 'Qube advertising', desc: 'Qube advertising delivers wide cinema coverage through digital cinema screens, reaching audiences nationwide with high-quality ad playback.' },
+                    { title: 'UFO Cinema advertising', desc: 'UFO Cinema advertising enables mass movie-theatre visibility using satellite-delivered on-screen ads across thousands of cinema screens.' },
+                    { title: 'NY Cinema advertising', desc: 'NY Cinema advertising offers modern theatre branding with on-screen ads, foyer displays, and interactive placements for movie audiences.' },
+                    { title: 'Miraj Cinemas advertising', desc: 'Miraj Cinemas advertising engages regional and urban viewers through on-screen commercials, lobby spaces, and in-theatre branding.' },
+                    { title: 'Movie Max advertising', desc: 'Movie Max advertising delivers high dwell-time exposure with screen ads, standees, and foyer branding targeting entertainment-focused crowds.' },
+                    { title: 'Movie Time advertising', desc: 'Movie Time advertising reaches families and youth through impactful screen ads, concession branding, and lobby promotional spaces.' },
+                    { title: 'Carnival Cinemas advertising', desc: 'Carnival Cinemas advertising offers national reach through screen commercials, lobby placements, and brand promotions across its chain.' },
+                    { title: 'Cinepolis Cinemas advertising', desc: 'Cinepolis advertising provides premium audience engagement with widescreen ads, digital displays, and branded touchpoints throughout theaters.' },
+                    { title: 'Single Screen Cinemas advertising', desc: 'Single Screen Cinemas advertising targets mass regional audiences with affordable on-screen ads and strong community-driven visibility.' },
+                    { title: 'City Pride Cinemas advertising', desc: 'City Pride Cinemas advertising reaches loyal local audiences through screen ads, entrance branding, and high-visibility foyer spaces.' },
+                    { title: 'Galaxy Paradise advertising', desc: 'Galaxy Paradise advertising offers strong regional theatre promotion through screen commercials and strategically placed in-lobby branding.' },
+                    { title: 'City Plus Cinemas advertising', desc: 'City Plus Cinemas advertising provides focused local engagement with screen ads, poster displays, and branding in high-traffic areas.' },
+                    { title: 'Wave Cinemas advertising', desc: 'Wave Cinemas advertising delivers high-end visibility with big-screen commercials, digital lobby panels, and branded customer touchpoints.' },
+                    { title: 'Phoenix Market City advertising', desc: 'Phoenix Market City advertising reaches massive mall crowds using atrium displays, digital screens, kiosks, and experiential setups.' },
+                    { title: 'City Pulse Mall advertising', desc: 'City Pulse Mall advertising connects brands with steady mall footfall via standees, digital signage, kiosk branding, and walkway displays.' },
+                    { title: 'Korum Mall advertising', desc: 'Korum Mall advertising offers strong consumer engagement through banners, digital screens, atrium events, and storefront promotional spaces.' },
+                    { title: 'Fun City Mall advertising', desc: 'Fun City Mall advertising appeals to families and youth with placements on digital boards, standees, and high-traffic entertainment zones.' },
+                    { title: 'Vishaal De Mall advertising', desc: 'Vishaal De Mall advertising provides consistent brand reach through corridor branding, atrium space, digital screens, and event activations.' },
+                    { title: 'City Mall advertising', desc: 'City Mall advertising offers multi-point visibility across footfall-heavy zones with banners, digital panels, kiosks, and store-front branding.' },
+                    { title: 'Inox Eros One advertising', desc: 'Inox Eros One advertising combines premium cinema visibility with dynamic on-screen ads and engaging foyer branding opportunities.' },
+                    { title: 'Forum Mall advertising', desc: 'Forum Mall advertising helps brands connect with diverse shoppers using digital screens, atrium branding, kiosks, and event promotions.' },
+                    { title: 'Inox Indira Vihar advertising', desc: 'Inox Indira Vihar advertising captures moviegoing audiences through on-screen ads, lobby posters, and branded spaces throughout the venue.' },
+                    { title: 'BMC Bhawani Mall advertising', desc: 'BMC Bhawani Mall advertising offers strong community engagement with banners, digital displays, kiosks, and atrium promotional activities.' },
+                    { title: 'Ambience Mall advertising', desc: 'Ambience Mall advertising provides premium brand exposure using giant digital screens, atrium installations, and high-end shopper touchpoints.' }
+                ];
+
+                
+                // BTL items data (Below-the-line advertising)
+                const btlItems = [
+                    { title: 'Auto Rickshaw advertising', desc: 'Auto rickshaw advertising offers high-visibility moving ads through busy city routes, ensuring constant brand recall.' },
+                    { title: 'Cab advertising', desc: 'Cab advertising delivers premium moving visibility, allowing brands to reach office commuters and urban travelers effectively.' },
+                    { title: 'Lookwalker advertising', desc: 'Lookwalker advertising uses walking brand promoters with LED boards to grab attention in crowded public and commercial areas.' },
+                    { title: 'Metro Train advertising', desc: 'Metro train advertising gives brands large-scale exposure to daily commuters with high-impact interior and exterior ad formats.' },
+                    { title: 'Bus advertising', desc: 'Bus advertising places your message on high-traffic routes, reaching thousands daily with long viewing time and strong visibility.' },
+                    { title: 'Pick Up Bus Stand advertising', desc: 'Pick-up bus stand advertising targets waiting passengers with static visibility, ensuring repeated brand impressions at transit points.' },
+                    { title: 'Bicycle Shelter advertising', desc: 'Bicycle shelter advertising offers constant exposure to pedestrians and cyclists in local neighborhoods with cost-effective reach.' },
+                    { title: 'Bus Stand advertising', desc: 'Bus stand advertising captures the attention of daily commuters with static branding that ensures long and repeated visibility.' },
+                    { title: 'Metro Station advertising', desc: 'Metro station advertising delivers high footfall exposure with engaging formats placed across platforms, entry points, and walkways.' },
+                    { title: 'AC Express Train advertising', desc: 'AC Express train advertising provides premium visibility to long-distance travelers, offering extended engagement throughout journeys.' },
+                    { title: 'Railway Station advertising', desc: 'Railway station advertising reaches massive crowds with impactful displays to engage travelers across platforms and waiting areas.' },
+                    { title: 'E-Rickshaw advertising', desc: 'E-rickshaw advertising offers eco-friendly mobile branding across congested city areas with strong visibility at local touchpoints.' },
+                    { title: 'Local Train advertising', desc: 'Local train advertising delivers mass outreach by engaging daily suburban commuters through exterior wraps and interior panels.' },
+                    { title: 'Tricycle Branding advertising', desc: 'Tricycle branding provides street-level mobile promotion with slow-moving visibility ideal for crowded markets and local zones.' },
+                    { title: 'Canter Activity advertising', desc: 'Canter activity advertising uses branded vehicles with audio-visual displays for on-ground promotions and hyperlocal engagement.' },
+                    { title: 'No Parking Board advertising', desc: 'No-parking board advertising provides long-term static visibility at residential and commercial spots with continuous brand recall.' },
+                    { title: 'Electricity Bills advertising', desc: 'Electricity bill advertising reaches households directly by placing your brand message on mandatory monthly utility bill statements.' },
+                    { title: 'Gas Bills advertising', desc: 'Gas bill advertising ensures guaranteed household reach by delivering your brand message through essential monthly gas receipts.' },
+                    { title: 'RWA Branding advertising', desc: 'RWA branding targets gated societies through notice boards, events, and resident touchpoints to build strong local brand trust.' },
+                    { title: 'Society Promotional advertising', desc: 'Society promotional advertising connects brands with families inside gated communities through stalls, banners, and outreach drives.' },
+                    { title: 'Pamphlet Insertion advertising', desc: 'Pamphlet insertion advertising delivers your message directly inside newspapers, ensuring doorstep reach with high local targeting.' },
+                    { title: 'Apartment advertising', desc: 'Apartment advertising engages residents through lift panels, lobby displays, and gate branding for consistent daily visibility.' },
+                    { title: 'Umbrella advertising', desc: 'Umbrella advertising offers moving outdoor visibility with branded umbrellas placed at stalls, vendors, and crowded marketplaces.' },
+                    { title: 'Shop Branding advertising', desc: 'Shop branding enhances store visibility with signboards, posters, and front-facade designs to attract local walk-in customers.' },
+                    { title: 'Mall advertising', desc: 'Mall advertising engages shoppers with premium displays placed at entry zones, walkways, and food courts for strong brand recall.' },
+                    { title: 'Race Course advertising', desc: 'Race course advertising targets elite audiences with eye-catching placements across tracks, stands, and event areas for impact.' },
+                    { title: 'Cricket Stadium advertising', desc: 'Cricket stadium advertising offers massive visibility to live crowds and broadcast viewers through boards, screens, and stands.' },
+                    { title: 'Golf Course advertising', desc: 'Golf course advertising reaches high-income audiences with subtle, premium placements around greens, fairways, and club zones.' },
+                    { title: 'Sports Turf advertising', desc: 'Sports turf advertising places your message across playgrounds and arenas, capturing attention during matches and training.' },
+                    { title: 'Dabbawala advertising', desc: 'Dabbawala advertising uses Mumbai’s delivery network to carry branded messages directly to thousands of office workers daily.' },
+                    { title: 'Cafe Coffee Day advertising', desc: 'Cafe Coffee Day advertising connects brands with young professionals through table branding, posters, and in-store displays.' },
+                    { title: 'Food Packaging advertising', desc: 'Food packaging advertising ensures direct household visibility by placing brand messages on everyday packaged food items.' },
+                    { title: 'IRCTC Catering advertising', desc: 'IRCTC catering advertising reaches train travelers through meal boxes, tray mats, and packaging for long-duration visibility.' },
+                    { title: 'McDonald’s advertising', desc: 'McDonald’s advertising delivers strong youth engagement through in-store displays, tray liners, packaging, and digital screens.' },
+                    { title: 'Water Bottle advertising', desc: 'Water bottle advertising offers high-frequency recall as branded bottles travel across offices, events, gyms, and public places.' },
+                    { title: 'Vending Machines advertising', desc: 'Vending machine advertising provides targeted branding at offices, hospitals, and malls with constant visibility to buyers.' },
+                    { title: 'Commercial Video advertising', desc: 'Commercial video advertising delivers visual storytelling across digital platforms to boost brand awareness and engagement.' },
+                    { title: 'Kite Branding advertising', desc: 'Kite branding advertising gains massive festival visibility as branded kites fly across skylines, attracting public attention.' },
+                    { title: 'Sky Balloon advertising', desc: 'Sky balloon advertising draws large-scale attention with towering inflatable balloons visible from distant public areas.' },
+                    { title: 'IT Parks advertising', desc: 'IT park advertising targets professionals with branding at lobbies, cafeterias, elevators, and outdoor points for daily reach.' },
+                    { title: 'In-Store Radio advertising', desc: 'In-store radio advertising plays branded audio messages inside retail outlets to influence shoppers at the point of purchase.' },
+                    { title: 'Billing Machine advertising', desc: 'Billing machine advertising offers last-moment visibility by placing brand messages on receipts customers receive at checkout.' },
+                    { title: 'Salon advertising', desc: 'Salon advertising targets beauty-conscious customers through posters, mirror decals, product displays, and waiting-area media.' },
+                    { title: 'Gym advertising', desc: 'Gym advertising engages health-focused audiences using wall branding, equipment stickers, and locker-room placements.' },
+                    { title: 'ATM advertising', desc: 'ATM advertising provides continuous exposure through screens, receipts, and kiosk panels where users engage closely.' },
+                    { title: 'Club advertising', desc: 'Club advertising reaches premium nightlife audiences with branding on tables, entry zones, bar counters, and digital screens.' },
+                    { title: 'Festival advertising', desc: 'Festival advertising boosts visibility through event branding, stalls, banners, and product placement at crowded celebrations.' },
+                    { title: 'Ticket Window Digital Screen advertising', desc: 'Ticket window digital screen advertising captures attention with dynamic ads shown to buyers at busy booking counters.' },
+                    { title: 'Business Hotels and Offices advertising', desc: 'Business hotels and offices advertising targets decision-makers through lobby displays, lifts, meeting areas, and lounges.' },
+                    { title: 'Diagnostic Center advertising', desc: 'Diagnostic center advertising reaches families and patients through waiting-area screens, posters, and sample kit branding.' },
+                    { title: 'Business Process Consulting advertising', desc: 'Business process consulting advertising highlights service value by promoting workflow optimization solutions to companies.' },
+                    { title: 'Strategic Management Consulting advertising', desc: 'Strategic management consulting advertising showcases expertise in helping businesses grow through guided planning methods.' }
+                ];
+
+                function renderBtlItems() {
+                    let html = '<div class="row justify-content-center">';
+                    btlItems.forEach(function(item, idx) {
+                        const num = (idx + 1).toString().padStart(2, '0');
+                        html += `
+                            <div class="col-lg-4 col-sm-6" data-category="btl">
+                                <div class="solution-item">
+                                    <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
+                                    <h3 class="text-uppercase">
+                                        <a href="#">${item.title}</a>
+                                    </h3>
+                                    <p>${item.desc}</p>
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="assets/images/solutions/solution3.jpg" alt="service-image">
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    $servicesContainer.html(html);
+                }
+
+                function renderCinemaItems() {
+                    let html = '<div class="row justify-content-center">';
+                    cinemaItems.forEach(function(item, idx) {
+                        const num = (idx + 1).toString().padStart(2, '0');
+                        html += `
+                            <div class="col-lg-4 col-sm-6" data-category="cinema">
+                                <div class="solution-item">
+                                    <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
+                                    <h3 class="text-uppercase">
+                                        <a href="#">${item.title}</a>
+                                    </h3>
+                                    <p>${item.desc}</p>
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="assets/images/solutions/solution1.jpg" alt="service-image">
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    $servicesContainer.html(html);
+                }
+
+                // Airline items data
+                const airlineItems = [
+                    { title: 'Indigo Domestic advertising', desc: 'Indigo Domestic advertising offers high-frequency visibility to Indian travelers through seatbacks, tray tables, and cabin branding.' },
+                    { title: 'Air Asia advertising', desc: 'Air Asia advertising provides impactful reach with in-flight branding, digital screens, and onboard touchpoints targeting budget flyers.' },
+                    { title: 'GoAir advertising', desc: 'GoAir advertising delivers focused exposure to domestic passengers using seat branding, cabin panels, and in-flight engagement formats.' },
+                    { title: 'Indigo International advertising', desc: 'Indigo International advertising connects brands with global travelers through premium in-flight placements and long travel durations.' },
+                    { title: 'Air India International advertising', desc: 'Air India International advertising reaches diverse international passengers with high-impact cabin branding and long-view formats.' },
+                    { title: 'Akasa Air advertising', desc: 'Akasa Air advertising offers modern in-flight visibility through seat branding, digital screens, and onboard announcement integration.' },
+                    { title: 'FitsAir advertising', desc: 'FitsAir advertising targets regional travelers with cost-effective cabin branding options across seatbacks, tray cards, and panels.' },
+                    { title: 'SpiceJet advertising', desc: 'SpiceJet advertising provides mass domestic outreach through seat branding, overhead panels, and interactive onboard placements.' },
+                    { title: 'Air India advertising', desc: 'Air India advertising engages a wide mix of travelers with premium in-flight branding across cabins, meal trays, and screen spaces.' },
+                    { title: 'Air Costa advertising', desc: 'Air Costa advertising delivers regional passenger reach through compact cabin branding, seat placements, and in-flight messaging.' },
+                    { title: 'Vistara advertising', desc: 'Vistara advertising targets premium flyers with elegant in-flight branding, menu placements, and high-quality cabin touchpoints.' }
+                ];
+
+                // Airport items data
+                const airportItems = [
+                    { title: 'Airport advertising', desc: 'Airport advertising targets premium travelers with high-impact displays across terminals, check-in zones, and walkways for strong visibility.' },
+                    { title: 'Airport Lounge advertising', desc: 'Airport lounge advertising engages high-value flyers through exclusive branding inside premium waiting areas with long dwell time.' }
+                ];
+
+                function renderAirportItems() {
+                    let html = '<div class="row justify-content-center">';
+                    airportItems.forEach(function(item, idx) {
+                        const num = (idx + 1).toString().padStart(2, '0');
+                        html += `
+                            <div class="col-lg-4 col-sm-6" data-category="airport">
+                                <div class="solution-item">
+                                    <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
+                                    <h3 class="text-uppercase">
+                                        <a href="#">${item.title}</a>
+                                    </h3>
+                                    <p>${item.desc}</p>
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="assets/images/solutions/solution5.jpg" alt="service-image">
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    $servicesContainer.html(html);
+                }
+
+                function renderAirlineItems() {
+                    let html = '<div class="row justify-content-center">';
+                    airlineItems.forEach(function(item, idx) {
+                        const num = (idx + 1).toString().padStart(2, '0');
+                        html += `
+                            <div class="col-lg-4 col-sm-6" data-category="airline">
+                                <div class="solution-item">
+                                    <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
+                                    <h3 class="text-uppercase">
+                                        <a href="#">${item.title}</a>
+                                    </h3>
+                                    <p>${item.desc}</p>
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="assets/images/solutions/solution6.jpg" alt="service-image">
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    $servicesContainer.html(html);
+                }
+
                 $('.filter-card').on('click', function() {
                     const filterValue = $(this).data('filter');
-                    
+
                     // Update active state
                     $('.filter-card').removeClass('active');
                     $(this).addClass('active');
-                    
-                    // Filter items
-                    if (filterValue === 'all') {
-                        $('[data-category]').removeClass('hidden');
-                        // Trigger reflow to enable animation
-                        $('[data-category]').each(function() {
-                            this.offsetHeight;
-                            $(this).removeClass('hidden');
-                        });
-                    } else {
-                        $('[data-category]').each(function() {
-                            if ($(this).data('category') === filterValue) {
-                                this.offsetHeight; // Trigger reflow
-                                $(this).removeClass('hidden');
-                            } else {
-                                $(this).addClass('hidden');
-                            }
-                        });
+
+                    // Radio special case: render radio items
+                    if (filterValue === 'radio') {
+                        renderRadioItems();
+                        // Reveal with animation class if needed
+                        $('#servicesContainer').find('.solution-item').removeClass('hidden');
+                        return;
                     }
+
+                    // BTL special case: render BTL items
+                    if (filterValue === 'btl') {
+                        renderBtlItems();
+                        $('#servicesContainer').find('.solution-item').removeClass('hidden');
+                        return;
+                    }
+
+                    // Cinema special case: render cinema items
+                    if (filterValue === 'cinema') {
+                        renderCinemaItems();
+                        $('#servicesContainer').find('.solution-item').removeClass('hidden');
+                        return;
+                    }
+
+                    // Airline special case: render airline items
+                    if (filterValue === 'airline') {
+                        renderAirlineItems();
+                        $('#servicesContainer').find('.solution-item').removeClass('hidden');
+                        return;
+                    }
+
+                    // Airport special case: render airport items
+                    if (filterValue === 'airport') {
+                        renderAirportItems();
+                        $('#servicesContainer').find('.solution-item').removeClass('hidden');
+                        return;
+                    }
+
+                    // Restore original markup if 'all' clicked
+                    if (filterValue === 'all') {
+                        $servicesContainer.html(originalServicesMarkup);
+                        // Re-bind click handlers for newly restored elements (no-op here because handlers attach to filter-card only)
+                        return;
+                    }
+
+                    // Default behavior: filter by data-category
+                    // Apply hide/show to elements that have data-category
+                    $('[data-category]').each(function() {
+                        if ($(this).data('category') === filterValue) {
+                            this.offsetHeight; // Trigger reflow
+                            $(this).removeClass('hidden');
+                        } else {
+                            $(this).addClass('hidden');
+                        }
+                    });
                 });
             });
         </script>
