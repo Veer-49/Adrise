@@ -160,7 +160,7 @@ p:last-child {
 }
 
 .bg-f7f7f7 {
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
 }
 
 .cursor-pointer {
@@ -214,7 +214,7 @@ p:last-child {
 }
 .section-title.style-two .btn-box .optional-btn {
   border-color: #f7f7f7;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
 }
 .section-title.style-two .btn-box .optional-btn:hover {
   border-color: var(--cityadsPrimaryColor);
@@ -309,7 +309,7 @@ p:last-child {
   margin-bottom: 20px;
   display: inline-grid;
   filter: blur(4px) contrast(12);
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsDarkSecondaryBg);
 }
 .preloader .loader::after, .preloader .loader::before {
   content: "";
@@ -366,13 +366,13 @@ p:last-child {
   width: 50px;
   height: 50px;
   font-size: 24px;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
 }
 
 /***** Navbar *****/
 .navbar-area .navbar {
   padding: 0 20px;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
 }
 .navbar-area .navbar .navbar-toggler {
   color: var(--cityadsBlackColor);
@@ -440,7 +440,7 @@ p:last-child {
   visibility: hidden;
   transform-origin: top;
   transition: all 0.2s ease-in-out;
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsDarkSecondaryBg);
   transform: perspective(300px) rotateX(-18deg);
   box-shadow: 0px 10px 30px 0px rgba(25, 25, 26, 0.1);
 }
@@ -672,7 +672,7 @@ p:last-child {
   position: sticky;
 }
 .navbar-area.navbar-sticky.style-three {
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
   border-bottom-width: 0;
 }
 
@@ -684,7 +684,7 @@ p:last-child {
   visibility: hidden;
   word-spacing: normal;
   letter-spacing: normal;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
   transition: var(--cityadsTransition);
 }
 .menu-popup-area .meanu-popup-nav {
@@ -786,7 +786,7 @@ p:last-child {
   transform: translateY(-50%);
 }
 .menu-popup-area .meanu-popup-nav .accordion .accordion-item .accordion-collapse .accordion-body .accordion-item .accordion-collapse .accordion-body {
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
 }
 .menu-popup-area .meanu-popup-nav .accordion .accordion-item .accordion-collapse .accordion-body .accordion-item .accordion-collapse .accordion-body .accordion-item .accordion-link {
   color: var(--cityadsBlackColor);
@@ -1649,7 +1649,7 @@ p:last-child {
   width: 388px;
   height: 80px;
   position: absolute;
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsDarkSecondaryBg);
 }
 .visuals-funfacts-area .shape-box2 {
   top: 0;
@@ -1658,7 +1658,7 @@ p:last-child {
   width: 388px;
   height: 80px;
   position: absolute;
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsDarkSecondaryBg);
 }
 .visuals-funfacts-area .shape-box3 {
   right: 0;
@@ -1667,7 +1667,7 @@ p:last-child {
   width: 300px;
   height: 80px;
   position: absolute;
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsDarkSecondaryBg);
 }
 
 .visual-funfact-item {
@@ -1717,7 +1717,7 @@ p:last-child {
 .services-list .service-item .content {
   padding: 50px;
   max-width: 585px;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
   margin-left: auto;
   margin-top: -215px;
 }
@@ -1840,7 +1840,7 @@ p:last-child {
   padding: 16px 30px;
   border-radius: 15px;
   letter-spacing: -1px;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
   color: var(--cityadsBlackColor);
   font-size: 25px;
   font-weight: 300;
@@ -2017,7 +2017,7 @@ p:last-child {
   height: 70px;
   font-size: 30px;
   margin-bottom: 32px;
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsDarkSecondaryBg);
 }
 .category-item h3 {
   font-size: 40px;
@@ -2140,7 +2140,7 @@ p:last-child {
 }
 
 .billboard-package-box {
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
   margin-bottom: 25px;
   padding: 50px;
 }
@@ -2214,7 +2214,7 @@ p:last-child {
   border-bottom-color: rgba(255, 255, 255, 0.2);
 }
 .billboard-package-box.bg-black ul li::before {
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsDarkSecondaryBg);
 }
 .billboard-package-box.bg-black ul li.inactive {
   color: rgba(255, 255, 255, 0.3);
@@ -2505,7 +2505,7 @@ p:last-child {
 .project-details-sidebar {
   padding: 40px;
   border-radius: 35px;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
   margin-right: 40px;
   margin-top: -150px;
   margin-left: 25px;
@@ -2536,7 +2536,7 @@ p:last-child {
   z-index: -1;
   height: 86px;
   position: absolute;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
 }
 
 .selected-work-item {
@@ -2658,7 +2658,7 @@ p:last-child {
   margin-top: 10px;
 }
 .testimonials-content.bg-f7f7f7 {
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
 }
 
 .testimonials-slides {
@@ -2700,7 +2700,7 @@ p:last-child {
   background: var(--cityadsBlackColor);
 }
 .testimonials-slides.bg-f7f7f7 {
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
 }
 
 /***** Feedback *****/
@@ -3104,7 +3104,7 @@ p:last-child {
 .blog-details-desc .blockquote, .blog-details-desc blockquote {
   position: relative;
   border-radius: 35px;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
   padding: 60px 55px 60px 150px;
   margin-top: 50px;
   margin-bottom: 50px;
@@ -3150,7 +3150,7 @@ p:last-child {
 .blog-details-footer .socials a {
   width: 50px;
   height: 50px;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
 }
 .blog-details-footer .socials a:hover {
   color: var(--cityadsWhiteColor);
@@ -3178,7 +3178,7 @@ p:last-child {
   border-width: 0;
   box-shadow: unset;
   border-radius: 15px;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
   color: var(--cityadsBlackColor);
   padding-left: 22px;
   padding-right: 22px;
@@ -3414,7 +3414,7 @@ p:last-child {
   left: -23px;
   position: absolute;
   transform: translateY(-50%);
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsDarkSecondaryBg);
 }
 .page-banner-inner-area ul li:first-child {
   margin-left: 0;
@@ -3683,7 +3683,7 @@ p:last-child {
   border-radius: 15px;
   padding: 17px 30px 12px;
   text-transform: uppercase;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
   color: var(--cityadsBlackColor);
   font-size: 40px;
   font-weight: 600;
@@ -3724,7 +3724,7 @@ p:last-child {
   height: 60px;
   font-size: 20px;
   border-width: 0;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
   color: var(--cityadsBlackColor);
   transition: var(--cityadsTransition);
 }
@@ -3754,7 +3754,7 @@ p:last-child {
   border-width: 0;
   box-shadow: unset;
   border-radius: 15px;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
   color: var(--cityadsBlackColor);
   padding-left: 22px;
   padding-right: 22px;
@@ -3832,7 +3832,7 @@ p:last-child {
 .login-form form .login-with-others button {
   padding: 15px 20px;
   border-radius: 30px;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
   color: var(--cityadsBlackColor);
   transition: var(--cityadsTransition);
 }
@@ -3863,7 +3863,7 @@ p:last-child {
   border-width: 0;
   box-shadow: unset;
   border-radius: 15px;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
   color: var(--cityadsBlackColor);
   padding-left: 22px;
   padding-right: 22px;
@@ -3934,7 +3934,7 @@ p:last-child {
 .register-form form .register-with-others button {
   padding: 15px 20px;
   border-radius: 30px;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
   color: var(--cityadsBlackColor);
   transition: var(--cityadsTransition);
 }
@@ -3965,7 +3965,7 @@ p:last-child {
   border-width: 0;
   box-shadow: unset;
   border-radius: 15px;
-  background-color: #f7f7f7;
+  background-color: var(--cityadsWhiteColor);
   color: var(--cityadsBlackColor);
   padding-left: 22px;
   padding-right: 22px;
@@ -4014,7 +4014,7 @@ p:last-child {
 .footer-area-two .extra-border {
   height: 1px;
   opacity: 0.1;
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsDarkSecondaryBg);
   margin-top: 100px;
   margin-bottom: 100px;
 }
@@ -4369,6 +4369,10 @@ p:last-child {
 }
 
 /***** Theme Settings CSS *****/
+.light-dark-btn {
+  display: none !important;
+}
+
 .theme-settings-menu {
   transform: translateY(-50%);
   position: fixed;
@@ -4860,7 +4864,7 @@ p:last-child {
   border-color: var(--cityadsWhiteColor);
 }
 .dark-mode .impressive-result-item.style1 .box::before {
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsDarkSecondaryBg);
 }
 .dark-mode .impressive-result-item.style2 .box {
   border-color: var(--cityadsWhiteColor);
@@ -4869,16 +4873,16 @@ p:last-child {
   border-color: var(--cityadsWhiteColor);
 }
 .dark-mode .impressive-result-item.style2 .box::after {
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsDarkSecondaryBg);
 }
 .dark-mode .impressive-result-item.style3 .box {
   border-color: var(--cityadsWhiteColor);
 }
 .dark-mode .impressive-result-item.style3 .box::before {
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsDarkSecondaryBg);
 }
 .dark-mode .impressive-result-item.style3 .box::after {
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsDarkSecondaryBg);
 }
 .dark-mode .impressive-result-item.style4 {
   border-color: #111111;
@@ -5003,7 +5007,7 @@ p:last-child {
   border-color: rgba(255, 255, 255, 0.15);
 }
 .dark-mode .billboard-package-box ul li::before {
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsDarkSecondaryBg);
 }
 .dark-mode .billboard-package-box ul li.inactive {
   color: rgba(255, 255, 255, 0.3);
@@ -5110,7 +5114,7 @@ p:last-child {
   background-color: var(--cityadsBlackColor);
 }
 .dark-mode .testimonials-slides::before {
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsDarkSecondaryBg);
 }
 .dark-mode .testimonials-slides.bg-f7f7f7 {
   background-color: #111111;

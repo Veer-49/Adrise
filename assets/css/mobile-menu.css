@@ -3,28 +3,28 @@
     .navbar-collapse {
         position: fixed;
         top: 0;
-        right: -100%;
-        width: 85%;
-        max-width: 350px;
-        height: 100vh;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: auto;
         background: #000000;
-        padding: 100px 30px 40px;
+        padding: 15px 30px;
         transition: all 0.4s cubic-bezier(0.77, 0, 0.175, 1);
         z-index: 9999;
         overflow-y: auto;
-        box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
-        display: block !important;
+        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        display: none !important;
     }
 
     .navbar-collapse.show {
-        right: 0;
+        display: block !important;
     }
 
     .navbar-nav {
         margin: 0;
         padding: 0;
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
         flex-wrap: nowrap;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
@@ -35,16 +35,16 @@
     .navbar-nav .nav-item {
         margin: 0 10px 0 0;
         border-bottom: none;
-        display: inline-block;
+        display: block;
         float: none;
     }
 
     .navbar-nav .nav-link {
-        padding: 15px 10px;
+        padding: 10px 15px;
         font-size: 16px;
         font-weight: 500;
-        color: #E70303;
-        display: inline-block;
+        color: #ffffff;
+        display: block;
         transition: all 0.3s ease;
         font-family: var(--cityadsFontFamily, 'PolySans', sans-serif);
         position: relative;
@@ -66,8 +66,8 @@
 
     .navbar-nav .nav-link:hover,
     .navbar-nav .nav-link:focus {
-        color: #ffffff;
-        padding-left: 15px;
+        color: #E70303;
+        padding-left: 20px;
     }
     
     .navbar-nav .nav-link:hover:before,
@@ -102,7 +102,7 @@
         left: 0;
         width: 100%;
         height: 2.5px;
-        background-color: var(--cityadsBlackColor, #050505);
+        background-color: var(--cityadsWhiteColor, #ffffff);
         transition: all 0.3s ease;
         border-radius: 2px;
     }
@@ -122,13 +122,12 @@
     .toggler-menu .d-block:nth-child(3) {
         bottom: 0;
         width: 24px;
-        margin-left: 8px;
     }
 
     .navbar-toggler.active .d-block:nth-child(1) {
         transform: rotate(45deg) translate(5px, 9px);
         width: 24px;
-        background-color: var(--cityadsPrimaryColor, #E70303);
+        background-color: var(--cityadsWhiteColor, #ffffff);
     }
 
     .navbar-toggler.active .d-block:nth-child(2) {
@@ -140,7 +139,7 @@
         transform: rotate(-45deg) translate(5px, -9px);
         width: 24px;
         margin-left: 0;
-        background-color: var(--cityadsPrimaryColor, #E70303);
+        background-color: var(--cityadsWhiteColor, #ffffff);
     }
 
     .mobile-menu-visible {

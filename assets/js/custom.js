@@ -210,33 +210,7 @@
         tl2.from(itemSplitted.lines, { duration: 1, delay: 0.3, opacity: 0, rotationX: -80, force3D: true, transformOrigin: "top center -50", stagger: 0.1 });
     });
 
-    // Light/Dark Toggle
-	const getSwitchToggleID = document.getElementById('light-dark-btn');
-	if (getSwitchToggleID) {
-		const switchToggle = document.getElementById('light-dark-btn');
-        const html = document.documentElement;  // Targeting the <html> element
-        if (switchToggle) {
-            const savedTheme = localStorage.getItem("lunex-light-dark");
-            // Apply the saved theme class if it exists
-            if (savedTheme) {
-                html.classList.add(savedTheme === "dark-mode" ? "dark-mode" : "light-mode");
-            }
-            // Add event listener to switch between themes
-            switchToggle.addEventListener("click", () => {
-                if (html.classList.contains("dark-mode")) {
-                    // Switch to light theme
-                    html.classList.remove("dark-mode");
-                    html.classList.add("light-mode");
-                    localStorage.setItem("lunex-light-dark", "light-mode");
-                } else {
-                    // Switch to dark theme
-                    html.classList.remove("light-mode");
-                    html.classList.add("dark-mode");
-                    localStorage.setItem("lunex-light-dark", "dark-mode");
-                }
-            });
-        }
-	}
+    // Light/Dark Toggle removed - website is permanently in dark mode
 
 	// Go to Top
 	$(function(){
@@ -248,7 +222,7 @@
 		});
 		// Click Event
 		$('.go-top, .back-to-top').on('click', function() {
-			$("html, body").animate({ scrollTop: "0" },  0);
+			$("html, body").animate({ scrollTop: "0" }, 800);
 		});
 	});
 

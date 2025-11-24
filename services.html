@@ -430,6 +430,14 @@
                 opacity: 1;
             }
             
+            .solution-item .image img {
+                border-radius: 35px;
+                transition: var(--cityadsTransition);
+                width: 100%;
+                height: 250px;
+                object-fit: cover;
+            }
+            
             .solution-item.hidden {
                 opacity: 0;
                 transform: translateY(20px);
@@ -753,76 +761,75 @@
 
                 // Cinema items data
                 const cinemaItems = [
-                    { title: 'PVR Cinemas advertising', desc: 'PVR Cinemas advertising offers premium big-screen visibility with dynamic on-screen ads, lobby branding, and high footfall audience engagement.' },
-                    { title: 'Inox Cinemas advertising', desc: 'Inox Cinemas advertising connects brands with moviegoers through on-screen ads, standees, digital panels, and high-impact foyer placements.' },
-                    { title: 'Abirami Cinemas advertising', desc: 'Abirami Cinemas advertising provides strong local reach using on-screen ads, wall branding, and promotional spaces across busy multiplex areas.' },
-                    { title: 'Qube advertising', desc: 'Qube advertising delivers wide cinema coverage through digital cinema screens, reaching audiences nationwide with high-quality ad playback.' },
-                    { title: 'UFO Cinema advertising', desc: 'UFO Cinema advertising enables mass movie-theatre visibility using satellite-delivered on-screen ads across thousands of cinema screens.' },
-                    { title: 'NY Cinema advertising', desc: 'NY Cinema advertising offers modern theatre branding with on-screen ads, foyer displays, and interactive placements for movie audiences.' },
-                    { title: 'Miraj Cinemas advertising', desc: 'Miraj Cinemas advertising engages regional and urban viewers through on-screen commercials, lobby spaces, and in-theatre branding.' },
-                    { title: 'Movie Max advertising', desc: 'Movie Max advertising delivers high dwell-time exposure with screen ads, standees, and foyer branding targeting entertainment-focused crowds.' },
-                    { title: 'Movie Time advertising', desc: 'Movie Time advertising reaches families and youth through impactful screen ads, concession branding, and lobby promotional spaces.' },
-                    { title: 'Carnival Cinemas advertising', desc: 'Carnival Cinemas advertising offers national reach through screen commercials, lobby placements, and brand promotions across its chain.' },
-                    { title: 'Cinepolis Cinemas advertising', desc: 'Cinepolis advertising provides premium audience engagement with widescreen ads, digital displays, and branded touchpoints throughout theaters.' },
-                    { title: 'Single Screen Cinemas advertising', desc: 'Single Screen Cinemas advertising targets mass regional audiences with affordable on-screen ads and strong community-driven visibility.' },
-                    { title: 'City Pride Cinemas advertising', desc: 'City Pride Cinemas advertising reaches loyal local audiences through screen ads, entrance branding, and high-visibility foyer spaces.' },
-                    { title: 'Galaxy Paradise advertising', desc: 'Galaxy Paradise advertising offers strong regional theatre promotion through screen commercials and strategically placed in-lobby branding.' },
-                    { title: 'City Plus Cinemas advertising', desc: 'City Plus Cinemas advertising provides focused local engagement with screen ads, poster displays, and branding in high-traffic areas.' },
-                    { title: 'Wave Cinemas advertising', desc: 'Wave Cinemas advertising delivers high-end visibility with big-screen commercials, digital lobby panels, and branded customer touchpoints.' },
-                    { title: 'Phoenix Market City advertising', desc: 'Phoenix Market City advertising reaches massive mall crowds using atrium displays, digital screens, kiosks, and experiential setups.' },
-                    { title: 'City Pulse Mall advertising', desc: 'City Pulse Mall advertising connects brands with steady mall footfall via standees, digital signage, kiosk branding, and walkway displays.' },
-                    { title: 'Korum Mall advertising', desc: 'Korum Mall advertising offers strong consumer engagement through banners, digital screens, atrium events, and storefront promotional spaces.' },
-                    { title: 'Fun City Mall advertising', desc: 'Fun City Mall advertising appeals to families and youth with placements on digital boards, standees, and high-traffic entertainment zones.' },
-                    { title: 'Vishaal De Mall advertising', desc: 'Vishaal De Mall advertising provides consistent brand reach through corridor branding, atrium space, digital screens, and event activations.' },
-                    { title: 'City Mall advertising', desc: 'City Mall advertising offers multi-point visibility across footfall-heavy zones with banners, digital panels, kiosks, and store-front branding.' },
-                    { title: 'Inox Eros One advertising', desc: 'Inox Eros One advertising combines premium cinema visibility with dynamic on-screen ads and engaging foyer branding opportunities.' },
-                    { title: 'Forum Mall advertising', desc: 'Forum Mall advertising helps brands connect with diverse shoppers using digital screens, atrium branding, kiosks, and event promotions.' },
-                    { title: 'Inox Indira Vihar advertising', desc: 'Inox Indira Vihar advertising captures moviegoing audiences through on-screen ads, lobby posters, and branded spaces throughout the venue.' },
-                    { title: 'BMC Bhawani Mall advertising', desc: 'BMC Bhawani Mall advertising offers strong community engagement with banners, digital displays, kiosks, and atrium promotional activities.' },
-                    { title: 'Ambience Mall advertising', desc: 'Ambience Mall advertising provides premium brand exposure using giant digital screens, atrium installations, and high-end shopper touchpoints.' }
-                ];
+                    { title: 'PVR Cinemas advertising', desc: 'PVR Cinemas advertising offers premium big-screen visibility with dynamic on-screen ads, lobby branding, and high footfall audience engagement.', image: 'assets/images/services/pvr.jpeg' },
+                    { title: 'Inox Cinemas advertising', desc: 'Inox Cinemas advertising connects brands with moviegoers through on-screen ads, standees, digital panels, and high-impact foyer placements.', image: 'assets/images/services/inox.jpeg' },
+                    { title: 'Abirami Cinemas advertising', desc: 'Abirami Cinemas advertising provides strong local reach using on-screen ads, wall branding, and promotional spaces across busy multiplex areas.', image: 'assets/images/services/abirami.jpeg' },
+                    { title: 'Qube advertising', desc: 'Qube advertising delivers wide cinema coverage through digital cinema screens, reaching audiences nationwide with high-quality ad playback.', image: 'assets/images/services/qube.jpeg' },
+                    { title: 'UFO Cinema advertising', desc: 'UFO Cinema advertising enables mass movie-theatre visibility using satellite-delivered on-screen ads across thousands of cinema screens.', image: 'assets/images/services/ufo.jpeg' },
+                    { title: 'NY Cinema advertising', desc: 'NY Cinema advertising offers modern theatre branding with on-screen ads, foyer displays, and interactive placements for movie audiences.', image: 'assets/images/services/ny.jpeg' },
+                    { title: 'Miraj Cinemas advertising', desc: 'Miraj Cinemas advertising engages regional and urban viewers through on-screen commercials, lobby spaces, and in-theatre branding.', image: 'assets/images/services/miraj.jpeg' },
+                    { title: 'Movie Max advertising', desc: 'Movie Max advertising delivers high dwell-time exposure with screen ads, standees, and foyer branding targeting entertainment-focused crowds.', image: 'assets/images/services/moviemax.jpeg' },
+                    { title: 'Movie Time advertising', desc: 'Movie Time advertising reaches families and youth through impactful screen ads, concession branding, and lobby promotional spaces.', image: 'assets/images/services/movietime.jpeg' },
+                    { title: 'Carnival Cinemas advertising', desc: 'Carnival Cinemas advertising offers national reach through screen commercials, lobby placements, and brand promotions across its chain.', image: 'assets/images/services/carnival.jpeg' },
+                    { title: 'Cinepolis Cinemas advertising', desc: 'Cinepolis advertising provides premium audience engagement with widescreen ads, digital displays, and branded touchpoints throughout theaters.', image: 'assets/images/services/cinepoles.jpeg' },
+                    { title: 'Single Screen Cinemas advertising', desc: 'Single Screen Cinemas advertising targets mass regional audiences with affordable on-screen ads and strong community-driven visibility.', image: 'assets/images/services/singlescreen.jpeg' },
+                    { title: 'City Pride Cinemas advertising', desc: 'City Pride Cinemas advertising reaches loyal local audiences through screen ads, entrance branding, and high-visibility foyer spaces.', image: 'assets/images/services/citypride.jpeg' },
+                    { title: 'Galaxy Paradise advertising', desc: 'Galaxy Paradise advertising offers strong regional theatre promotion through screen commercials and strategically placed in-lobby branding.', image: 'assets/images/services/galaxy.jpeg' },
+                    { title: 'City Plus Cinemas advertising', desc: 'City Plus Cinemas advertising provides focused local engagement with screen ads, poster displays, and branding in high-traffic areas.', image: 'assets/images/services/cityplus.jpeg' },
+                    { title: 'Wave Cinemas advertising', desc: 'Wave Cinemas advertising delivers high-end visibility with big-screen commercials, digital lobby panels, and branded customer touchpoints.', image: 'assets/images/services/wave.jpeg' },
+                    { title: 'Phoenix Market City advertising', desc: 'Phoenix Market City advertising reaches massive mall crowds using atrium displays, digital screens, kiosks, and experiential setups.', image: 'assets/images/services/phoniex.jpeg' },
+                    { title: 'City Pulse Mall advertising', desc: 'City Pulse Mall advertising connects brands with steady mall footfall via standees, digital signage, kiosk branding, and walkway displays.', image: 'assets/images/services/citypluse.jpeg' },
+                    { title: 'Korum Mall advertising', desc: 'Korum Mall advertising offers strong consumer engagement through banners, digital screens, atrium events, and storefront promotional spaces.', image: 'assets/images/services/korum.jpeg' },
+                    { title: 'Fun City Mall advertising', desc: 'Fun City Mall advertising appeals to families and youth with placements on digital boards, standees, and high-traffic entertainment zones.', image: 'assets/images/services/funcity.jpeg' },
+                    { title: 'Vishaal De Mall advertising', desc: 'Vishaal De Mall advertising provides consistent brand reach through corridor branding, atrium space, digital screens, and event activations.', image: 'assets/images/services/vishal.jpeg' },
+                    { title: 'City Mall advertising', desc: 'City Mall advertising offers multi-point visibility across footfall-heavy zones with banners, digital panels, kiosks, and store-front branding.', image: 'assets/images/services/citymall.jpeg' },
+                    { title: 'Inox Eros One advertising', desc: 'Inox Eros One advertising combines premium cinema visibility with dynamic on-screen ads and engaging foyer branding opportunities.', image: 'assets/images/services/inoxeros.jpeg' },
+                    { title: 'Forum Mall advertising', desc: 'Forum Mall advertising helps brands connect with diverse shoppers using digital screens, atrium branding, kiosks, and event promotions.', image: 'assets/images/services/forum.jpeg' },
+                    { title: 'Inox Indira Vihar advertising', desc: 'Inox Indira Vihar advertising captures moviegoing audiences through on-screen ads, lobby posters, and branded spaces throughout the venue.', image: 'assets/images/services/indravilla.jpeg' },
+                    { title: 'BMC Bhawani Mall advertising', desc: 'BMC Bhawani Mall advertising offers strong community engagement with banners, digital displays, kiosks, and atrium promotional activities.', image: 'assets/images/services/bmc.jpeg' },
+                    { title: 'Ambience Mall advertising', desc: 'Ambience Mall advertising provides premium brand exposure using giant digital screens, atrium installations, and high-end shopper touchpoints.', image: 'assets/images/services/abience.jpeg' },
+            ];
 
                 
                 // BTL items data (Below-the-line advertising)
                 const btlItems = [
-                    { title: 'Auto Rickshaw advertising', desc: 'Auto rickshaw advertising offers high-visibility moving ads through busy city routes, ensuring constant brand recall.' },
-                    { title: 'Cab advertising', desc: 'Cab advertising delivers premium moving visibility, allowing brands to reach office commuters and urban travelers effectively.' },
-                    { title: 'Lookwalker advertising', desc: 'Lookwalker advertising uses walking brand promoters with LED boards to grab attention in crowded public and commercial areas.' },
-                    { title: 'Metro Train advertising', desc: 'Metro train advertising gives brands large-scale exposure to daily commuters with high-impact interior and exterior ad formats.' },
-                    { title: 'Bus advertising', desc: 'Bus advertising places your message on high-traffic routes, reaching thousands daily with long viewing time and strong visibility.' },
-                    { title: 'Pick Up Bus Stand advertising', desc: 'Pick-up bus stand advertising targets waiting passengers with static visibility, ensuring repeated brand impressions at transit points.' },
-                    { title: 'Bicycle Shelter advertising', desc: 'Bicycle shelter advertising offers constant exposure to pedestrians and cyclists in local neighborhoods with cost-effective reach.' },
-                    { title: 'Bus Stand advertising', desc: 'Bus stand advertising captures the attention of daily commuters with static branding that ensures long and repeated visibility.' },
-                    { title: 'Metro Station advertising', desc: 'Metro station advertising delivers high footfall exposure with engaging formats placed across platforms, entry points, and walkways.' },
-                    { title: 'AC Express Train advertising', desc: 'AC Express train advertising provides premium visibility to long-distance travelers, offering extended engagement throughout journeys.' },
-                    { title: 'Railway Station advertising', desc: 'Railway station advertising reaches massive crowds with impactful displays to engage travelers across platforms and waiting areas.' },
-                    { title: 'E-Rickshaw advertising', desc: 'E-rickshaw advertising offers eco-friendly mobile branding across congested city areas with strong visibility at local touchpoints.' },
-                    { title: 'Local Train advertising', desc: 'Local train advertising delivers mass outreach by engaging daily suburban commuters through exterior wraps and interior panels.' },
-                    { title: 'Tricycle Branding advertising', desc: 'Tricycle branding provides street-level mobile promotion with slow-moving visibility ideal for crowded markets and local zones.' },
-                    { title: 'Canter Activity advertising', desc: 'Canter activity advertising uses branded vehicles with audio-visual displays for on-ground promotions and hyperlocal engagement.' },
-                    { title: 'No Parking Board advertising', desc: 'No-parking board advertising provides long-term static visibility at residential and commercial spots with continuous brand recall.' },
-                    { title: 'Electricity Bills advertising', desc: 'Electricity bill advertising reaches households directly by placing your brand message on mandatory monthly utility bill statements.' },
-                    { title: 'Gas Bills advertising', desc: 'Gas bill advertising ensures guaranteed household reach by delivering your brand message through essential monthly gas receipts.' },
-                    { title: 'RWA Branding advertising', desc: 'RWA branding targets gated societies through notice boards, events, and resident touchpoints to build strong local brand trust.' },
-                    { title: 'Society Promotional advertising', desc: 'Society promotional advertising connects brands with families inside gated communities through stalls, banners, and outreach drives.' },
+                    { title: 'Auto Rickshaw advertising', desc: 'Auto rickshaw advertising offers high-visibility moving ads through busy city routes, ensuring constant brand recall.', image: 'assets/images/services/autorickshaw.png' },
+                    { title: 'Cab advertising', desc: 'Cab advertising delivers premium moving visibility, allowing brands to reach office commuters and urban travelers effectively.', image: 'assets/images/services/cab.png' },
+                    { title: 'Lookwalker advertising', desc: 'Lookwalker advertising uses walking brand promoters with LED boards to grab attention in crowded public and commercial areas.', image: 'assets/images/services/lookwalker.png' },
+                    { title: 'Metro Train advertising', desc: 'Metro train advertising gives brands large-scale exposure to daily commuters with high-impact interior and exterior ad formats.', image: 'assets/images/services/metro.png' },
+                    { title: 'Bus advertising', desc: 'Bus advertising places your message on high-traffic routes, reaching thousands daily with long viewing time and strong visibility.', image: 'assets/images/services/bus.png' },
+                    { title: 'Bicycle Shelter advertising', desc: 'Bicycle shelter advertising offers constant exposure to pedestrians and cyclists in local neighborhoods with cost-effective reach.', image: 'assets/images/services/bicycleshelter.png' },
+                    { title: 'Bus Stand advertising', desc: 'Bus stand advertising captures the attention of daily commuters with static branding that ensures long and repeated visibility.', image: 'assets/images/services/busstand.png' },
+                    { title: 'Metro Station advertising', desc: 'Metro station advertising delivers high footfall exposure with engaging formats placed across platforms, entry points, and walkways.', image: 'assets/images/services/metrostations.png' },
+                    { title: 'AC Express Train advertising', desc: 'AC Express train advertising provides premium visibility to long-distance travelers, offering extended engagement throughout journeys.', image: 'assets/images/services/ACtrain.png' },
+                    { title: 'Railway Station advertising', desc: 'Railway station advertising reaches massive crowds with impactful displays to engage travelers across platforms and waiting areas.', image: 'assets/images/services/railwaystation.png' },
+                    { title: 'E-Rickshaw advertising', desc: 'E-rickshaw advertising offers eco-friendly mobile branding across congested city areas with strong visibility at local touchpoints.', image: 'assets/images/services/e-richshaw.png' },
+                    { title: 'Local Train advertising', desc: 'Local train advertising delivers mass outreach by engaging daily suburban commuters through exterior wraps and interior panels.', image: 'assets/images/services/localtrain.png' },
+                    { title: 'Tricycle Branding advertising', desc: 'Tricycle branding provides street-level mobile promotion with slow-moving visibility ideal for crowded markets and local zones.', image: 'assets/images/services/tricycle.png' },
+                    { title: 'Canter Activity advertising', desc: 'Canter activity advertising uses branded vehicles with audio-visual displays for on-ground promotions and hyperlocal engagement.', image: 'assets/images/services/canter.png' },
+                    { title: 'No Parking Board advertising', desc: 'No-parking board advertising provides long-term static visibility at residential and commercial spots with continuous brand recall.', image: 'assets/images/services/gasbiill.png' },
+                    { title: 'Electricity Bills advertising', desc: 'Electricity bill advertising reaches households directly by placing your brand message on mandatory monthly utility bill statements.', image: 'assets/images/services/bill.jpeg' },
+                    { title: 'Gas Bills advertising', desc: 'Gas bill advertising ensures guaranteed household reach by delivering your brand message through essential monthly gas receipts.', image: 'assets/images/services/gasbiill.png' },
+                    { title: 'RWA Branding advertising', desc: 'RWA branding targets gated societies through notice boards, events, and resident touchpoints to build strong local brand trust.', image: 'assets/images/services/rwa.png' },
+                    { title: 'Society Promotional advertising', desc: 'Society promotional advertising connects brands with families inside gated communities through stalls, banners, and outreach drives.', image: 'assets/images/services/society.png' },
                     { title: 'Pamphlet Insertion advertising', desc: 'Pamphlet insertion advertising delivers your message directly inside newspapers, ensuring doorstep reach with high local targeting.' },
                     { title: 'Apartment advertising', desc: 'Apartment advertising engages residents through lift panels, lobby displays, and gate branding for consistent daily visibility.' },
-                    { title: 'Umbrella advertising', desc: 'Umbrella advertising offers moving outdoor visibility with branded umbrellas placed at stalls, vendors, and crowded marketplaces.' },
-                    { title: 'Shop Branding advertising', desc: 'Shop branding enhances store visibility with signboards, posters, and front-facade designs to attract local walk-in customers.' },
-                    { title: 'Mall advertising', desc: 'Mall advertising engages shoppers with premium displays placed at entry zones, walkways, and food courts for strong brand recall.' },
-                    { title: 'Race Course advertising', desc: 'Race course advertising targets elite audiences with eye-catching placements across tracks, stands, and event areas for impact.' },
-                    { title: 'Cricket Stadium advertising', desc: 'Cricket stadium advertising offers massive visibility to live crowds and broadcast viewers through boards, screens, and stands.' },
-                    { title: 'Golf Course advertising', desc: 'Golf course advertising reaches high-income audiences with subtle, premium placements around greens, fairways, and club zones.' },
-                    { title: 'Sports Turf advertising', desc: 'Sports turf advertising places your message across playgrounds and arenas, capturing attention during matches and training.' },
-                    { title: 'Dabbawala advertising', desc: 'Dabbawala advertising uses Mumbai’s delivery network to carry branded messages directly to thousands of office workers daily.' },
-                    { title: 'Cafe Coffee Day advertising', desc: 'Cafe Coffee Day advertising connects brands with young professionals through table branding, posters, and in-store displays.' },
-                    { title: 'Food Packaging advertising', desc: 'Food packaging advertising ensures direct household visibility by placing brand messages on everyday packaged food items.' },
-                    { title: 'IRCTC Catering advertising', desc: 'IRCTC catering advertising reaches train travelers through meal boxes, tray mats, and packaging for long-duration visibility.' },
-                    { title: 'McDonald’s advertising', desc: 'McDonald’s advertising delivers strong youth engagement through in-store displays, tray liners, packaging, and digital screens.' },
-                    { title: 'Water Bottle advertising', desc: 'Water bottle advertising offers high-frequency recall as branded bottles travel across offices, events, gyms, and public places.' },
-                    { title: 'Vending Machines advertising', desc: 'Vending machine advertising provides targeted branding at offices, hospitals, and malls with constant visibility to buyers.' },
+                    { title: 'Umbrella advertising', desc: 'Umbrella advertising offers moving outdoor visibility with branded umbrellas placed at stalls, vendors, and crowded marketplaces.', image: 'assets/images/services/umbrella.png' },
+                    { title: 'Shop Branding advertising', desc: 'Shop branding enhances store visibility with signboards, posters, and front-facade designs to attract local walk-in customers.', image: 'assets/images/services/shop.png' },
+                    { title: 'Mall advertising', desc: 'Mall advertising engages shoppers with premium displays placed at entry zones, walkways, and food courts for strong brand recall.', image: 'assets/images/services/mall.png' },
+                    { title: 'Race Course advertising', desc: 'Race course advertising targets elite audiences with eye-catching placements across tracks, stands, and event areas for impact.', image: 'assets/images/services/race.png' },
+                    { title: 'Cricket Stadium advertising', desc: 'Cricket stadium advertising offers massive visibility to live crowds and broadcast viewers through boards, screens, and stands.', image: 'assets/images/services/cricket.png' },
+                    { title: 'Golf Course advertising', desc: 'Golf course advertising reaches high-income audiences with subtle, premium placements around greens, fairways, and club zones.', image: 'assets/images/services/golf.png' },
+                    { title: 'Sports Turf advertising', desc: 'Sports turf advertising places your message across playgrounds and arenas, capturing attention during matches and training.', image: 'assets/images/services/turf.png' },
+                    { title: 'Dabbawala advertising', desc: 'Dabbawala advertising uses Mumbai’s delivery network to carry branded messages directly to thousands of office workers daily.', image: 'assets/images/services/dabbawala.png' },
+                    { title: 'Cafe Coffee Day advertising', desc: 'Cafe Coffee Day advertising connects brands with young professionals through table branding, posters, and in-store displays.', image: 'assets/images/services/cafe.png' },
+                    { title: 'Food Packaging advertising', desc: 'Food packaging advertising ensures direct household visibility by placing brand messages on everyday packaged food items.', image: 'assets/images/services/food.png' },
+                    { title: 'IRCTC Catering advertising', desc: 'IRCTC catering advertising reaches train travelers through meal boxes, tray mats, and packaging for long-duration visibility.', image: 'assets/images/services/irctc.png' },
+                    { title: 'McDonald’s advertising', desc: 'McDonald’s advertising delivers strong youth engagement through in-store displays, tray liners, packaging, and digital screens.', image: 'assets/images/services/mcdonalds.png' },
+                    { title: 'Water Bottle advertising', desc: 'Water bottle advertising offers high-frequency recall as branded bottles travel across offices, events, gyms, and public places.', image: 'assets/images/services/waterbottle.png' },
+                    { title: 'Vending Machines advertising', desc: 'Vending machine advertising provides targeted branding at offices, hospitals, and malls with constant visibility to buyers.', image: 'assets/images/services/velding.png' },
                     { title: 'Commercial Video advertising', desc: 'Commercial video advertising delivers visual storytelling across digital platforms to boost brand awareness and engagement.' },
-                    { title: 'Kite Branding advertising', desc: 'Kite branding advertising gains massive festival visibility as branded kites fly across skylines, attracting public attention.' },
+                    { title: 'Kite Branding advertising', desc: 'Kite branding advertising gains massive festival visibility as branded kites fly across skylines, attracting public attention.', image: 'assets/images/services/kite.png' },
                     { title: 'Sky Balloon advertising', desc: 'Sky balloon advertising draws large-scale attention with towering inflatable balloons visible from distant public areas.' },
                     { title: 'IT Parks advertising', desc: 'IT park advertising targets professionals with branding at lobbies, cafeterias, elevators, and outdoor points for daily reach.' },
                     { title: 'In-Store Radio advertising', desc: 'In-store radio advertising plays branded audio messages inside retail outlets to influence shoppers at the point of purchase.' },
@@ -852,7 +859,7 @@
                                     </h3>
                                     <p>${item.desc}</p>
                                     <a href="#" class="image d-block text-center overflow-hidden">
-                                        <img src="assets/images/solutions/solution3.jpg" alt="service-image">
+                                        <img src="${item.image || 'assets/images/solutions/solution3.jpg'}" alt="service-image">
                                     </a>
                                 </div>
                             </div>
@@ -875,7 +882,7 @@
                                     </h3>
                                     <p>${item.desc}</p>
                                     <a href="#" class="image d-block text-center overflow-hidden">
-                                        <img src="assets/images/solutions/solution1.jpg" alt="service-image">
+                                        <img src="${item.image || 'assets/images/solutions/solution1.jpg'}" alt="service-image">
                                     </a>
                                 </div>
                             </div>
