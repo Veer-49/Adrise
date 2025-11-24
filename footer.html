@@ -201,3 +201,115 @@
     <img src="assets/images/icons/bold-right-arrow.svg" alt="bold-right-arrow">
 </div>
 <!-- End Back To Top -->
+
+<!-- Quote Form Modal -->
+<div class="modal fade" id="quoteModal" tabindex="-1" aria-labelledby="quoteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="quoteModalLabel">Get a Quote</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="row g-0">
+                    <!-- Left Column - Form -->
+                    <div class="col-lg-7">
+                        <div class="quote-form-left p-4 p-lg-5">
+                            <form id="quoteForm">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Name *</label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email *</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone *</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="service" class="form-label">Service *</label>
+                                    <select class="form-select" id="service" name="service" required>
+                                        <option value="">Select a service</option>
+                                        <option value="Digital">Digital</option>
+                                        <option value="BTL">BTL</option>
+                                        <option value="Outdoor">Outdoor</option>
+                                        <option value="Magazine">Magazine</option>
+                                        <option value="Newspaper">Newspaper</option>
+                                        <option value="Radio">Radio</option>
+                                        <option value="Television">Television</option>
+                                        <option value="Cinema">Cinema</option>
+                                        <option value="Airline">Airline</option>
+                                        <option value="Airport">Airport</option>
+                                    </select>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="budget" class="form-label">Budget *</label>
+                                    <select class="form-select" id="budget" name="budget" required>
+                                        <option value="">Select budget range</option>
+                                        <option value="5,000 - 10,000">₹5,000 - ₹10,000</option>
+                                        <option value="10,000 - 25,000">₹10,000 - ₹25,000</option>
+                                        <option value="25,000 - 50,000">₹25,000 - ₹50,000</option>
+                                        <option value="50,000 - 1,00,000">₹50,000 - ₹1,00,000</option>
+                                        <option value="1,00,000+">₹1,00,000+</option>
+                                    </select>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="primary-btn">
+                                        <span>Submit Quote Request</span>
+                                    </button>
+                                </div>
+                                <div id="formMessage" class="mt-3"></div>
+                            </form>
+                        </div>
+                    </div>
+                    <!-- Right Column - Company Info -->
+                    <div class="col-lg-5">
+                        <div class="quote-form-right h-100 d-flex flex-column justify-content-center text-white p-4 p-lg-5">
+                            <div class="text-center">
+                                <img src="assets/images/logo.png" alt="AdRise Logo" class="quote-logo mb-4">
+                                <h3 class="quote-title mb-3">Let's Make It Happen Together</h3>
+                                <p class="quote-description mb-4">
+                                    Transform your brand with powerful advertising solutions that drive results and elevate your market presence.
+                                </p>
+                                <div class="quote-features">
+                                    <div class="feature-item mb-3">
+                                        <i class="ri-check-line me-2"></i>
+                                        <span>Strategic Campaign Planning</span>
+                                    </div>
+                                    <div class="feature-item mb-3">
+                                        <i class="ri-check-line me-2"></i>
+                                        <span>Creative Design Solutions</span>
+                                    </div>
+                                    <div class="feature-item mb-3">
+                                        <i class="ri-check-line me-2"></i>
+                                        <span>Maximum ROI Guaranteed</span>
+                                    </div>
+                                    <div class="feature-item">
+                                        <i class="ri-check-line me-2"></i>
+                                        <span>24/7 Support & Analytics</span>
+                                    </div>
+                                </div>
+                                <div class="quote-contact mt-4">
+                                    <p class="mb-2">
+                                        <i class="ri-phone-line me-2"></i>
+                                        +91 90223 36614
+                                    </p>
+                                    <p class="mb-0">
+                                        <i class="ri-mail-line me-2"></i>
+                                        adrisemedia24@gmail.com
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Quote Form Modal -->
+
+<!-- Quote Form Script -->
+<script src="js/quote-form.js"></script>

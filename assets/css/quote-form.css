@@ -1,0 +1,312 @@
+/* Quote Form Modal Styles - Matching Website Theme */
+#quoteModal .modal-dialog {
+    max-width: 900px;
+}
+
+#quoteModal .modal-content {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+#quoteModal .modal-header {
+    padding: 25px 30px;
+    background: var(--cityadsWhiteColor);
+    border-bottom: 1px solid #f0f0f0;
+}
+
+#quoteModal .modal-title {
+    color: var(--cityadsBlackColor);
+    font-weight: 700;
+    font-size: 1.75rem;
+    font-family: var(--cityadsHeadingFontFamily, sans-serif);
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+}
+
+#quoteModal .btn-close {
+    filter: brightness(0);
+    opacity: 0.7;
+    transition: var(--cityadsTransition);
+}
+
+#quoteModal .btn-close:hover {
+    opacity: 1;
+}
+
+/* Left Column - Form */
+.quote-form-left {
+    background: var(--cityadsWhiteColor);
+}
+
+.quote-form-left .form-label {
+    font-weight: 600;
+    color: var(--cityadsBlackColor);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.quote-form-left .form-control,
+.quote-form-left .form-select {
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    transition: var(--cityadsTransition);
+    background: #fafafa;
+}
+
+.quote-form-left .form-control:focus,
+.quote-form-left .form-select:focus {
+    border-color: var(--cityadsPrimaryColor);
+    box-shadow: 0 0 0 0.2rem rgba(231, 3, 3, 0.15);
+    background: var(--cityadsWhiteColor);
+}
+
+.quote-form-left .primary-btn {
+    background: var(--cityadsPrimaryColor);
+    border: 2px solid var(--cityadsPrimaryColor);
+    border-radius: 50px;
+    padding: 10px 20px 3px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: var(--cityadsTransition);
+    color: var(--cityadsWhiteColor);
+    word-spacing: normal;
+    position: relative;
+    overflow: hidden;
+}
+
+.quote-form-left .primary-btn span {
+    padding-right: 50px;
+    position: relative;
+    display: inline-block;
+}
+
+.quote-form-left .primary-btn span::after {
+    content: '→';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    transition: var(--cityadsTransition);
+}
+
+.quote-form-left .primary-btn:hover {
+    color: var(--cityadsWhiteColor);
+    border-color: var(--cityadsPrimaryColor);
+    background-color: var(--cityadsPrimaryColor);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(231, 3, 3, 0.3);
+}
+
+.quote-form-left .primary-btn:hover span::after {
+    transform: translateY(-50%) translateX(5px);
+}
+
+/* Right Column - Company Info */
+.quote-form-right {
+    background: linear-gradient(135deg, var(--cityadsPrimaryColor) 0%, #c50202 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.quote-form-right::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+    opacity: 0.3;
+}
+
+.quote-form-right > * {
+    position: relative;
+    z-index: 2;
+}
+
+.quote-logo {
+    max-height: 80px;
+    width: auto;
+    filter: brightness(0) invert(1);
+    margin-bottom: 2rem !important;
+}
+
+.quote-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-family: var(--cityadsHeadingFontFamily, sans-serif);
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin-bottom: 1.5rem !important;
+    line-height: 1.2;
+}
+
+.quote-description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    opacity: 0.9;
+    margin-bottom: 2rem !important;
+}
+
+.quote-features {
+    margin-bottom: 2rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem !important;
+    opacity: 0.95;
+}
+
+.feature-item i {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-right: 0.5rem;
+    font-weight: bold;
+}
+
+.quote-contact p {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem !important;
+    opacity: 0.9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quote-contact i {
+    margin-right: 0.5rem;
+    font-size: 1rem;
+}
+
+/* Form Messages */
+#quoteModal .alert {
+    border-radius: 10px;
+    border: none;
+    padding: 12px 15px;
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+#quoteModal .alert-info {
+    background-color: #e3f2fd;
+    color: #1976d2;
+}
+
+#quoteModal .alert-success {
+    background-color: #e8f5e8;
+    color: #2e7d32;
+}
+
+#quoteModal .alert-danger {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+/* Form Validation */
+.quote-form-left .form-control:invalid,
+.quote-form-left .form-select:invalid {
+    border-color: #dc3545;
+}
+
+.quote-form-left .form-control:valid,
+.quote-form-left .form-select:valid {
+    border-color: #28a745;
+}
+
+/* Responsive Design */
+@media (max-width: 991px) {
+    #quoteModal .modal-dialog {
+        max-width: 700px;
+        margin: 15px;
+    }
+    
+    .quote-form-left,
+    .quote-form-right {
+        padding: 2rem !important;
+    }
+    
+    .quote-title {
+        font-size: 1.5rem;
+    }
+    
+    .quote-logo {
+        max-height: 60px;
+    }
+}
+
+@media (max-width: 767px) {
+    #quoteModal .modal-dialog {
+        max-width: 100%;
+        margin: 0;
+        height: 100vh;
+    }
+    
+    #quoteModal .modal-content {
+        height: 100vh;
+        border-radius: 0;
+    }
+    
+    #quoteModal .modal-body {
+        height: calc(100vh - 70px);
+        overflow-y: auto;
+    }
+    
+    .quote-form-right {
+        min-height: 300px;
+    }
+    
+    .quote-title {
+        font-size: 1.25rem;
+    }
+    
+    .quote-description {
+        font-size: 0.85rem;
+    }
+    
+    .feature-item {
+        font-size: 0.8rem;
+    }
+    
+    .quote-contact p {
+        font-size: 0.8rem;
+    }
+}
+
+/* Animation for modal entrance */
+#quoteModal .modal-dialog {
+    transform: scale(0.9);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+#quoteModal.show .modal-dialog {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Custom scrollbar for mobile */
+@media (max-width: 767px) {
+    #quoteModal .modal-body::-webkit-scrollbar {
+        width: 6px;
+    }
+    
+    #quoteModal .modal-body::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+    
+    #quoteModal .modal-body::-webkit-scrollbar-thumb {
+        background: var(--cityadsPrimaryColor);
+        border-radius: 3px;
+    }
+}

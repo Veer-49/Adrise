@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - AdRise Media</title>
+    <link href="https://fonts.googleapis.com/css2?family=MangoGrotesque:wght@400;600;700&family=PolySans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'PolySans', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #E70303 0%, #c50202 100%);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-text {
+            font-family: 'MangoGrotesque', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-family: 'PolySans', sans-serif;
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+        
+        .content {
+            padding: 40px 30px;
+            background: #1a1a1a;
+        }
+        
+        .thank-you {
+            font-family: 'MangoGrotesque', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #ccc;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .message {
+            background: #2a2a2a;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            margin-bottom: 30px;
+        }
+        
+        .message-text {
+            font-size: 16px;
+            color: #ffffff;
+            line-height: 1.7;
+        }
+        
+        .quote-details {
+            background: linear-gradient(135deg, rgba(231, 3, 3, 0.15) 0%, rgba(197, 2, 2, 0.05) 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(231, 3, 3, 0.3);
+        }
+        
+        .details-title {
+            font-family: 'MangoGrotesque', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #E70303;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-size: 14px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .detail-value {
+            font-size: 14px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        
+        .next-steps {
+            background: #2a2a2a;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            margin-bottom: 30px;
+        }
+        
+        .next-steps-title {
+            font-family: 'MangoGrotesque', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        
+        .steps-list {
+            list-style: none;
+        }
+        
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        
+        .step-number {
+            background: #E70303;
+            color: #ffffff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-text {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .contact-section {
+            background: #050505;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+        
+        .contact-title {
+            font-family: 'MangoGrotesque', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #ffffff;
+        }
+        
+        .contact-item i {
+            margin-right: 8px;
+            color: #E70303;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-link {
+            width: 36px;
+            height: 36px;
+            background: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: #E70303;
+            border-color: #E70303;
+            transform: translateY(-2px);
+        }
+        
+        .footer {
+            background: #0a0a0a;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+        
+        .footer-text {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        @media (max-width: 600px) {
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .thank-you {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo-text">AdRise</div>
+                <div class="tagline">Let's Make It Happen Together</div>
+            </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <h1 class="thank-you">Thank You!</h1>
+            <p class="subtitle">Your quote request has been received successfully</p>
+            
+            <!-- Message -->
+            <div class="message">
+                <p class="message-text">
+                    Dear {{name}},<br><br>
+                    
+                    Thank you for choosing AdRise Media for your advertising needs! We've received your quote request and our team is excited to work with you. One of our advertising specialists will review your requirements and contact you within 24 hours to discuss your project in detail.
+                </p>
+            </div>
+            
+            <!-- Quote Details -->
+            <div class="quote-details">
+                <div class="details-title">Your Quote Request</div>
+                <div class="detail-item">
+                    <span class="detail-label">Service</span>
+                    <span class="detail-value">{{service}}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Budget Range</span>
+                    <span class="detail-value">{{budget}}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Email</span>
+                    <span class="detail-value">{{email}}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Phone</span>
+                    <span class="detail-value">{{phone}}</span>
+                </div>
+            </div>
+            
+            <!-- Next Steps -->
+            <div class="next-steps">
+                <div class="next-steps-title">What Happens Next?</div>
+                <ul class="steps-list">
+                    <li class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-text">Our team reviews your requirements and prepares a customized proposal</div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-text">You'll receive a detailed quote within 24-48 hours</div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-text">Schedule a call to discuss strategy and campaign details</div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-text">Launch your successful advertising campaign with AdRise</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <div class="contact-title">Need to Reach Us?</div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i>📱</i>
+                    <span>+91 90223 36614</span>
+                </div>
+                <div class="contact-item">
+                    <i>✉️</i>
+                    <span>adrisemedia24@gmail.com</span>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-link">
+                    <i>f</i>
+                </a>
+                <a href="#" class="social-link">
+                    <i>📷</i>
+                </a>
+                <a href="#" class="social-link">
+                    <i>in</i>
+                </a>
+                <a href="#" class="social-link">
+                    <i>🐦</i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-text">
+                This is an automated confirmation email. Please do not reply to this message.<br>
+                © 2025 AdRise Media | All Rights Reserved
+            </div>
+        </div>
+    </div>
+</body>
+</html>
