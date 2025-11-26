@@ -6,7 +6,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <title>Cityads - Outdoor Advertising & Billboard Agency HTML Template</title>
-        <link rel="icon" type="image/png" href="assets/images/favicon.ico">
+        <link rel="icon" type="image/png" href="assets/images/favicon.png">
+        <link rel="apple-touch-icon" href="assets/images/favicon.png">
 
         <!-- CSS Links -->
         <link rel="stylesheet" href="assets/css/bootstrap.min.css">
@@ -736,6 +737,190 @@
                     { title: 'Community Radio advertising', desc: 'Community Radio advertising offers hyper-local influence by reaching villages and towns through community issues and local events.' }
                 ];
 
+                // Television items data
+                const televisionItems = [
+                    { 
+                        title: 'Zee Network Channels', 
+                        desc: 'Advertise across all Zee Network channels with premium visibility—reach millions through top entertainment, news, movies and regional content that boosts brand impact.',
+                        channels: ['Zee TV', 'Zee Cinema', 'Zee News', 'Zee Business', 'Zee Talkies', 'Zee Kalinga', 'Zee Sarthak', 'Zee Punjabi', 'Zee Tamil', 'Zee Telugu', 'Zee Kannada', 'Zee Marathi', '&TV', 'Zee5'],
+                        image: 'assets/images/services/zeetc.jpg'
+                    },
+                    { 
+                        title: 'Sony Network Channels', 
+                        desc: 'Promote on all Sony Network channels—high-quality shows, sports and entertainment that deliver powerful reach and unmatched brand recall across audiences.',
+                        channels: ['Sony Entertainment Television', 'Sony MAX', 'Sony SAB', 'Sony PAL', 'Sony SIX', 'Sony AATH', 'Sony Marathi', 'Sony TEN', 'Sony BBC Earth', 'Sony PIX', 'Sony YAY'],
+                        image: 'assets/images/services/sony.jpg'
+                    },
+                    { 
+                        title: 'Star Network Channels', 
+                        desc: 'Boost your brand with ads on all Star Network channels—leading entertainment, sports and regional content ensuring massive reach and audience engagement.',
+                        channels: ['Star Plus', 'Star Gold', 'Star Utsav', 'Star Sports', 'Star Sports 2', 'Star Sports 3', 'Star Suvarna', 'Star Jalsha', 'Star Pravah', 'Star Vijay', 'Asianet', 'Star Maisha'],
+                        image: 'assets/images/services/starsports.jpg'
+                    },
+                    { 
+                        title: 'Viacom18 Network Channels', 
+                        desc: 'Advertise across all Viacom18 channels—Colors, MTV, Nickelodeon and more, giving your brand multi-genre presence and high-impact nationwide exposure.',
+                        channels: ['Colors TV', 'Colors Rishtey', 'MTV India', 'Nickelodeon', 'Nick HD+', 'SONY', 'Comedy Central', 'VH1', 'MTV Beats', 'Nick Jr.', 'Colors Bangla', 'Colors Marathi'],
+                        image: 'assets/images/services/viacom.png'
+                    },
+                    { 
+                        title: 'Sun Network Channels', 
+                        desc: 'Expand your reach with all Sun Network channels—South India\'s strongest entertainment platforms delivering huge, loyal viewership for your brand.',
+                        channels: ['Sun TV', 'Sun Music', 'Sun NXT', 'Gemini TV', 'Gemini Movies', 'ETV', 'Udaya TV', 'Udaya Movies', 'Udaya News', 'Kiran TV', 'Surya TV', 'Surya Movies'],
+                        image: 'assets/images/services/suntv.jpg'
+                    },
+                    { 
+                        title: 'Network18 Channels', 
+                        desc: 'Promote your brand across all Network18 channels—leading news, business and entertainment networks offering trusted, high-value audience coverage.',
+                        channels: ['CNBC TV18', 'CNN-News18', 'News18 India', 'News18 Lokmat', 'News18 Bangla', 'News18 Kerala', 'News18 Gujarati', 'News18 Rajasthan', 'News18 Urdu', 'Awaaz', 'In.com'],
+                        image: 'assets/images/services/network18.png'
+                    },
+                    { 
+                        title: 'ABP Network Channels', 
+                        desc: 'Advertise on all ABP Network channels—powerful Hindi and regional news platforms that help your brand gain strong presence and credibility nationwide.',
+                        channels: ['ABP News', 'ABP Ananda', 'ABP Majha', 'ABP Asmita', 'ABP Ganga', 'ABP Sanjha', 'ABP Live'],
+                        image: 'assets/images/services/abp.png'
+                    },
+                    { 
+                        title: 'TV9 Network Channels', 
+                        desc: 'Reach millions with ads across all TV9 channels—India\'s top regional news network delivering impactful visibility and audience trust.',
+                        channels: ['TV9 Bharatvarsh', 'TV9 Maharashtra', 'TV9 Gujarat', 'TV9 Kannada', 'TV9 Telangana', 'TV9 Andhra Pradesh', 'TV9 Tamil Nadu', 'TV9 Kerala'],
+                        image: 'assets/images/services/tv19.png'
+                    },
+                    { 
+                        title: 'NDTV Network Channels', 
+                        desc: 'Promote on all NDTV channels—premium English and Hindi news platforms known for credibility, delivering strong and influential brand reach.',
+                        channels: ['NDTV 24x7', 'NDTV India', 'NDTV Profit', 'NDTV Good Times', 'NDTV Convergence'],
+                        image: 'assets/images/services/ndtv.png'
+                    },
+                    { 
+                        title: 'Discovery Network Channels', 
+                        desc: 'Showcase your brand across all Discovery channels—factual, lifestyle and infotainment content that reaches high-quality, engaged audiences.',
+                        channels: ['Discovery Channel', 'Discovery HD', 'Discovery Science', 'Discovery Turbo', 'TLC', 'Animal Planet', 'Food Food', 'Discovery Kids', 'Eurosport'],
+                        image: 'assets/images/services/discovery.jpg'
+                    },
+                    { 
+                        title: 'Doordarshan (DD) Network Channels', 
+                        desc: 'Advertise across all DD Network channels—India\'s widest public broadcaster offering unmatched rural and urban reach for mass brand visibility.',
+                        channels: ['DD National', 'DD News', 'DD Sports', 'DD Bharati', 'DD Urdu', 'DD Kisan', 'DD Girnar', 'DD Sahyadri', 'DD Chandana', 'DD Podhigai', 'DD Retro'],
+                        image: 'assets/images/services/dordarshan.png'
+                    },
+                    { 
+                        title: '9XM Network Channels', 
+                        desc: 'Promote your brand on all 9XM channels—fun, youth-centric music networks perfect for high engagement and energetic brand connect.',
+                        channels: ['9XM', '9X Jalwa', '9X Jhakaas', '9X Tashan'],
+                        image: 'assets/images/services/9xm.png'
+                    },
+                    { 
+                        title: 'Manoranjan Network Channels', 
+                        desc: 'Advertise on all Manoranjan channels—regional entertainment with strong viewer loyalty, giving your brand excellent targeted exposure.',
+                        channels: ['Manoranjan TV', 'Manoranjan Movies', 'Manoranjan Plus'],
+                        image: 'assets/images/services/manoranjan.png'
+                    },
+                    { 
+                        title: 'Raj Network Channels', 
+                        desc: 'Promote across all Raj channels—Tamil entertainment, music and movies offering focused regional reach and strong audience engagement.',
+                        channels: ['Raj TV', 'Raj Digital Plus', 'Raj Music', 'Raj News', 'Raj TV Global'],
+                        image: 'assets/images/services/raj.jpg'
+                    },
+                    { 
+                        title: 'Enterr10 Network Channels', 
+                        desc: 'Advertise on all Enterr10 channels—regional entertainment networks delivering powerful reach across multiple states and audience groups.',
+                        channels: ['Dangal', 'Enterr10', 'Fakt Marathi', 'Maharashtra 1', 'Dhamaal TV', 'Fakt Marathi', 'Maiboli'],
+                        image: 'assets/images/services/enter10.jpg'
+                    },
+                    { 
+                        title: 'PTC Network Channels', 
+                        desc: 'Reach Punjabi audiences with ads across all PTC channels—music, news and cultural content offering deep regional brand impact.',
+                        channels: ['PTC Punjabi', 'PTC News', 'PTC Chak De', 'PTC Simran'],
+                        image: 'assets/images/services/ptc.jpg'
+                    },
+                    { 
+                        title: 'Aastha & Spiritual Network Channels', 
+                        desc: 'Promote on all Aastha spiritual channels—devotional audiences with daily high engagement perfect for trust-driven brand messaging.',
+                        channels: ['Aastha', 'Shemaroo', 'Sadhana', 'Sanskar'],
+                        image: 'assets/images/services/aastha.png'
+                    },
+                    { 
+                        title: 'Sahara Network Channels', 
+                        desc: 'Advertise on all Sahara channels—regional and national programming offering diverse audiences and strong brand visibility.',
+                        channels: ['Sahara One', 'Sahara Samay', 'FILMY'],
+                        image: 'assets/images/services/sahara.jpg'
+                    },
+                    { 
+                        title: 'Naaptol Network Channels', 
+                        desc: 'Showcase your brand on Naaptol channels—direct selling networks ideal for product promotions, lead generation and instant customer conversion.',
+                        channels: ['Naaptol', 'Shop CJ', 'TV Shop'],
+                        image: 'assets/images/services/naaptop.jpg'
+                    },
+                    { 
+                        title: 'Asianet Network Channels', 
+                        desc: 'Advertise on all Asianet channels—Kerala\'s leading entertainment and news network offering strong, loyal regional audiences.',
+                        channels: ['Asianet', 'Asianet Plus', 'Asianet Suvarna', 'Asianet News', 'Asianet Movies'],
+                        image: 'assets/images/services/asianet.png'
+                    },
+                    { 
+                        title: 'Republic Media Network Channels', 
+                        desc: 'Promote on all Republic channels—high-impact Hindi and English news platforms delivering massive national visibility and influence.',
+                        channels: ['Republic TV', 'Republic Bharat'],
+                        image: 'assets/images/services/republic.jpg'
+                    },
+                    { 
+                        title: 'Times Network Channels', 
+                        desc: 'Advertise across all Times Network channels—premium news, business and lifestyle networks for elite, high-value audience reach.',
+                        channels: ['Times Now', 'Mirror Now', 'ET Now', 'Zoom'],
+                        image: 'assets/images/services/times.png'
+                    },
+                    { 
+                        title: 'GTPL Network Channels', 
+                        desc: 'Promote your brand across GTPL channels—powerful regional cable network with deep household penetration and strong local influence.',
+                        channels: ['GTPL', 'GTPL KB', 'GTPL Cable'],
+                        image: 'assets/images/services/gtpl.png'
+                    },
+                    { 
+                        title: 'DL Network Channels', 
+                        desc: 'Advertise on all DL channels—regional networks with consistent viewership, giving your brand smart and impactful exposure.',
+                        channels: ['DL TV', 'DL Music', 'DL News'],
+                        image: 'assets/images/services/dl.png'
+                    },
+                    { 
+                        title: 'Polimer Network Channels', 
+                        desc: 'Reach Tamil audiences through all Polimer channels—top entertainment platforms offering strong family viewership and brand recall.',
+                        channels: ['Polimer TV', 'Polimer News', 'Polimer Music'],
+                        image: 'assets/images/services/polimer.jpg'
+                    },
+                    { 
+                        title: 'Captain Network Channels', 
+                        desc: 'Advertise across all Captain channels—regional news and entertainment delivering targeted, impactful reach in Tamil Nadu.',
+                        channels: ['Captain TV', 'Captain News'],
+                        image: 'assets/images/services/captain.png'
+                    },
+                    { 
+                        title: 'Kasthuri Network Channels', 
+                        desc: 'Promote your brand on all Kasthuri channels—Kannada entertainment network with loyal viewership and strong regional engagement.',
+                        channels: ['Kasthuri TV', 'Kasthuri News'],
+                        image: 'assets/images/services/kasturi.jpg'
+                    },
+                    { 
+                        title: 'Mega TV Network', 
+                        desc: 'Advertise on Mega TV Network—Tamil news and infotainment offering authentic reach and strong regional influence for your brand.',
+                        channels: ['Mega TV', 'Mega News'],
+                        image: 'assets/images/services/megatv.jpg'
+                    },
+                    { 
+                        title: 'Sadhna Network Channels', 
+                        desc: 'Reach spiritual audiences via all Sadhna channels—devotional content with loyal daily viewership, ideal for trust-building campaigns.',
+                        channels: ['Sadhna TV', 'Sadhna Plus'],
+                        image: 'assets/images/services/saadhna.jpg'
+                    },
+                    { 
+                        title: 'Bansal Network Channels', 
+                        desc: 'Advertise on all Bansal channels—strong MP & Chhattisgarh regional coverage offering focused and impactful audience reach.',
+                        channels: ['Bansal News', 'Bansal TV'],
+                        image: 'assets/images/services/bansal.jpg'
+                    }
+                ];
+
                 function renderRadioItems() {
                     let html = '<div class="row justify-content-center">';
                     radioItems.forEach(function(item, idx) {
@@ -750,6 +935,50 @@
                                     <p>${item.desc}</p>
                                     <a href="#" class="image d-block text-center overflow-hidden">
                                         <img src="assets/images/solutions/solution2.jpg" alt="service-image">
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    $servicesContainer.html(html);
+                }
+
+                function renderTelevisionItems() {
+                    let html = '<div class="row justify-content-center">';
+                    televisionItems.forEach(function(item, idx) {
+                        const num = (idx + 1).toString().padStart(2, '0');
+                        html += `
+                            <div class="col-lg-4 col-sm-6" data-category="television">
+                                <div class="solution-item">
+                                    <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
+                                    <h3 class="text-uppercase">
+                                        <a href="#">${item.title}</a>
+                                    </h3>
+                                    <p>${item.desc}</p>
+                                    <div class="channels-dropdown mb-3">
+                                        <button class="btn btn-primary w-100" type="button" data-bs-toggle="collapse" data-bs-target="#channels-${idx}" aria-expanded="false" aria-controls="channels-${idx}">
+                                            <i class="ri-tv-line me-2"></i>View All Channels (${item.channels.length})
+                                            <i class="ri-arrow-down-s-line float-end"></i>
+                                        </button>
+                                        <div class="collapse" id="channels-${idx}">
+                                            <div class="card card-body mt-2">
+                                                <h6 class="card-title">Available Channels:</h6>
+                                                <div class="channels-list">
+                                                    ${item.channels.map(channel => `
+                                                        <div class="channel-item d-flex align-items-center mb-2">
+                                                            <i class="ri-checkbox-circle-fill text-primary me-2"></i>
+                                                            <span style="color: black; font-weight: 500;">${channel}</span>
+                                                        </div>
+                                                    `).join('')}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="${item.image}" alt="${item.title}" 
+                                             style="width: 324px; height: 250px; object-fit: contain; background: #f8f9fa; padding: 10px; box-sizing: border-box;"
+                                             class="img-fluid">
                                     </a>
                                 </div>
                             </div>
@@ -807,13 +1036,13 @@
                     { title: 'Local Train advertising', desc: 'Local train advertising delivers mass outreach by engaging daily suburban commuters through exterior wraps and interior panels.', image: 'assets/images/services/localtrain.png' },
                     { title: 'Tricycle Branding advertising', desc: 'Tricycle branding provides street-level mobile promotion with slow-moving visibility ideal for crowded markets and local zones.', image: 'assets/images/services/tricycle.png' },
                     { title: 'Canter Activity advertising', desc: 'Canter activity advertising uses branded vehicles with audio-visual displays for on-ground promotions and hyperlocal engagement.', image: 'assets/images/services/canter.png' },
-                    { title: 'No Parking Board advertising', desc: 'No-parking board advertising provides long-term static visibility at residential and commercial spots with continuous brand recall.', image: 'assets/images/services/gasbiill.png' },
+                    { title: 'No Parking Board advertising', desc: 'No-parking board advertising provides long-term static visibility at residential and commercial spots with continuous brand recall.', image: 'assets/images/services/noparking.png' },
                     { title: 'Electricity Bills advertising', desc: 'Electricity bill advertising reaches households directly by placing your brand message on mandatory monthly utility bill statements.', image: 'assets/images/services/bill.jpeg' },
                     { title: 'Gas Bills advertising', desc: 'Gas bill advertising ensures guaranteed household reach by delivering your brand message through essential monthly gas receipts.', image: 'assets/images/services/gasbiill.png' },
                     { title: 'RWA Branding advertising', desc: 'RWA branding targets gated societies through notice boards, events, and resident touchpoints to build strong local brand trust.', image: 'assets/images/services/rwa.png' },
                     { title: 'Society Promotional advertising', desc: 'Society promotional advertising connects brands with families inside gated communities through stalls, banners, and outreach drives.', image: 'assets/images/services/society.png' },
-                    { title: 'Pamphlet Insertion advertising', desc: 'Pamphlet insertion advertising delivers your message directly inside newspapers, ensuring doorstep reach with high local targeting.' },
-                    { title: 'Apartment advertising', desc: 'Apartment advertising engages residents through lift panels, lobby displays, and gate branding for consistent daily visibility.' },
+                    { title: 'Pamphlet Insertion advertising', desc: 'Pamphlet insertion advertising delivers your message directly inside newspapers, ensuring doorstep reach with high local targeting.', image: 'assets/images/services/pamphlet.png' },
+                    { title: 'Apartment advertising', desc: 'Apartment advertising engages residents through lift panels, lobby displays, and gate branding for consistent daily visibility.', image: 'assets/images/services/apartment.png' },
                     { title: 'Umbrella advertising', desc: 'Umbrella advertising offers moving outdoor visibility with branded umbrellas placed at stalls, vendors, and crowded marketplaces.', image: 'assets/images/services/umbrella.png' },
                     { title: 'Shop Branding advertising', desc: 'Shop branding enhances store visibility with signboards, posters, and front-facade designs to attract local walk-in customers.', image: 'assets/images/services/shop.png' },
                     { title: 'Mall advertising', desc: 'Mall advertising engages shoppers with premium displays placed at entry zones, walkways, and food courts for strong brand recall.', image: 'assets/images/services/mall.png' },
@@ -821,29 +1050,29 @@
                     { title: 'Cricket Stadium advertising', desc: 'Cricket stadium advertising offers massive visibility to live crowds and broadcast viewers through boards, screens, and stands.', image: 'assets/images/services/cricket.png' },
                     { title: 'Golf Course advertising', desc: 'Golf course advertising reaches high-income audiences with subtle, premium placements around greens, fairways, and club zones.', image: 'assets/images/services/golf.png' },
                     { title: 'Sports Turf advertising', desc: 'Sports turf advertising places your message across playgrounds and arenas, capturing attention during matches and training.', image: 'assets/images/services/turf.png' },
-                    { title: 'Dabbawala advertising', desc: 'Dabbawala advertising uses Mumbai’s delivery network to carry branded messages directly to thousands of office workers daily.', image: 'assets/images/services/dabbawala.png' },
+                    { title: 'Dabbawala advertising', desc: 'Dabbawala advertising uses Mumbai\'s delivery network to carry branded messages directly to thousands of office workers daily.', image: 'assets/images/services/dabbawala.png' },
                     { title: 'Cafe Coffee Day advertising', desc: 'Cafe Coffee Day advertising connects brands with young professionals through table branding, posters, and in-store displays.', image: 'assets/images/services/cafe.png' },
                     { title: 'Food Packaging advertising', desc: 'Food packaging advertising ensures direct household visibility by placing brand messages on everyday packaged food items.', image: 'assets/images/services/food.png' },
                     { title: 'IRCTC Catering advertising', desc: 'IRCTC catering advertising reaches train travelers through meal boxes, tray mats, and packaging for long-duration visibility.', image: 'assets/images/services/irctc.png' },
-                    { title: 'McDonald’s advertising', desc: 'McDonald’s advertising delivers strong youth engagement through in-store displays, tray liners, packaging, and digital screens.', image: 'assets/images/services/mcdonalds.png' },
+                    { title: 'McDonald\'s advertising', desc: 'McDonald\'s advertising delivers strong youth engagement through in-store displays, tray liners, packaging, and digital screens.', image: 'assets/images/services/mcdonalds.png' },
                     { title: 'Water Bottle advertising', desc: 'Water bottle advertising offers high-frequency recall as branded bottles travel across offices, events, gyms, and public places.', image: 'assets/images/services/waterbottle.png' },
                     { title: 'Vending Machines advertising', desc: 'Vending machine advertising provides targeted branding at offices, hospitals, and malls with constant visibility to buyers.', image: 'assets/images/services/velding.png' },
-                    { title: 'Commercial Video advertising', desc: 'Commercial video advertising delivers visual storytelling across digital platforms to boost brand awareness and engagement.' },
+                    { title: 'Commercial Video advertising', desc: 'Commercial video advertising delivers visual storytelling across digital platforms to boost brand awareness and engagement.', image: 'assets/images/services/videoad.png' },
                     { title: 'Kite Branding advertising', desc: 'Kite branding advertising gains massive festival visibility as branded kites fly across skylines, attracting public attention.', image: 'assets/images/services/kite.png' },
-                    { title: 'Sky Balloon advertising', desc: 'Sky balloon advertising draws large-scale attention with towering inflatable balloons visible from distant public areas.' },
-                    { title: 'IT Parks advertising', desc: 'IT park advertising targets professionals with branding at lobbies, cafeterias, elevators, and outdoor points for daily reach.' },
-                    { title: 'In-Store Radio advertising', desc: 'In-store radio advertising plays branded audio messages inside retail outlets to influence shoppers at the point of purchase.' },
-                    { title: 'Billing Machine advertising', desc: 'Billing machine advertising offers last-moment visibility by placing brand messages on receipts customers receive at checkout.' },
-                    { title: 'Salon advertising', desc: 'Salon advertising targets beauty-conscious customers through posters, mirror decals, product displays, and waiting-area media.' },
-                    { title: 'Gym advertising', desc: 'Gym advertising engages health-focused audiences using wall branding, equipment stickers, and locker-room placements.' },
-                    { title: 'ATM advertising', desc: 'ATM advertising provides continuous exposure through screens, receipts, and kiosk panels where users engage closely.' },
-                    { title: 'Club advertising', desc: 'Club advertising reaches premium nightlife audiences with branding on tables, entry zones, bar counters, and digital screens.' },
-                    { title: 'Festival advertising', desc: 'Festival advertising boosts visibility through event branding, stalls, banners, and product placement at crowded celebrations.' },
-                    { title: 'Ticket Window Digital Screen advertising', desc: 'Ticket window digital screen advertising captures attention with dynamic ads shown to buyers at busy booking counters.' },
-                    { title: 'Business Hotels and Offices advertising', desc: 'Business hotels and offices advertising targets decision-makers through lobby displays, lifts, meeting areas, and lounges.' },
-                    { title: 'Diagnostic Center advertising', desc: 'Diagnostic center advertising reaches families and patients through waiting-area screens, posters, and sample kit branding.' },
-                    { title: 'Business Process Consulting advertising', desc: 'Business process consulting advertising highlights service value by promoting workflow optimization solutions to companies.' },
-                    { title: 'Strategic Management Consulting advertising', desc: 'Strategic management consulting advertising showcases expertise in helping businesses grow through guided planning methods.' }
+                    { title: 'Sky Balloon advertising', desc: 'Sky balloon advertising draws large-scale attention with towering inflatable balloons visible from distant public areas.', image: 'assets/images/services/airballon.jpg' },
+                    { title: 'IT Parks advertising', desc: 'IT park advertising targets professionals with branding at lobbies, cafeterias, elevators, and outdoor points for daily reach.', image: 'assets/images/services/itpark.png' },
+                    { title: 'In-Store Radio advertising', desc: 'In-store radio advertising plays branded audio messages inside retail outlets to influence shoppers at the point of purchase.', image: 'assets/images/services/instore.png' },
+                    { title: 'Billing Machine advertising', desc: 'Billing machine advertising offers last-moment visibility by placing brand messages on receipts customers receive at checkout.', image: 'assets/images/services/billmachine.png' },
+                    { title: 'Salon advertising', desc: 'Salon advertising targets beauty-conscious customers through posters, mirror decals, product displays, and waiting-area media.', image: 'assets/images/services/salon.png' },
+                    { title: 'Gym advertising', desc: 'Gym advertising engages health-focused audiences using wall branding, equipment stickers, and locker-room placements.', image: 'assets/images/services/gym.png' },
+                    { title: 'ATM advertising', desc: 'ATM advertising provides continuous exposure through screens, receipts, and kiosk panels where users engage closely.', image: 'assets/images/services/atm.png' },
+                    { title: 'Club advertising', desc: 'Club advertising reaches premium nightlife audiences with branding on tables, entry zones, bar counters, and digital screens.', image: 'assets/images/services/club.png' },
+                    { title: 'Festival advertising', desc: 'Festival advertising boosts visibility through event branding, stalls, banners, and product placement at crowded celebrations.', image: 'assets/images/services/festival.png' },
+                    { title: 'Ticket Window Digital Screen advertising', desc: 'Ticket window digital screen advertising captures attention with dynamic ads shown to buyers at busy booking counters.', image: 'assets/images/services/ticket.png' },
+                    { title: 'Business Hotels and Offices advertising', desc: 'Business hotels and offices advertising targets decision-makers through lobby displays, lifts, meeting areas, and lounges.', image: 'assets/images/services/businesshotel.png' },
+                    { title: 'Diagnostic Center advertising', desc: 'Diagnostic center advertising reaches families and patients through waiting-area screens, posters, and sample kit branding.', image: 'assets/images/services/diagnostic.png' },
+                    { title: 'Business Process Consulting advertising', desc: 'Business process consulting advertising highlights service value by promoting workflow optimization solutions to companies.', image: 'assets/images/services/businessprocess.png' },
+                    { title: 'Strategic Management Consulting advertising', desc: 'Strategic management consulting advertising showcases expertise in helping businesses grow through guided planning methods.', image: 'assets/images/services/strategic.png' }
                 ];
 
                 function renderBtlItems() {
@@ -894,23 +1123,23 @@
 
                 // Airline items data
                 const airlineItems = [
-                    { title: 'Indigo Domestic advertising', desc: 'Indigo Domestic advertising offers high-frequency visibility to Indian travelers through seatbacks, tray tables, and cabin branding.' },
-                    { title: 'Air Asia advertising', desc: 'Air Asia advertising provides impactful reach with in-flight branding, digital screens, and onboard touchpoints targeting budget flyers.' },
-                    { title: 'GoAir advertising', desc: 'GoAir advertising delivers focused exposure to domestic passengers using seat branding, cabin panels, and in-flight engagement formats.' },
-                    { title: 'Indigo International advertising', desc: 'Indigo International advertising connects brands with global travelers through premium in-flight placements and long travel durations.' },
-                    { title: 'Air India International advertising', desc: 'Air India International advertising reaches diverse international passengers with high-impact cabin branding and long-view formats.' },
-                    { title: 'Akasa Air advertising', desc: 'Akasa Air advertising offers modern in-flight visibility through seat branding, digital screens, and onboard announcement integration.' },
-                    { title: 'FitsAir advertising', desc: 'FitsAir advertising targets regional travelers with cost-effective cabin branding options across seatbacks, tray cards, and panels.' },
-                    { title: 'SpiceJet advertising', desc: 'SpiceJet advertising provides mass domestic outreach through seat branding, overhead panels, and interactive onboard placements.' },
-                    { title: 'Air India advertising', desc: 'Air India advertising engages a wide mix of travelers with premium in-flight branding across cabins, meal trays, and screen spaces.' },
-                    { title: 'Air Costa advertising', desc: 'Air Costa advertising delivers regional passenger reach through compact cabin branding, seat placements, and in-flight messaging.' },
-                    { title: 'Vistara advertising', desc: 'Vistara advertising targets premium flyers with elegant in-flight branding, menu placements, and high-quality cabin touchpoints.' }
+                    { title: 'Indigo Domestic advertising', desc: 'Indigo Domestic advertising offers high-frequency visibility to Indian travelers through seatbacks, tray tables, and cabin branding.', image: 'assets/images/services/indigo.png' },
+                    { title: 'Air Asia advertising', desc: 'Air Asia advertising provides impactful reach with in-flight branding, digital screens, and onboard touchpoints targeting budget flyers.', image: 'assets/images/services/asia.png' },
+                    { title: 'GoAir advertising', desc: 'GoAir advertising delivers focused exposure to domestic passengers using seat branding, cabin panels, and in-flight engagement formats.', image: 'assets/images/services/goair.png' },
+                    { title: 'Indigo International advertising', desc: 'Indigo International advertising connects brands with global travelers through premium in-flight placements and long travel durations.', image: 'assets/images/services/indigo.png' },
+                    { title: 'Air India International advertising', desc: 'Air India International advertising reaches diverse international passengers with high-impact cabin branding and long-view formats.', image: 'assets/images/services/airindia.png' },
+                    { title: 'Akasa Air advertising', desc: 'Akasa Air advertising offers modern in-flight visibility through seat branding, digital screens, and onboard announcement integration.', image: 'assets/images/services/aksara.png' },
+                    { title: 'FitsAir advertising', desc: 'FitsAir advertising targets regional travelers with cost-effective cabin branding options across seatbacks, tray cards, and panels.', image: 'assets/images/services/fitsair.png' },
+                    { title: 'SpiceJet advertising', desc: 'SpiceJet advertising provides mass domestic outreach through seat branding, overhead panels, and interactive onboard placements.', image: 'assets/images/services/spicejet.png' },
+                    { title: 'Air India advertising', desc: 'Air India advertising engages a wide mix of travelers with premium in-flight branding across cabins, meal trays, and screen spaces.', image: 'assets/images/services/airindia.png' },
+                    { title: 'Air Costa advertising', desc: 'Air Costa advertising delivers regional passenger reach through compact cabin branding, seat placements, and in-flight messaging.', image: 'assets/images/services/aircoasta.png' },
+                    { title: 'Vistara advertising', desc: 'Vistara advertising targets premium flyers with elegant in-flight branding, menu placements, and high-quality cabin touchpoints.', image: 'assets/images/services/vistara.png' }
                 ];
 
                 // Airport items data
                 const airportItems = [
-                    { title: 'Airport advertising', desc: 'Airport advertising targets premium travelers with high-impact displays across terminals, check-in zones, and walkways for strong visibility.' },
-                    { title: 'Airport Lounge advertising', desc: 'Airport lounge advertising engages high-value flyers through exclusive branding inside premium waiting areas with long dwell time.' }
+                    { title: 'Airport advertising', desc: 'Airport advertising targets premium travelers with high-impact displays across terminals, check-in zones, and walkways for strong visibility.', image: 'assets/images/services/airort.png' },
+                    { title: 'Airport Lounge advertising', desc: 'Airport lounge advertising engages high-value flyers through exclusive branding inside premium waiting areas with long dwell time.', image: 'assets/images/services/airportlaunge.png' }
                 ];
 
                 function renderAirportItems() {
@@ -926,7 +1155,7 @@
                                     </h3>
                                     <p>${item.desc}</p>
                                     <a href="#" class="image d-block text-center overflow-hidden">
-                                        <img src="assets/images/solutions/solution5.jpg" alt="service-image">
+                                        <img src="${item.image}" alt="${item.title}">
                                     </a>
                                 </div>
                             </div>
@@ -949,7 +1178,7 @@
                                     </h3>
                                     <p>${item.desc}</p>
                                     <a href="#" class="image d-block text-center overflow-hidden">
-                                        <img src="assets/images/solutions/solution6.jpg" alt="service-image">
+                                        <img src="${item.image}" alt="${item.title}">
                                     </a>
                                 </div>
                             </div>
@@ -970,6 +1199,13 @@
                     if (filterValue === 'radio') {
                         renderRadioItems();
                         // Reveal with animation class if needed
+                        $('#servicesContainer').find('.solution-item').removeClass('hidden');
+                        return;
+                    }
+
+                    // Television special case: render television items
+                    if (filterValue === 'television') {
+                        renderTelevisionItems();
                         $('#servicesContainer').find('.solution-item').removeClass('hidden');
                         return;
                     }
