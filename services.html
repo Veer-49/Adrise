@@ -573,6 +573,27 @@
         <script src="assets/js/jquery.min.js"></script>
         <script>
             $(document).ready(function() {
+                // Handle URL parameter filtering
+                function getUrlParameter(name) {
+                    name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+                    var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+                    var results = regex.exec(location.search);
+                    return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+                }
+                
+                // Check for filter parameter and apply it
+                var filterParam = getUrlParameter('filter');
+                if (filterParam) {
+                    // Remove active class from all filters
+                    $('.filter-card').removeClass('active');
+                    // Add active class to the matching filter
+                    $('.filter-card[data-filter="' + filterParam + '"]').addClass('active');
+                    // Trigger click on the matching filter
+                    setTimeout(function() {
+                        $('.filter-card[data-filter="' + filterParam + '"]').click();
+                    }, 100);
+                }
+                
                 // Scroll functionality
                 const $scrollTrack = $('.scroll-track');
                 const $scrollThumb = $('.scroll-thumb');
