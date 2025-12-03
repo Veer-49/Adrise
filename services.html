@@ -5,7 +5,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>Cityads - Outdoor Advertising & Billboard Agency HTML Template</title>
+        <title>Adrise Media</title>
         <link rel="icon" type="image/png" href="assets/images/favicon.png">
         <link rel="apple-touch-icon" href="assets/images/favicon.png">
 
@@ -28,12 +28,69 @@
         <!-- Header will be loaded here by load-header.js -->
 
                 <!-- Page Banner -->
+        <style>
+            .page-banner-area {
+                background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 25%, #2a2a2a 50%, #ff0000 75%, #cc0000 100%) !important;
+                height: 250px !important;
+                display: flex !important;
+                align-items: center !important;
+                position: relative !important;
+                overflow: hidden !important;
+            }
+            .page-banner-area::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(45deg, rgba(255,0,0,0.1) 0%, transparent 50%, rgba(255,0,0,0.1) 100%);
+                animation: shimmer 4s ease-in-out infinite;
+            }
+            @keyframes shimmer {
+                0% { transform: translateX(-100%); }
+                100% { transform: translateX(100%); }
+            }
+            .page-banner-inner-area {
+                background: none !important;
+                padding: 40px 0 !important;
+                position: relative !important;
+                z-index: 2 !important;
+            }
+            .page-banner-inner-area h2 {
+                font-size: 2.5rem !important;
+                font-weight: 700 !important;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.5) !important;
+                margin-bottom: 15px !important;
+                color: #ffffff !important;
+            }
+            .page-banner-inner-area ul {
+                background: rgba(255,0,0,0.15) !important;
+                padding: 10px 20px !important;
+                border-radius: 25px !important;
+                backdrop-filter: blur(10px) !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                border: 1px solid rgba(255,0,0,0.3) !important;
+            }
+            .page-banner-inner-area ul li {
+                margin: 0 5px !important;
+            }
+            .page-banner-inner-area ul li a {
+                color: #ffffff !important;
+                text-decoration: none !important;
+                transition: all 0.3s ease !important;
+            }
+            .page-banner-inner-area ul li a:hover {
+                color: #ff0000 !important;
+            }
+            .page-banner-inner-area ul li span {
+                color: #ff0000 !important;
+            }
+        </style>
         <div class="page-banner-area">
             <div class="container">
-                <div
-                    class="page-banner-inner-area text-center position-relative z-1"
-                    style="background-image: url(assets/images/page-banner-bg.jpg);"
-                >
+                <div class="page-banner-inner-area text-center position-relative z-1">
                     <h2 class="text-uppercase text-white text_animation">
                         Services
                     </h2>
@@ -42,6 +99,9 @@
                             <a href="index.html">
                                 Home
                             </a>
+                        </li>
+                        <li class="d-inline-block position-relative">
+                            <span>→</span>
                         </li>
                         <li class="d-inline-block position-relative">
                             Services
@@ -58,12 +118,6 @@
                 <div class="filters-wrapper">
                     <div class="filters-scroll">
                         <div class="filters d-flex" id="serviceFilters">
-                            <button class="filter-card active" data-filter="all">
-                                <div class="filter-icon">
-                                    <i class="ri-apps-2-fill"></i>
-                                </div>
-                                <span>All Services</span>
-                            </button>
                             <button class="filter-card" data-filter="digital">
                                 <div class="filter-icon">
                                     <i class="ri-global-line"></i>
@@ -151,145 +205,7 @@
         <div class="solutions-area pb-90">
             <div class="container">
                 <div class="row justify-content-center" id="servicesContainer">
-                <div class="row justify-content-center">
-                    <div class="col-lg-4 col-sm-6">
-                        <div class="solution-item">
-                            <div class="number d-flex align-items-center justify-content-center rounded-circle">
-                                01
-                            </div>
-                            <h3 class="text-uppercase">
-                                <a href="service-details.html">
-                                    Metro Ads
-                                </a>
-                            </h3>
-                            <p>
-                                Billboard advertising is a powerful marketing tool that he businesses gain visibility and reach their target audience.
-                            </p>
-                            <a href="service-details.html" class="image d-block text-center overflow-hidden">
-                                <img src="assets/images/solutions/solution2.jpg" alt="solution-image">
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-6" data-category="outdoor">
-                        <div class="solution-item">
-                            <div class="number d-flex align-items-center justify-content-center rounded-circle">
-                                02
-                            </div>
-                            <h3 class="text-uppercase">
-                                <a href="service-details.html">
-                                    Mobile Billboard
-                                </a>
-                            </h3>
-                            <p>
-                                Billboard advertising is a powerful marketing tool that he businesses gain visibility and reach their target audience.
-                            </p>
-                            <a href="service-details.html" class="image d-block text-center overflow-hidden">
-                                <img src="assets/images/solutions/solution1.jpg" alt="solution-image">
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-6" data-category="digital">
-                        <div class="solution-item">
-                            <div class="number d-flex align-items-center justify-content-center rounded-circle">
-                                03
-                            </div>
-                            <h3 class="text-uppercase">
-                                <a href="service-details.html">
-                                    Digital Displays
-                                </a>
-                            </h3>
-                            <p>
-                                Billboard advertising is a powerful marketing tool that he businesses gain visibility and reach their target audience.
-                            </p>
-                            <a href="service-details.html" class="image d-block text-center overflow-hidden">
-                                <img src="assets/images/solutions/solution5.jpg" alt="solution-image">
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-6" data-category="btl">
-                        <div class="solution-item">
-                            <div class="number d-flex align-items-center justify-content-center rounded-circle">
-                                04
-                            </div>
-                            <h3 class="text-uppercase">
-                                <a href="#">
-                                    Transit Media
-                                </a>
-                            </h3>
-                            <p>
-                                Billboard advertising is a powerful marketing tool that he businesses gain visibility and reach their target audience.
-                            </p>
-                            <a href="#" class="image d-block text-center overflow-hidden">
-                                <img src="assets/images/solutions/solution3.jpg" alt="solution-image">
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-6" data-category="outdoor">
-                        <div class="solution-item">
-                            <div class="number d-flex align-items-center justify-content-center rounded-circle">
-                                05
-                            </div>
-                            <h3 class="text-uppercase">
-                                <a href="service-details.html">
-                                    Bus Shelter
-                                </a>
-                            </h3>
-                            <p>
-                                Billboard advertising is a powerful marketing tool that he businesses gain visibility and reach their target audience.
-                            </p>
-                            <a href="service-details.html" class="image d-block text-center overflow-hidden">
-                                <img src="assets/images/solutions/solution4.jpg" alt="solution-image">
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-6" data-category="digital">
-                        <div class="solution-item">
-                            <div class="number d-flex align-items-center justify-content-center rounded-circle">
-                                06
-                            </div>
-                            <h3 class="text-uppercase">
-                                <a href="service-details.html">
-                                    Social Branding
-                                </a>
-                            </h3>
-                            <p>
-                                Billboard advertising is a powerful marketing tool that he businesses gain visibility and reach their target audience.
-                            </p>
-                            <a href="service-details.html" class="image d-block text-center overflow-hidden">
-                                <img src="assets/images/solutions/solution6.jpg" alt="solution-image">
-                            </a>
-                        </div>
-                    </div>
                 </div>
-                <nav class="pagination-area mt-0">
-                    <ul class="pagination p-0 align-items-center justify-content-center">
-                        <li class="page-item">
-                            <a class="page-link d-flex align-items-center justify-content-center shadow-none rounded-circle p-0" href="services.html">
-                                <i class="ri-arrow-left-long-line"></i>
-                            </a>
-                        </li>
-                        <li class="page-item">
-                            <a class="page-link active d-flex align-items-center justify-content-center shadow-none rounded-circle p-0" href="services.html">
-                                1
-                            </a>
-                        </li>
-                        <li class="page-item">
-                            <a class="page-link d-flex align-items-center justify-content-center shadow-none rounded-circle p-0" href="services.html">
-                                2
-                            </a>
-                        </li>
-                        <li class="page-item">
-                            <a class="page-link d-flex align-items-center justify-content-center shadow-none rounded-circle p-0" href="services.html">
-                                3
-                            </a>
-                        </li>
-                        <li class="page-item">
-                            <a class="page-link d-flex align-items-center justify-content-center shadow-none rounded-circle p-0" href="services.html">
-                                <i class="ri-arrow-right-long-line"></i>
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
             </div>
         </div>
         <!-- End Solutions -->
@@ -1130,14 +1046,14 @@
                         html += `
                             <div class="col-lg-4 col-sm-6" data-category="radio">
                                 <div class="solution-item">
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="${item.image || 'assets/images/solutions/solution2.jpg'}" alt="${item.title}">
+                                    </a>
                                     <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
                                     <h3 class="text-uppercase">
                                         <a href="#">${item.title}</a>
                                     </h3>
                                     <p>${item.desc}</p>
-                                    <a href="#" class="image d-block text-center overflow-hidden">
-                                        <img src="${item.image || 'assets/images/solutions/solution2.jpg'}" alt="${item.title}">
-                                    </a>
                                 </div>
                             </div>
                         `;
@@ -1193,14 +1109,14 @@
                                 animation-delay: ${idx * 0.1}s;
                             ">
                                 <div class="solution-item">
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="${item.image || 'assets/images/solutions/solution2.jpg'}" alt="${item.title}">
+                                    </a>
                                     <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
                                     <h3 class="text-uppercase">
                                         <a href="#">${item.title}</a>
                                     </h3>
                                     <p>${item.desc}</p>
-                                    <a href="#" class="image d-block text-center overflow-hidden">
-                                        <img src="${item.image || 'assets/images/solutions/solution2.jpg'}" alt="${item.title}">
-                                    </a>
                                 </div>
                             </div>
                         `;
@@ -1239,14 +1155,14 @@
                         html += `
                             <div class="col-lg-4 col-sm-6" data-category="outdoor">
                                 <div class="solution-item">
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="${item.image || 'assets/images/solutions/solution2.jpg'}" alt="${item.title}">
+                                    </a>
                                     <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
                                     <h3 class="text-uppercase">
                                         <a href="#">${item.title}</a>
                                     </h3>
                                     <p>${item.desc}</p>
-                                    <a href="#" class="image d-block text-center overflow-hidden">
-                                        <img src="${item.image || 'assets/images/solutions/solution2.jpg'}" alt="${item.title}">
-                                    </a>
                                 </div>
                             </div>
                         `;
@@ -1262,6 +1178,11 @@
                         html += `
                             <div class="col-lg-4 col-sm-6" data-category="television">
                                 <div class="solution-item">
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="${item.image}" alt="${item.title}" 
+                                             style="width: 324px; height: 250px; object-fit: contain; background: #f8f9fa; padding: 10px; box-sizing: border-box;"
+                                             class="img-fluid">
+                                    </a>
                                     <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
                                     <h3 class="text-uppercase">
                                         <a href="#">${item.title}</a>
@@ -1302,11 +1223,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <a href="#" class="image d-block text-center overflow-hidden">
-                                        <img src="${item.image}" alt="${item.title}" 
-                                             style="width: 324px; height: 250px; object-fit: contain; background: #f8f9fa; padding: 10px; box-sizing: border-box;"
-                                             class="img-fluid">
-                                    </a>
                                 </div>
                             </div>
                         `;
@@ -1322,14 +1238,14 @@
                         html += `
                             <div class="col-lg-4 col-sm-6" data-category="magazine">
                                 <div class="solution-item">
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="${item.image || 'assets/images/solutions/solution2.jpg'}" alt="${item.title}">
+                                    </a>
                                     <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
                                     <h3 class="text-uppercase">
                                         <a href="#">${item.title}</a>
                                     </h3>
                                     <p>${item.desc}</p>
-                                    <a href="#" class="image d-block text-center overflow-hidden">
-                                        <img src="${item.image || 'assets/images/solutions/solution2.jpg'}" alt="${item.title}">
-                                    </a>
                                 </div>
                             </div>
                         `;
@@ -1349,14 +1265,14 @@
                         html += `
                             <div class="col-lg-4 col-sm-6" data-category="newspaper">
                                 <div class="solution-item">
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="${item.image || 'assets/images/solutions/solution2.jpg'}" alt="${item.title}">
+                                    </a>
                                     <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
                                     <h3 class="text-uppercase">
                                         <a href="#">${item.title}</a>
                                     </h3>
                                     <p>${item.desc}</p>
-                                    <a href="#" class="image d-block text-center overflow-hidden">
-                                        <img src="${item.image || 'assets/images/solutions/solution2.jpg'}" alt="${item.title}">
-                                    </a>
                                 </div>
                             </div>
                         `;
@@ -1566,14 +1482,14 @@
                         html += `
                             <div class="col-lg-4 col-sm-6" data-category="btl">
                                 <div class="solution-item">
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="${item.image || 'assets/images/solutions/solution3.jpg'}" alt="service-image">
+                                    </a>
                                     <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
                                     <h3 class="text-uppercase">
                                         <a href="#">${item.title}</a>
                                     </h3>
                                     <p>${item.desc}</p>
-                                    <a href="#" class="image d-block text-center overflow-hidden">
-                                        <img src="${item.image || 'assets/images/solutions/solution3.jpg'}" alt="service-image">
-                                    </a>
                                 </div>
                             </div>
                         `;
@@ -1589,14 +1505,14 @@
                         html += `
                             <div class="col-lg-4 col-sm-6" data-category="cinema">
                                 <div class="solution-item">
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="${item.image || 'assets/images/solutions/solution1.jpg'}" alt="service-image">
+                                    </a>
                                     <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
                                     <h3 class="text-uppercase">
                                         <a href="#">${item.title}</a>
                                     </h3>
                                     <p>${item.desc}</p>
-                                    <a href="#" class="image d-block text-center overflow-hidden">
-                                        <img src="${item.image || 'assets/images/solutions/solution1.jpg'}" alt="service-image">
-                                    </a>
                                 </div>
                             </div>
                         `;
@@ -1633,14 +1549,14 @@
                         html += `
                             <div class="col-lg-4 col-sm-6" data-category="airport">
                                 <div class="solution-item">
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="${item.image}" alt="${item.title}">
+                                    </a>
                                     <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
                                     <h3 class="text-uppercase">
                                         <a href="#">${item.title}</a>
                                     </h3>
                                     <p>${item.desc}</p>
-                                    <a href="#" class="image d-block text-center overflow-hidden">
-                                        <img src="${item.image}" alt="${item.title}">
-                                    </a>
                                 </div>
                             </div>
                         `;
@@ -1656,14 +1572,14 @@
                         html += `
                             <div class="col-lg-4 col-sm-6" data-category="airline">
                                 <div class="solution-item">
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="${item.image}" alt="${item.title}">
+                                    </a>
                                     <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
                                     <h3 class="text-uppercase">
                                         <a href="#">${item.title}</a>
                                     </h3>
                                     <p>${item.desc}</p>
-                                    <a href="#" class="image d-block text-center overflow-hidden">
-                                        <img src="${item.image}" alt="${item.title}">
-                                    </a>
                                 </div>
                             </div>
                         `;
@@ -1752,8 +1668,8 @@
 
                     // Restore original markup if 'all' clicked
                     if (filterValue === 'all') {
-                        $servicesContainer.html(originalServicesMarkup);
-                        // Re-bind click handlers for newly restored elements (no-op here because handlers attach to filter-card only)
+                        // Show empty container instead of static cards
+                        $servicesContainer.html('<div class="row justify-content-center"><div class="col-12 text-center"><p class="text-muted">Please select a service category to view available services.</p></div></div>');
                         return;
                     }
 

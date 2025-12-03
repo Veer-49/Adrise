@@ -28,12 +28,69 @@
 
         
         <!-- Page Banner -->
+        <style>
+            .page-banner-area {
+                background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 25%, #2a2a2a 50%, #ff0000 75%, #cc0000 100%) !important;
+                height: 250px !important;
+                display: flex !important;
+                align-items: center !important;
+                position: relative !important;
+                overflow: hidden !important;
+            }
+            .page-banner-area::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(45deg, rgba(255,0,0,0.1) 0%, transparent 50%, rgba(255,0,0,0.1) 100%);
+                animation: shimmer 4s ease-in-out infinite;
+            }
+            @keyframes shimmer {
+                0% { transform: translateX(-100%); }
+                100% { transform: translateX(100%); }
+            }
+            .page-banner-inner-area {
+                background: none !important;
+                padding: 40px 0 !important;
+                position: relative !important;
+                z-index: 2 !important;
+            }
+            .page-banner-inner-area h2 {
+                font-size: 2.5rem !important;
+                font-weight: 700 !important;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.5) !important;
+                margin-bottom: 15px !important;
+                color: #ffffff !important;
+            }
+            .page-banner-inner-area ul {
+                background: rgba(255,0,0,0.15) !important;
+                padding: 10px 20px !important;
+                border-radius: 25px !important;
+                backdrop-filter: blur(10px) !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                border: 1px solid rgba(255,0,0,0.3) !important;
+            }
+            .page-banner-inner-area ul li {
+                margin: 0 5px !important;
+            }
+            .page-banner-inner-area ul li a {
+                color: #ffffff !important;
+                text-decoration: none !important;
+                transition: all 0.3s ease !important;
+            }
+            .page-banner-inner-area ul li a:hover {
+                color: #ff0000 !important;
+            }
+            .page-banner-inner-area ul li span {
+                color: #ff0000 !important;
+            }
+        </style>
         <div class="page-banner-area">
             <div class="container">
-                <div
-                    class="page-banner-inner-area text-center position-relative z-1"
-                    style="background-image: url(assets/images/page-banner-bg.jpg);"
-                >
+                <div class="page-banner-inner-area text-center position-relative z-1">
                     <h2 class="text-uppercase text-white text_animation">
                         About Us
                     </h2>
@@ -42,6 +99,9 @@
                             <a href="index.html">
                                 Home
                             </a>
+                        </li>
+                        <li class="d-inline-block position-relative">
+                            <span>→</span>
                         </li>
                         <li class="d-inline-block position-relative">
                             About Us
@@ -294,7 +354,9 @@
                                     "Working with Adrise Media has transformed the way we approach marketing. Their strategic planning, on-time execution, and creative ad solutions helped us reach the right audience with measurable results. The professionalism and communication throughout the campaign were exceptional. We're looking forward to more collaborations in the future."
                                 </p>
                                 <div class="user-info d-flex align-items-center">
-                                    <img src="assets/images/users/user2.jpg" class="rounded-circle" alt="user-image">
+                                    <div class="user-initials rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; background: linear-gradient(135deg, #ff0000, #cc0000); color: white; font-weight: bold; font-size: 18px;">
+                                        SJ
+                                    </div>
                                     <div>
                                         <h3 class="fw-light">
                                             Shreya Jhadav
@@ -313,7 +375,9 @@
                                     "Adrise Media made advertising feel effortless! They handled everything—from concept design to placement—and kept us updated at every step. Our brand visibility shot up within weeks and we received real engagement from our target audience. Highly recommend them to any business wanting impactful advertising."
                                 </p>
                                 <div class="user-info d-flex align-items-center">
-                                    <img src="assets/images/users/user3.jpg" class="rounded-circle" alt="user-image">
+                                    <div class="user-initials rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; background: linear-gradient(135deg, #ff0000, #cc0000); color: white; font-weight: bold; font-size: 18px;">
+                                        JV
+                                    </div>
                                     <div>
                                         <h3 class="fw-light">
                                             Jay Vishwakarma
@@ -332,7 +396,9 @@
                                     "Amazing results! Adrise Media helped us launch a multi-platform campaign and we saw a 42% increase in leads within the first month. Smart strategy + strong execution = perfect partnership."
                                 </p>
                                 <div class="user-info d-flex align-items-center">
-                                    <img src="assets/images/users/user1.jpg" class="rounded-circle" alt="user-image">
+                                    <div class="user-initials rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; background: linear-gradient(135deg, #ff0000, #cc0000); color: white; font-weight: bold; font-size: 18px;">
+                                        AJ
+                                    </div>
                                     <div>
                                         <h3 class="fw-light">
                                             Arpana Juikar

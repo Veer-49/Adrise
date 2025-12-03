@@ -1,14 +1,53 @@
 /* Mobile Menu Styles */
 @media (max-width: 991.98px) {
+    /* Mobile navbar layout */
+    .navbar {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 10px 0 !important;
+    }
+
+    .navbar-brand {
+        flex: 0 0 auto !important;
+        margin-right: 0 !important;
+    }
+
+    .navbar-brand img {
+        height: 50px !important;
+        width: auto !important;
+    }
+
+    .navbar-toggler {
+        flex: 0 0 auto !important;
+        order: 3 !important;
+    }
+
+    .d-flex.align-items-center.ms-3 {
+        flex: 0 0 auto !important;
+        order: 2 !important;
+        margin-left: 15px !important;
+    }
+
+    .d-flex.align-items-center.ms-3 .d-lg-none {
+        margin: 0 !important;
+    }
+
+    .primary-btn {
+        padding: 8px 15px !important;
+        font-size: 14px !important;
+        white-space: nowrap !important;
+    }
+
     .navbar-collapse {
         position: fixed;
         top: 0;
         left: 0;
         right: 0;
         width: 100%;
-        height: auto;
+        height: 100vh;
         background: #000000;
-        padding: 15px 30px;
+        padding: 80px 30px 30px;
         transition: all 0.4s cubic-bezier(0.77, 0, 0.175, 1);
         z-index: 9999;
         overflow-y: auto;
@@ -25,7 +64,9 @@
         padding: 0;
         display: flex;
         flex-direction: column;
-        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 120px);
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         -ms-overflow-style: -ms-autohiding-scrollbar;
@@ -33,15 +74,16 @@
     }
 
     .navbar-nav .nav-item {
-        margin: 0 10px 0 0;
+        margin: 10px 0;
         border-bottom: none;
         display: block;
         float: none;
+        text-align: center;
     }
 
     .navbar-nav .nav-link {
-        padding: 10px 15px;
-        font-size: 16px;
+        padding: 15px 25px;
+        font-size: 18px;
         font-weight: 500;
         color: #ffffff;
         display: block;
@@ -50,6 +92,7 @@
         position: relative;
         letter-spacing: -0.5px;
         white-space: nowrap;
+        text-align: center;
     }
 
     .navbar-nav .nav-link:before {
@@ -125,21 +168,23 @@
     }
 
     .navbar-toggler.active .d-block:nth-child(1) {
-        transform: rotate(45deg) translate(5px, 9px);
-        width: 24px;
-        background-color: var(--cityadsWhiteColor, #ffffff);
+        transform: rotate(45deg) translate(5px, 9px) !important;
+        width: 24px !important;
+        background-color: var(--cityadsWhiteColor, #ffffff) !important;
+        top: 11px !important;
     }
 
     .navbar-toggler.active .d-block:nth-child(2) {
-        opacity: 0;
-        transform: translateX(-20px);
+        opacity: 0 !important;
+        transform: translateX(-20px) !important;
     }
 
     .navbar-toggler.active .d-block:nth-child(3) {
-        transform: rotate(-45deg) translate(5px, -9px);
-        width: 24px;
-        margin-left: 0;
-        background-color: var(--cityadsWhiteColor, #ffffff);
+        transform: rotate(-45deg) translate(5px, -9px) !important;
+        width: 24px !important;
+        margin-left: 0 !important;
+        background-color: var(--cityadsWhiteColor, #ffffff) !important;
+        bottom: 11px !important;
     }
 
     .mobile-menu-visible {

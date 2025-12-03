@@ -23,18 +23,76 @@
         
         <!-- Load header script -->
         <script src="js/load-header.js"></script>
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     </head>
     <body>
         <!-- Header will be loaded here by load-header.js -->
 
         
         <!-- Page Banner -->
+        <style>
+            .page-banner-area {
+                background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 25%, #2a2a2a 50%, #ff0000 75%, #cc0000 100%) !important;
+                height: 250px !important;
+                display: flex !important;
+                align-items: center !important;
+                position: relative !important;
+                overflow: hidden !important;
+            }
+            .page-banner-area::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(45deg, rgba(255,0,0,0.1) 0%, transparent 50%, rgba(255,0,0,0.1) 100%);
+                animation: shimmer 4s ease-in-out infinite;
+            }
+            @keyframes shimmer {
+                0% { transform: translateX(-100%); }
+                100% { transform: translateX(100%); }
+            }
+            .page-banner-inner-area {
+                background: none !important;
+                padding: 40px 0 !important;
+                position: relative !important;
+                z-index: 2 !important;
+            }
+            .page-banner-inner-area h2 {
+                font-size: 2.5rem !important;
+                font-weight: 700 !important;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.5) !important;
+                margin-bottom: 15px !important;
+                color: #ffffff !important;
+            }
+            .page-banner-inner-area ul {
+                background: rgba(255,0,0,0.15) !important;
+                padding: 10px 20px !important;
+                border-radius: 25px !important;
+                backdrop-filter: blur(10px) !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                border: 1px solid rgba(255,0,0,0.3) !important;
+            }
+            .page-banner-inner-area ul li {
+                margin: 0 5px !important;
+            }
+            .page-banner-inner-area ul li a {
+                color: #ffffff !important;
+                text-decoration: none !important;
+                transition: all 0.3s ease !important;
+            }
+            .page-banner-inner-area ul li a:hover {
+                color: #ff0000 !important;
+            }
+            .page-banner-inner-area ul li span {
+                color: #ff0000 !important;
+            }
+        </style>
         <div class="page-banner-area">
             <div class="container">
-                <div
-                    class="page-banner-inner-area text-center position-relative z-1"
-                    style="background-image: url(assets/images/page-banner-bg.jpg);"
-                >
+                <div class="page-banner-inner-area text-center position-relative z-1">
                     <h2 class="text-uppercase text-white text_animation">
                         Contact Us
                     </h2>
@@ -43,6 +101,9 @@
                             <a href="index.html">
                                 Home
                             </a>
+                        </li>
+                        <li class="d-inline-block position-relative">
+                            <span>→</span>
                         </li>
                         <li class="d-inline-block position-relative">
                             Contact Us
@@ -132,7 +193,19 @@
                                         <input type="text" class="form-control shadow-none rounded-0" placeholder="Your number">
                                     </div>
                                     <div class="col-lg-6">
-                                        <input type="text" class="form-control shadow-none rounded-0" placeholder="Your area">
+                                        <input type="text" class="form-control shadow-none rounded-0" placeholder="Service option" list="services">
+                                        <datalist id="services">
+                                            <option value="Digital">
+                                            <option value="BTL">
+                                            <option value="Outdoor">
+                                            <option value="Magazine">
+                                            <option value="Newspaper">
+                                            <option value="Radio">
+                                            <option value="Television">
+                                            <option value="Cinema">
+                                            <option value="Airline">
+                                            <option value="Airport">
+                                        </datalist>
                                     </div>
                                     <div class="col-lg-12">
                                         <textarea class="form-control shadow-none rounded-0" placeholder="How can we help you?"></textarea>
@@ -170,7 +243,7 @@
         <!-- Maps -->
         <div class="maps-area pb-150">
             <div class="container">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d32898.82299241542!2d-119.45982750950351!3d36.769577964482934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80945e2140000001%3A0x4025552a3e9b2bae!2sAvocado%20Lake%20Park!5e0!3m2!1sen!2sbd!4v1753808319967!5m2!1sen!2sbd" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <iframe src="https://www.google.com/maps/search/A-9+501+-+Chinmayee+Shantidham+Chs+Ltd,+Shantidham+Mira+Village,+Behind+Royal+College,+Miraroad-East,+401107/@19.2703994,72.8725905,19z?entry=ttu&g_ep=EgoyMDI1MTEzMC4wIKXMDSoASAFQAw%3D%3D" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>
         <!-- End Maps -->
@@ -192,6 +265,135 @@
         <script src="assets/js/SplitText.min.js"></script>
         <script src="assets/js/smooth-scroll.js"></script>
         <script src="assets/js/custom.js"></script>
+        
+        <!-- EmailJS Initialization and Form Submission -->
+        <script type="text/javascript">
+            // EmailJS Configuration - UPDATE THESE VALUES
+            const EMAILJS_CONFIG = {
+                PUBLIC_KEY: 'm5hU5Bn0mYLOQtRB9', 
+                SERVICE_ID: 'service_clhhqhk', 
+                TEMPLATE_ID: 'template_3t42y4m', 
+                TO_EMAIL: 'your-email@gmail.com' 
+            };
+
+            // Initialize EmailJS with error handling
+            (function() {
+                try {
+                    emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+                    console.log('EmailJS initialized successfully');
+                } catch (error) {
+                    console.error('EmailJS initialization failed:', error);
+                }
+            })();
+
+            document.addEventListener('DOMContentLoaded', function() {
+                const contactForm = document.querySelector('.contact-box.style-two');
+                const submitButton = contactForm.querySelector('button[type="button"]');
+                
+                // Check if EmailJS is properly configured
+                function isEmailJSConfigured() {
+                    return EMAILJS_CONFIG.PUBLIC_KEY !== 'YOUR_PUBLIC_KEY' && 
+                           EMAILJS_CONFIG.SERVICE_ID !== 'YOUR_SERVICE_ID' && 
+                           EMAILJS_CONFIG.TEMPLATE_ID !== 'YOUR_TEMPLATE_ID';
+                }
+                
+                submitButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Check if EmailJS is configured
+                    if (!isEmailJSConfigured()) {
+                        alert('Email service is not configured yet. Please contact the administrator.');
+                        console.error('EmailJS not configured. Please update the following values:');
+                        console.error('PUBLIC_KEY:', EMAILJS_CONFIG.PUBLIC_KEY);
+                        console.error('SERVICE_ID:', EMAILJS_CONFIG.SERVICE_ID);
+                        console.error('TEMPLATE_ID:', EMAILJS_CONFIG.TEMPLATE_ID);
+                        return;
+                    }
+                    
+                    // Get form values
+                    const name = contactForm.querySelector('input[placeholder="Your name"]').value.trim();
+                    const email = contactForm.querySelector('input[placeholder="Your email"]').value.trim();
+                    const phone = contactForm.querySelector('input[placeholder="Your number"]').value.trim();
+                    const service = contactForm.querySelector('input[placeholder="Your area"]').value.trim(); // Use area field as service
+                    const message = contactForm.querySelector('textarea').value.trim();
+                    const privacyChecked = contactForm.querySelector('#agreeWithPrivacyPolicy').checked;
+                    
+                    // Validate form
+                    const errors = [];
+                    if (!name) errors.push('Name is required');
+                    if (!email) errors.push('Email is required');
+                    if (!phone) errors.push('Phone number is required');
+                    if (!service) errors.push('Service selection is required');
+                    if (!message) errors.push('Message is required');
+                    if (!privacyChecked) errors.push('You must agree to the privacy policy');
+                    
+                    // Email validation
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (email && !emailRegex.test(email)) {
+                        errors.push('Please enter a valid email address');
+                    }
+                    
+                    // Phone validation (basic)
+                    const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+                    if (phone && !phoneRegex.test(phone)) {
+                        errors.push('Please enter a valid phone number');
+                    }
+                    
+                    if (errors.length > 0) {
+                        alert('Please fill in all required fields:\n' + errors.join('\n'));
+                        return;
+                    }
+                    
+                    // Disable submit button and show loading
+                    const originalButtonText = submitButton.innerHTML;
+                    submitButton.disabled = true;
+                    submitButton.innerHTML = '<span class="d-block position-relative">Sending... <img src="assets/images/icons/bold-right-arrow.svg" alt="bold-right-arrow"></span>';
+                    
+                    // Prepare email data (matching about us page parameters)
+                    const templateParams = {
+                        name: name,
+                        email: email,
+                        phone: phone,
+                        service: service,
+                        budget: message // Use message field as budget since template expects budget
+                    };
+                    
+                    // Send email
+                    emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, templateParams)
+                        .then(function(response) {
+                            console.log('Admin email sent successfully!', response.status, response.text);
+                            
+                            // Send auto-reply to user
+                            return emailjs.send(EMAILJS_CONFIG.SERVICE_ID, 'template_mdasw85', templateParams);
+                        })
+                        .then(function(response) {
+                            console.log('Auto-reply sent successfully!', response.status, response.text);
+                            alert('Message sent successfully! We will get back to you soon.');
+                            
+                            // Reset form
+                            contactForm.reset();
+                            submitButton.disabled = false;
+                            submitButton.innerHTML = '<span class="d-block position-relative">Leave a message <img src="assets/images/icons/bold-right-arrow.svg" alt="bold-right-arrow"></span>';
+                        }, function(error) {
+                            console.error('Email sending failed:', error);
+                            let errorMessage = 'Failed to send message. Please try again later.';
+                            
+                            // Provide specific error messages based on common issues
+                            if (error.text && error.text.includes('400')) {
+                                errorMessage = 'Configuration error. Please check EmailJS settings.';
+                            } else if (error.text && error.text.includes('401')) {
+                                errorMessage = 'Authentication error. Please check your EmailJS public key.';
+                            } else if (error.text && error.text.includes('403')) {
+                                errorMessage = 'Permission denied. Please check your EmailJS service and template IDs.';
+                            }
+                            
+                            alert(errorMessage);
+                            submitButton.disabled = false;
+                            submitButton.innerHTML = '<span class="d-block position-relative">Leave a message <img src="assets/images/icons/bold-right-arrow.svg" alt="bold-right-arrow"></span>';
+                        });
+                });
+            });
+        </script>
     </body>
 
 </html>
