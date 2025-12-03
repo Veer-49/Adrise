@@ -7,6 +7,9 @@
         <title>AdRise - Outdoor Advertising & Billboard Agency</title>
         <link rel="icon" type="image/png" href="assets/images/favicon.png">
         <link rel="apple-touch-icon" href="assets/images/favicon.png">
+        <link rel="stylesheet" href="assets/css/style.css">
+        <link rel="stylesheet" href="assets/css/responsive.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
 
      
         <!-- Load header script -->
@@ -162,6 +165,16 @@
                 text-transform: uppercase !important;
                 letter-spacing: 1px !important;
             }
+            .hero-overlay {
+                position: absolute !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                background: rgba(0,0,0,0.4) !important;
+                z-index: 1 !important;
+                pointer-events: none !important;
+            }
             .floating-particles {
                 position: absolute !important;
                 top: 0 !important;
@@ -183,8 +196,156 @@
                 50% { transform: translateY(-10px) translateX(-10px); }
                 75% { transform: translateY(-30px) translateX(5px); }
             }
+            .hero-creative-right {
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                height: 400px !important;
+                position: relative !important;
+            }
+            .creative-visual {
+                position: relative !important;
+                width: 350px !important;
+                height: 350px !important;
+            }
+            .orbit-container {
+                position: relative !important;
+                width: 100% !important;
+                height: 100% !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+            }
+            .center-icon {
+                position: absolute !important;
+                width: 80px !important;
+                height: 80px !important;
+                background: linear-gradient(45deg, #ff0000, #cc0000) !important;
+                border-radius: 50% !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                z-index: 10 !important;
+                box-shadow: 0 0 30px rgba(255,0,0,0.5) !important;
+                animation: centerPulse 2s ease-in-out infinite alternate !important;
+            }
+            @keyframes centerPulse {
+                0% { transform: scale(1); box-shadow: 0 0 30px rgba(255,0,0,0.5); }
+                100% { transform: scale(1.1); box-shadow: 0 0 40px rgba(255,0,0,0.8); }
+            }
+            .pulse-dot {
+                position: absolute !important;
+                width: 100% !important;
+                height: 100% !important;
+                border-radius: 50% !important;
+                background: rgba(255,255,255,0.3) !important;
+                animation: pulseRing 2s ease-out infinite !important;
+            }
+            @keyframes pulseRing {
+                0% { transform: scale(1); opacity: 1; }
+                100% { transform: scale(1.5); opacity: 0; }
+            }
+            .center-text {
+                color: #ffffff !important;
+                font-weight: 800 !important;
+                font-size: 1.2rem !important;
+                letter-spacing: 2px !important;
+                z-index: 11 !important;
+                position: relative !important;
+            }
+            .orbit {
+                position: absolute !important;
+                border: 2px solid rgba(255,255,255,0.2) !important;
+                border-radius: 50% !important;
+                animation: rotate 20s linear infinite !important;
+            }
+            .orbit-1 {
+                width: 200px !important;
+                height: 200px !important;
+                animation-duration: 15s !important;
+            }
+            .orbit-2 {
+                width: 280px !important;
+                height: 280px !important;
+                animation-duration: 25s !important;
+                animation-direction: reverse !important;
+            }
+            @keyframes rotate {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+            .orbit-item {
+                position: absolute !important;
+                width: 40px !important;
+                height: 40px !important;
+                background: rgba(255,255,255,0.1) !important;
+                backdrop-filter: blur(10px) !important;
+                border-radius: 50% !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                font-size: 1.2rem !important;
+                border: 1px solid rgba(255,255,255,0.3) !important;
+                transition: all 0.3s ease !important;
+            }
+            .orbit-item:hover {
+                background: rgba(255,0,0,0.3) !important;
+                transform: scale(1.2) !important;
+                border-color: #ff0000 !important;
+            }
+            .digital-icon { top: -20px; left: 50%; transform: translateX(-50%); }
+            .btl-icon { top: 50%; left: -20px; transform: translateY(-50%); }
+            .outdoor-icon { bottom: -20px; left: 50%; transform: translateX(-50%); }
+            .magazine-icon { top: -20px; left: 50%; transform: translateX(-50%); }
+            .newspaper-icon { top: 50%; right: -20px; transform: translateY(-50%); }
+            .radio-icon { top: -20px; left: 50%; transform: translateX(-50%); }
+            .television-icon { bottom: -20px; left: 50%; transform: translateX(-50%); }
+            .cinema-icon { top: 50%; left: -20px; transform: translateY(-50%); }
+            .airline-icon { bottom: -20px; left: 50%; transform: translateX(-50%); }
+            .airport-icon { top: 50%; right: -20px; transform: translateY(-50%); }
+            .floating-stats {
+                position: absolute !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                pointer-events: none !important;
+            }
+            .floating-stat {
+                position: absolute !important;
+                background: rgba(255,255,255,0.1) !important;
+                backdrop-filter: blur(10px) !important;
+                padding: 8px 12px !important;
+                border-radius: 20px !important;
+                border: 1px solid rgba(255,255,255,0.2) !important;
+                text-align: center !important;
+                animation: floatStat 4s ease-in-out infinite !important;
+            }
+            @keyframes floatStat {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+            }
+            .floating-number {
+                display: block !important;
+                font-size: 1rem !important;
+                font-weight: 700 !important;
+                color: #ff0000 !important;
+                text-shadow: 0 0 5px rgba(255,0,0,0.5) !important;
+            }
+            .floating-label {
+                display: block !important;
+                font-size: 0.7rem !important;
+                color: #ffffff !important;
+                opacity: 0.8 !important;
+                text-transform: uppercase !important;
+                letter-spacing: 0.5px !important;
+            }
+            .stat-1 { top: 20%; left: -10%; animation-delay: 0s; }
+            .stat-2 { top: 60%; right: -10%; animation-delay: 1.5s; }
+            .stat-3 { bottom: 20%; left: 20%; animation-delay: 3s; }
         </style>
         <div class="hero-banner-area">
+            <div class="hero-overlay"></div>
             <div class="floating-particles">
                 <div class="particle" style="width: 4px; height: 4px; top: 20%; left: 10%; animation-delay: 0s;"></div>
                 <div class="particle" style="width: 6px; height: 6px; top: 60%; left: 80%; animation-delay: 2s;"></div>
@@ -196,47 +357,77 @@
                 <div class="particle" style="width: 5px; height: 5px; top: 90%; left: 40%; animation-delay: 5s;"></div>
             </div>
             <div class="container">
-                <div class="hero-banner-inner-area text-center position-relative z-1">
-                    <h1 class="text-uppercase text-white">
-                        AdRise Media
-                    </h1>
-                    <p class="hero-subtitle">
-                        Unlock the power of strategic advertising.
-
-                    </p>
-                    <p class="hero-description mx-auto">
-                        From digital to outdoor media, we craft campaigns that amplify visibility, spark engagement, and drive real business growth.
-                    </p>
-                    <div class="hero-banner-buttons">
-                        <a href="contact.html" class="hero-primary-btn">
-                            <span>Start Your Campaign</span>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M5 12h14M12 5l7 7-7 7"/>
-                            </svg>
-                        </a>
-                        <a href="services.html" class="hero-secondary-btn">
-                            <span>Explore Services</span>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"/>
-                                <path d="M12 6v6l4 2"/>
-                            </svg>
-                        </a>
-                    </div>
-                    <div class="hero-stats justify-content-center">
-                        <div class="hero-stat-item">
-                            <span class="stat-number">150+</span>
-                            <span class="stat-label">Campaigns</span>
+                <div class="hero-banner-inner-area position-relative z-1">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <div class="hero-content-left text-start">
+                                <h1 class="text-uppercase text-white">
+                                    AdRise Media
+                                </h1>
+                                <p class="hero-subtitle">
+                                    Unlock the power of strategic advertising.
+                                </p>
+                                <p class="hero-description">
+                                    From digital to outdoor media, we craft campaigns that amplify visibility, spark engagement, and drive real business growth.
+                                </p>
+                                <div class="hero-banner-buttons">
+                                    <a href="contact.html" class="hero-primary-btn">
+                                        <span>Start Your Campaign</span>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                                        </svg>
+                                    </a>
+                                    <a href="services.html" class="hero-secondary-btn">
+                                        <span>Explore Services</span>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <path d="M12 6v6l4 2"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                                <div class="hero-stats">
+                                    <div class="hero-stat-item">
+                                        <span class="stat-number">150+</span>
+                                        <span class="stat-label">Campaigns</span>
+                                    </div>
+                                    <div class="hero-stat-item">
+                                        <span class="stat-number">12M+</span>
+                                        <span class="stat-label">Reach</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="hero-stat-item">
-                            <span class="stat-number">12M+</span>
-                            <span class="stat-label">Reach</span>
+                        <div class="col-lg-6">
+                            <div class="hero-creative-right">
+                                <div class="creative-visual">
+                                    <div class="orbit-container">
+                                        <div class="center-icon">
+                                            <div class="pulse-dot"></div>
+                                            <span class="center-text">AD</span>
+                                        </div>
+                                        <div class="orbit orbit-1">
+                                            <div class="orbit-item digital-icon"><i class="ri-global-line"></i></div>
+                                            <div class="orbit-item btl-icon"><i class="ri-store-2-line"></i></div>
+                                            <div class="orbit-item outdoor-icon"><i class="ri-map-pin-line"></i></div>
+                                            <div class="orbit-item magazine-icon"><i class="ri-book-2-line"></i></div>
+                                            <div class="orbit-item newspaper-icon"><i class="ri-newspaper-line"></i></div>
+                                        </div>
+                                        <div class="orbit orbit-2">
+                                            <div class="orbit-item radio-icon"><i class="ri-radio-line"></i></div>
+                                            <div class="orbit-item television-icon"><i class="ri-tv-line"></i></div>
+                                            <div class="orbit-item cinema-icon"><i class="ri-movie-2-line"></i></div>
+                                            <div class="orbit-item airline-icon"><i class="ri-plane-line"></i></div>
+                                            <div class="orbit-item airport-icon"><i class="ri-flight-takeoff-line"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
         <!-- End Hero Banner -->  
-        
         
         
         <!-- Features -->
