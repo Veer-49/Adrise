@@ -6,6 +6,79 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <title>Cityads - Outdoor Advertising & Billboard Agency HTML Template</title>
+        <style>
+            .page-loader {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(135deg, #050505 0%, #1a1a1a 100%);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 99999;
+                opacity: 1;
+                visibility: visible;
+                transition: opacity 0.3s ease, visibility 0.3s ease;
+            }
+            .page-loader.hidden { 
+                opacity: 0;
+                visibility: hidden;
+            }
+            .loader-container {
+                text-align: center;
+            }
+            .loader-icons {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 20px;
+                flex-wrap: wrap;
+                max-width: 400px;
+            }
+            .loader-icon {
+                font-size: 40px;
+                color: #E70303;
+                animation: bounce 1.5s ease-in-out infinite;
+                display: inline-block;
+            }
+            .loader-icon:nth-child(1) { animation-delay: 0s; }
+            .loader-icon:nth-child(2) { animation-delay: 0.1s; }
+            .loader-icon:nth-child(3) { animation-delay: 0.2s; }
+            .loader-icon:nth-child(4) { animation-delay: 0.3s; }
+            .loader-icon:nth-child(5) { animation-delay: 0.4s; }
+            .loader-icon:nth-child(6) { animation-delay: 0.5s; }
+            .loader-icon:nth-child(7) { animation-delay: 0.6s; }
+            .loader-icon:nth-child(8) { animation-delay: 0.7s; }
+            .loader-icon:nth-child(9) { animation-delay: 0.8s; }
+            @keyframes bounce {
+                0%, 100% {
+                    transform: translateY(0);
+                    opacity: 0.6;
+                }
+                50% {
+                    transform: translateY(-15px);
+                    opacity: 1;
+                }
+            }
+            .loader-text {
+                color: #ffffff;
+                font-size: 16px;
+                margin: 0;
+                letter-spacing: 2px;
+                animation: pulse 1.5s ease-in-out infinite;
+            }
+            @keyframes pulse {
+                0%, 100% {
+                    opacity: 0.6;
+                }
+                50% {
+                    opacity: 1;
+                }
+            }
+        </style>
         <link rel="icon" type="image/png" href="assets/images/favicon.png">
         <link rel="apple-touch-icon" href="assets/images/favicon.png">
 
@@ -26,7 +99,23 @@
     </head>
     <body>
         <!-- Header will be loaded here by load-header.js -->
-
+          <!-- Page Loader (Hidden by default) -->
+        <div id="pageLoader" class="page-loader">
+            <div class="loader-container">
+                <div class="loader-icons">
+                    <i class="ri-tv-2-line loader-icon"></i>
+                    <i class="ri-radio-line loader-icon"></i>
+                    <i class="ri-newspaper-line loader-icon"></i>
+                    <i class="ri-airplane-line loader-icon"></i>
+                    <i class="ri-book-3-line loader-icon"></i>
+                    <i class="ri-wifi-line loader-icon"></i>
+                    <i class="ri-map-pin-line loader-icon"></i>
+                    <i class="ri-megaphone-line loader-icon"></i>
+                    <i class="ri-cloud-line loader-icon"></i>
+                </div>
+                <p class="loader-text">Loading...</p>
+            </div>
+        </div>
        
         
         <!-- Page Banner -->
