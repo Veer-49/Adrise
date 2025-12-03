@@ -289,6 +289,97 @@
   .banner-content .banner-text .primary-btn {
     margin-top: 25px;
   }
+  /***** Hero Banner *****/
+  .hero-banner-area {
+    height: auto !important;
+    min-height: auto !important;
+    padding: 30px 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .hero-banner-inner-area {
+    padding: 20px 0 !important;
+  }
+  .hero-banner-inner-area h1 {
+    font-size: 1.5rem !important;
+    margin-bottom: 10px !important;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7) !important;
+    line-height: 1.1 !important;
+  }
+  .hero-banner-inner-area .hero-subtitle {
+    font-size: 0.9rem !important;
+    margin-bottom: 10px !important;
+  }
+  .hero-banner-inner-area .hero-description {
+    font-size: 0.8rem !important;
+    margin-bottom: 20px !important;
+    max-width: 100% !important;
+    line-height: 1.3 !important;
+  }
+  .hero-banner-buttons {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    margin-bottom: 20px !important;
+  }
+  .hero-primary-btn {
+    padding: 10px 15px !important;
+    font-size: 0.85rem !important;
+    width: 100% !important;
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .hero-secondary-btn {
+    padding: 10px 15px !important;
+    font-size: 0.85rem !important;
+    width: 100% !important;
+  }
+  .hero-stats {
+    gap: 12px !important;
+    margin-top: 20px !important;
+    flex-wrap: wrap !important;
+  }
+  .hero-stat-item {
+    text-align: center !important;
+    flex: 0 1 48% !important;
+  }
+  .hero-stat-item .stat-number {
+    font-size: 1.1rem !important;
+  }
+  .hero-stat-item .stat-label {
+    font-size: 0.65rem !important;
+  }
+  .hero-creative-right {
+    height: auto !important;
+    margin-top: 20px;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  .creative-visual {
+    width: 180px !important;
+    height: 180px !important;
+  }
+  .center-icon {
+    width: 45px !important;
+    height: 45px !important;
+  }
+  .orbit-1 {
+    width: 110px !important;
+    height: 110px !important;
+  }
+  .orbit-2 {
+    width: 150px !important;
+    height: 150px !important;
+  }
+  .orbit-item {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 0.8rem !important;
+  }
+  .center-text {
+    font-size: 0.8rem !important;
+  }
   /***** Main Banner *****/
   .main-banner-area {
     padding-left: 12px;
@@ -1978,6 +2069,30 @@
 }
 /***** Min width 576px to Max width 767px *****/
 @media only screen and (min-width: 576px) and (max-width: 767px) {
+  /***** Hero Banner *****/
+  .hero-banner-area {
+    padding: 40px 20px !important;
+  }
+  .hero-banner-inner-area h1 {
+    font-size: 2rem !important;
+  }
+  .hero-banner-inner-area .hero-subtitle {
+    font-size: 1rem !important;
+  }
+  .hero-banner-inner-area .hero-description {
+    font-size: 0.9rem !important;
+  }
+  .hero-primary-btn, .hero-secondary-btn {
+    padding: 12px 20px !important;
+    font-size: 0.95rem !important;
+  }
+  .hero-stat-item .stat-number {
+    font-size: 1.3rem !important;
+  }
+  .creative-visual {
+    width: 220px !important;
+    height: 220px !important;
+  }
   /***** Banner *****/
   .banner-content {
     max-width: 100%;
