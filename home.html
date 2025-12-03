@@ -14,7 +14,230 @@
         <script src="js/hero-loader.js"></script>
         <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     </head>
-    <body>    
+    <body>  
+
+        <!-- Hero Banner -->
+        <style>
+            .hero-banner-area {
+                background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 20%, #ff0000 40%, #cc0000 60%, #8b0000 80%, #0a0a0a 100%) !important;
+                height: 500px !important;
+                display: flex !important;
+                align-items: center !important;
+                position: relative !important;
+                overflow: hidden !important;
+            }
+            .hero-banner-area::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(45deg, rgba(255,0,0,0.1) 0%, transparent 30%, rgba(255,255,255,0.05) 50%, transparent 70%, rgba(255,0,0,0.1) 100%);
+                animation: heroShimmer 6s ease-in-out infinite;
+            }
+            .hero-banner-area::after {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(255,0,0,0.1) 0%, transparent 50%);
+                animation: heroPulse 4s ease-in-out infinite alternate;
+            }
+            @keyframes heroShimmer {
+                0% { transform: translateX(-100%) rotate(45deg); }
+                100% { transform: translateX(100%) rotate(45deg); }
+            }
+            @keyframes heroPulse {
+                0% { transform: scale(0.8) rotate(0deg); opacity: 0.3; }
+                100% { transform: scale(1.2) rotate(180deg); opacity: 0.1; }
+            }
+            .hero-banner-inner-area {
+                background: none !important;
+                padding: 60px 0 !important;
+                position: relative !important;
+                z-index: 3 !important;
+            }
+            .hero-banner-inner-area h1 {
+                font-size: 3.5rem !important;
+                font-weight: 800 !important;
+                text-shadow: 3px 3px 6px rgba(0,0,0,0.7) !important;
+                margin-bottom: 20px !important;
+                color: #ffffff !important;
+                letter-spacing: 2px !important;
+                animation: heroTitleGlow 2s ease-in-out infinite alternate;
+            }
+            @keyframes heroTitleGlow {
+                0% { text-shadow: 3px 3px 6px rgba(0,0,0,0.7), 0 0 20px rgba(255,0,0,0.3); }
+                100% { text-shadow: 3px 3px 6px rgba(0,0,0,0.7), 0 0 30px rgba(255,0,0,0.6); }
+            }
+            .hero-banner-inner-area .hero-subtitle {
+                font-size: 1.4rem !important;
+                font-weight: 300 !important;
+                color: #ffffff !important;
+                margin-bottom: 30px !important;
+                opacity: 0.9 !important;
+                animation: heroFadeInUp 1s ease-out 0.5s both;
+            }
+            @keyframes heroFadeInUp {
+                0% { opacity: 0; transform: translateY(30px); }
+                100% { opacity: 0.9; transform: translateY(0); }
+            }
+            .hero-banner-inner-area .hero-description {
+                font-size: 1.1rem !important;
+                color: #ffffff !important;
+                margin-bottom: 40px !important;
+                opacity: 0.8 !important;
+                max-width: 600px !important;
+                animation: heroFadeInUp 1s ease-out 0.8s both;
+            }
+            .hero-banner-buttons {
+                animation: heroFadeInUp 1s ease-out 1.1s both;
+            }
+            .hero-primary-btn {
+                background: linear-gradient(45deg, #ff0000, #cc0000) !important;
+                border: 2px solid #ff0000 !important;
+                color: #ffffff !important;
+                padding: 15px 35px !important;
+                font-size: 1.1rem !important;
+                font-weight: 600 !important;
+                border-radius: 50px !important;
+                text-transform: uppercase !important;
+                letter-spacing: 1px !important;
+                transition: all 0.4s ease !important;
+                box-shadow: 0 4px 15px rgba(255,0,0,0.3) !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 10px !important;
+                margin-right: 15px !important;
+            }
+            .hero-primary-btn:hover {
+                background: linear-gradient(45deg, #cc0000, #ff0000) !important;
+                transform: translateY(-2px) !important;
+                box-shadow: 0 6px 20px rgba(255,0,0,0.5) !important;
+                color: #ffffff !important;
+            }
+            .hero-secondary-btn {
+                background: transparent !important;
+                border: 2px solid #ffffff !important;
+                color: #ffffff !important;
+                padding: 15px 35px !important;
+                font-size: 1.1rem !important;
+                font-weight: 600 !important;
+                border-radius: 50px !important;
+                text-transform: uppercase !important;
+                letter-spacing: 1px !important;
+                transition: all 0.4s ease !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 10px !important;
+            }
+            .hero-secondary-btn:hover {
+                background: #ffffff !important;
+                color: #ff0000 !important;
+                transform: translateY(-2px) !important;
+            }
+            .hero-stats {
+                display: flex !important;
+                gap: 40px !important;
+                margin-top: 50px !important;
+                animation: heroFadeInUp 1s ease-out 1.4s both;
+            }
+            .hero-stat-item {
+                text-align: center !important;
+            }
+            .hero-stat-item .stat-number {
+                font-size: 2.5rem !important;
+                font-weight: 700 !important;
+                color: #ffffff !important;
+                display: block !important;
+                text-shadow: 0 0 10px rgba(255,255,255,0.5) !important;
+            }
+            .hero-stat-item .stat-label {
+                font-size: 0.9rem !important;
+                color: #ffffff !important;
+                opacity: 1 !important;
+                text-transform: uppercase !important;
+                letter-spacing: 1px !important;
+            }
+            .floating-particles {
+                position: absolute !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+                pointer-events: none !important;
+                z-index: 2 !important;
+            }
+            .particle {
+                position: absolute !important;
+                background: rgba(255,255,255,0.1) !important;
+                border-radius: 50% !important;
+                animation: float 10s infinite ease-in-out !important;
+            }
+            @keyframes float {
+                0%, 100% { transform: translateY(0px) translateX(0px); }
+                25% { transform: translateY(-20px) translateX(10px); }
+                50% { transform: translateY(-10px) translateX(-10px); }
+                75% { transform: translateY(-30px) translateX(5px); }
+            }
+        </style>
+        <div class="hero-banner-area">
+            <div class="floating-particles">
+                <div class="particle" style="width: 4px; height: 4px; top: 20%; left: 10%; animation-delay: 0s;"></div>
+                <div class="particle" style="width: 6px; height: 6px; top: 60%; left: 80%; animation-delay: 2s;"></div>
+                <div class="particle" style="width: 3px; height: 3px; top: 40%; left: 30%; animation-delay: 4s;"></div>
+                <div class="particle" style="width: 5px; height: 5px; top: 80%; left: 60%; animation-delay: 6s;"></div>
+                <div class="particle" style="width: 4px; height: 4px; top: 30%; left: 90%; animation-delay: 8s;"></div>
+                <div class="particle" style="width: 7px; height: 7px; top: 70%; left: 20%; animation-delay: 1s;"></div>
+                <div class="particle" style="width: 3px; height: 3px; top: 10%; left: 50%; animation-delay: 3s;"></div>
+                <div class="particle" style="width: 5px; height: 5px; top: 90%; left: 40%; animation-delay: 5s;"></div>
+            </div>
+            <div class="container">
+                <div class="hero-banner-inner-area text-center position-relative z-1">
+                    <h1 class="text-uppercase text-white">
+                        AdRise Media
+                    </h1>
+                    <p class="hero-subtitle">
+                        Unlock the power of strategic advertising.
+
+                    </p>
+                    <p class="hero-description mx-auto">
+                        From digital to outdoor media, we craft campaigns that amplify visibility, spark engagement, and drive real business growth.
+                    </p>
+                    <div class="hero-banner-buttons">
+                        <a href="contact.html" class="hero-primary-btn">
+                            <span>Start Your Campaign</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <a href="services.html" class="hero-secondary-btn">
+                            <span>Explore Services</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="hero-stats justify-content-center">
+                        <div class="hero-stat-item">
+                            <span class="stat-number">150+</span>
+                            <span class="stat-label">Campaigns</span>
+                        </div>
+                        <div class="hero-stat-item">
+                            <span class="stat-number">12M+</span>
+                            <span class="stat-label">Reach</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Hero Banner -->  
+        
+        
         
         <!-- Features -->
         <div class="features-area">
