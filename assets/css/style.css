@@ -416,25 +416,57 @@ p:last-child {
 }
 .navbar-area .navbar .navbar-toggler .toggler-menu {
   cursor: pointer;
-}
-.navbar-area .navbar .navbar-toggler .toggler-menu span {
-  height: 3px;
+  position: relative;
   width: 30px;
-  margin: 5px 0;
-  transition: 0.3s;
-  border-radius: 30px;
+  height: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: flex-start;
+}
+/* Default hamburger state */
+.navbar-area .navbar .navbar-toggler[aria-expanded="false"] .toggler-menu span {
+  transform: none !important;
+  opacity: 1 !important;
+}
+.navbar-area .navbar .navbar-toggler[aria-expanded="false"] .toggler-menu span:nth-child(2) {
+  opacity: 1 !important;
+}
+
+/* X icon state when menu is open */
+.navbar-area .navbar .navbar-toggler[aria-expanded="true"] .toggler-menu span:first-child {
+  transform: rotate(45deg) translateY(8px) !important;
+  background: var(--cityadsPrimaryColor);
+}
+.navbar-area .navbar .navbar-toggler[aria-expanded="true"] .toggler-menu span:nth-child(2) {
+  opacity: 0 !important;
+}
+.navbar-area .navbar .navbar-toggler[aria-expanded="true"] .toggler-menu span:last-child {
+  transform: rotate(-45deg) translateY(-8px) !important;
+  background: var(--cityadsPrimaryColor);
+}
+
+.navbar-area .navbar .navbar-toggler .toggler-menu span {
+  height: 2px;
+  width: 100%;
+  margin: 0;
+  transition: all 0.3s ease;
   background: var(--cityadsBlackColor);
+  display: block;
+  position: relative;
 }
 .navbar-area .navbar .navbar-toggler .toggler-menu span:first-child {
-  margin-top: 0;
+  width: 100%;
+}
+.navbar-area .navbar .navbar-toggler .toggler-menu span:nth-child(2) {
+  width: 100%;
 }
 .navbar-area .navbar .navbar-toggler .toggler-menu span:last-child {
-  width: 65%;
-  margin-left: auto;
-  margin-bottom: 0;
-}
-.navbar-area .navbar .navbar-toggler .toggler-menu:hover span:last-child {
   width: 100%;
+}
+/* Hover effect for desktop */
+.navbar-area .navbar .navbar-toggler:hover .toggler-menu span {
+  background: var(--cityadsPrimaryColor);
 }
 .navbar-area .navbar .navbar-nav {
   margin-left: auto;
@@ -5067,6 +5099,16 @@ p:last-child {
 }
 .dark-mode .navbar-area .navbar .navbar-toggler .toggler-menu span {
   background: var(--cityadsWhiteColor);
+}
+.dark-mode .navbar-area .navbar .navbar-toggler:hover .toggler-menu span {
+  background: var(--cityadsPrimaryColor);
+}
+.dark-mode .navbar-area .navbar .navbar-toggler.collapsed .toggler-menu span {
+  background: var(--cityadsWhiteColor);
+}
+.dark-mode .navbar-area .navbar .navbar-toggler:not(.collapsed) .toggler-menu span:first-child,
+.dark-mode .navbar-area .navbar .navbar-toggler:not(.collapsed) .toggler-menu span:last-child {
+  background: var(--cityadsPrimaryColor);
 }
 .dark-mode .navbar-area .navbar .navbar-nav .nav-item .nav-link {
   color: var(--cityadsWhiteColor);
