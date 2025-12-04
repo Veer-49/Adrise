@@ -1380,155 +1380,326 @@
         </div>
         <!-- End Testimonials -->
         
-        <!-- Blog -->
-        <div class="blog-area ptb-150">
+        <!-- Recent Campaigns -->
+        <style>
+            .campaigns-carousel {
+                min-height: 400px;
+            }
+            
+            .campaign-item {
+                animation: fadeIn 0.5s ease-in-out;
+            }
+            
+            .campaign-item.active {
+                display: block !important;
+            }
+            
+            .campaign-nav-btn {
+                background: linear-gradient(135deg, #ff0000, #cc0000);
+                color: white;
+                border: none;
+                padding: 12px 24px;
+                border-radius: 25px;
+                font-weight: 600;
+                text-transform: uppercase;
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+            
+            .campaign-nav-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(255, 0, 0, 0.3);
+                background: linear-gradient(135deg, #cc0000, #ff0000);
+            }
+            
+            .campaign-nav-btn:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+                transform: none;
+            }
+            
+            .campaign-indicators {
+                display: flex;
+                gap: 8px;
+            }
+            
+            .indicator {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: #f0f0f0;
+                color: #333;
+                border: 2px solid transparent;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+            
+            .indicator.active {
+                background: linear-gradient(135deg, #ff0000, #cc0000);
+                color: white;
+                border-color: #ff0000;
+            }
+            
+            .indicator:hover:not(.active) {
+                background: #e0e0e0;
+                border-color: #ff0000;
+            }
+            
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            .campaign-image-container {
+                position: relative;
+                display: inline-block;
+                margin: 0 auto;
+                overflow: hidden;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+            
+            .campaign-image-container img {
+                display: block;
+                width: 100%;
+                height: auto;
+                transition: transform 0.3s ease;
+            }
+            
+            .campaign-image-container:hover img {
+                transform: scale(1.05);
+            }
+            
+            .campaign-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(135deg, rgba(255, 0, 0, 0.95), rgba(204, 0, 0, 0.85), rgba(255, 0, 0, 0.95));
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                opacity: 0;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                padding: 30px;
+                text-align: center;
+                backdrop-filter: blur(5px);
+            }
+            
+            .campaign-image-container:hover .campaign-overlay {
+                opacity: 1;
+            }
+            
+            .campaign-overlay::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+                transform: translateX(-100%);
+                transition: transform 0.6s ease;
+            }
+            
+            .campaign-image-container:hover .campaign-overlay::before {
+                transform: translateX(100%);
+            }
+            
+            .campaign-overlay h3 {
+                color: white;
+                margin-bottom: 15px;
+                font-size: 1.8rem;
+                font-weight: 700;
+                letter-spacing: 2px;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+                transform: translateY(20px);
+                transition: all 0.4s ease 0.1s;
+                position: relative;
+                z-index: 2;
+            }
+            
+            .campaign-overlay h3 a {
+                color: white;
+                text-decoration: none;
+                transition: all 0.3s ease;
+                display: inline-block;
+                position: relative;
+            }
+            
+            .campaign-overlay h3 a::after {
+                content: '';
+                position: absolute;
+                bottom: -5px;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background: white;
+                transform: scaleX(0);
+                transition: transform 0.3s ease;
+            }
+            
+            .campaign-overlay h3 a:hover {
+                transform: scale(1.05);
+            }
+            
+            .campaign-overlay h3 a:hover::after {
+                transform: scaleX(1);
+            }
+            
+            .campaign-overlay p {
+                color: rgba(255, 255, 255, 0.95);
+                margin: 0;
+                font-size: 1.2rem;
+                font-weight: 300;
+                letter-spacing: 1px;
+                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+                transform: translateY(20px);
+                transition: all 0.4s ease 0.2s;
+                position: relative;
+                z-index: 2;
+            }
+            
+            .campaign-image-container:hover .campaign-overlay h3,
+            .campaign-image-container:hover .campaign-overlay p {
+                transform: translateY(0);
+            }
+            
+            .campaign-image-container:hover img {
+                transform: scale(1.08);
+                filter: brightness(0.7);
+            }
+        </style>
+        <div class="campaigns-area ptb-150">
             <div class="container">
                 <div class="section-title style-two">
                     <div class="row align-items-center">
                         <div class="col-xxl-5 col-lg-6">
                             <span class="sub-title d-block">
-                                Latest News
+                              
                             </span>
                             <h2 class="mb-0 text-uppercase text_animation">
-                                Your Go-To Hub for Ideas, Inspiration, & Advice.
+                                Recent Campaigns.
                             </h2>
                         </div>
                     </div>
                 </div>
-                <div class="blog-posts-list">
-                    <div class="blog-post position-relative">
-                        <div class="row align-items-center">
-                            <div class="col-lg-7">
-                                <div class="content">
-                                    <ul class="info p-0 m-0 list-unstyled">
-                                        <li class="d-inline-block position-relative">
-                                            <img src="assets/images/icons/calendar.svg" alt="calendar">
-                                            January 21, 2025
-                                        </li>
-                                        <li class="d-inline-block position-relative">
-                                            <img src="assets/images/icons/clock.svg" alt="clock">
-                                            1 min read
-                                        </li>
-                                    </ul>
-                                    <h3 class="text-uppercase mb-0">
-                                        <a href="blog-details.html">
-                                            Innovate Create Inspire your brand to life in
-                                        </a>
-                                    </h3>
+                <div class="campaigns-carousel position-relative">
+                    <div class="campaign-item active" data-campaign="1">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="campaign-image-container">
+                                    <img src="assets/images/campaings/5.jpeg" alt="Campaign 1" class="img-fluid">
+                                    <div class="campaign-overlay">
+                                        <h3 class="text-uppercase">
+                                            <a href="campaign.html">
+                                                Durain
+                                            </a>
+                                        </h3>
+                                        <p>Shaheed Veer Narayan Singh International Cricket Stadium, New Raipur</p>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-lg-5">
-                                <a href="blog-details.html" class="image transition position-relative d-block">
-                                    <img src="assets/images/blogs/blog1.jpg" alt="blog-image">
-                                </a>
-                            </div>
                         </div>
-                        <a href="blog-details.html" class="link-btn fw-medium d-inline-block text-uppercase">
-                            Read More
-                            <img src="assets/images/icons/primary-right-arrow.svg" alt="primary-right-arrow">
-                        </a>
                     </div>
-                    <div class="blog-post position-relative">
-                        <div class="row align-items-center">
-                            <div class="col-lg-7">
-                                <div class="content">
-                                    <ul class="info p-0 m-0 list-unstyled">
-                                        <li class="d-inline-block position-relative">
-                                            <img src="assets/images/icons/calendar.svg" alt="calendar">
-                                            January 20, 2025
-                                        </li>
-                                        <li class="d-inline-block position-relative">
-                                            <img src="assets/images/icons/clock.svg" alt="clock">
-                                            3 mins read
-                                        </li>
-                                    </ul>
-                                    <h3 class="text-uppercase mb-0">
-                                        <a href="blog-details.html">
-                                            Tech Gift Ideas to Tackle Your Holiday Shopping
-                                        </a>
-                                    </h3>
+                    <div class="campaign-item" data-campaign="2" style="display: none;">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="campaign-image-container">
+                                    <img src="assets/images/campaings/1.jpeg" alt="Campaign 2" class="img-fluid">
+                                    <div class="campaign-overlay">
+                                        <h3 class="text-uppercase">
+                                            <a href="campaign.html">
+                                                Croma
+                                            </a>
+                                        </h3>
+                                        <p>Vasai</p>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-lg-5">
-                                <a href="blog-details.html" class="image transition position-relative d-block">
-                                    <img src="assets/images/blogs/blog2.jpg" alt="blog-image">
-                                </a>
-                            </div>
                         </div>
-                        <a href="blog-details.html" class="link-btn fw-medium d-inline-block text-uppercase">
-                            Read More
-                            <img src="assets/images/icons/primary-right-arrow.svg" alt="primary-right-arrow">
-                        </a>
                     </div>
-                    <div class="blog-post position-relative">
-                        <div class="row align-items-center">
-                            <div class="col-lg-7">
-                                <div class="content">
-                                    <ul class="info p-0 m-0 list-unstyled">
-                                        <li class="d-inline-block position-relative">
-                                            <img src="assets/images/icons/calendar.svg" alt="calendar">
-                                            January 19, 2025
-                                        </li>
-                                        <li class="d-inline-block position-relative">
-                                            <img src="assets/images/icons/clock.svg" alt="clock">
-                                            2 mins read
-                                        </li>
-                                    </ul>
-                                    <h3 class="text-uppercase mb-0">
-                                        <a href="blog-details.html">
-                                            Get No-Fuss File-Level Crypto With Fscrypt
-                                        </a>
-                                    </h3>
+                    <div class="campaign-item" data-campaign="3" style="display: none;">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="campaign-image-container">
+                                    <img src="assets/images/campaings/4.jpeg" alt="Campaign 3" class="img-fluid">
+                                    <div class="campaign-overlay">
+                                        <h3 class="text-uppercase">
+                                            <a href="campaign.html">
+                                                Garden Vareli
+
+                                            </a>
+                                        </h3>
+                                        <p>Borivali</p>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-lg-5">
-                                <a href="blog-details.html" class="image transition position-relative d-block">
-                                    <img src="assets/images/blogs/blog3.jpg" alt="blog-image">
-                                </a>
-                            </div>
                         </div>
-                        <a href="blog-details.html" class="link-btn fw-medium d-inline-block text-uppercase">
-                            Read More
-                            <img src="assets/images/icons/primary-right-arrow.svg" alt="primary-right-arrow">
-                        </a>
                     </div>
-                    <div class="blog-post position-relative">
-                        <div class="row align-items-center">
-                            <div class="col-lg-7">
-                                <div class="content">
-                                    <ul class="info p-0 m-0 list-unstyled">
-                                        <li class="d-inline-block position-relative">
-                                            <img src="assets/images/icons/calendar.svg" alt="calendar">
-                                            January 18, 2025
-                                        </li>
-                                        <li class="d-inline-block position-relative">
-                                            <img src="assets/images/icons/clock.svg" alt="clock">
-                                            3 mins read
-                                        </li>
-                                    </ul>
-                                    <h3 class="text-uppercase mb-0">
-                                        <a href="campaign.html">
-                                            Stay Well, Stay Healthy, Stay Home: Some Tips.
-                                        </a>
-                                    </h3>
+                    <div class="campaign-item" data-campaign="4" style="display: none;">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="campaign-image-container">
+                                    <img src="assets/images/campaings/3.jpeg" alt="Campaign 4" class="img-fluid">
+                                    <div class="campaign-overlay">
+                                        <h3 class="text-uppercase">
+                                            <a href="campaign.html">
+                                                Om Jwellers
+                                            </a>
+                                        </h3>
+                                        <p>Borivali</p>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-lg-5">
-                                <a href="campaign.html" class="image transition position-relative d-block">
-                                    <img src="assets/images/blogs/blog4.jpg" alt="blog-image">
-                                </a>
+                        </div>
+                    </div>
+                    <div class="campaign-item" data-campaign="5" style="display: none;">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="campaign-image-container">
+                                    <img src="assets/images/campaings/2.jpeg" alt="Campaign 5" class="img-fluid">
+                                    <div class="campaign-overlay">
+                                        <h3 class="text-uppercase">
+                                            <a href="campaign.html">
+                                                Garden Vareli
+                                            </a>
+                                        </h3>
+                                        <p>Borivali</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <a href="campaign.html" class="link-btn fw-medium d-inline-block text-uppercase">
-                            Read More
-                            <img src="assets/images/icons/primary-right-arrow.svg" alt="primary-right-arrow">
-                        </a>
+                    </div>
+                    
+                    <!-- Navigation Buttons -->
+                    <div class="campaign-nav d-flex justify-content-between align-items-center mt-4">
+                        <button type="button" class="campaign-nav-btn prev-btn" id="campaignPrev">
+                            <i class="ri-arrow-left-line"></i>
+                        </button>
+                        <div class="campaign-indicators">
+                            <span class="indicator active" data-slide="1">1</span>
+                            <span class="indicator" data-slide="2">2</span>
+                            <span class="indicator" data-slide="3">3</span>
+                            <span class="indicator" data-slide="4">4</span>
+                            <span class="indicator" data-slide="5">5</span>
+                        </div>
+                        <button type="button" class="campaign-nav-btn next-btn" id="campaignNext">
+                             <i class="ri-arrow-right-line"></i>
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- End Blog -->
+        <!-- End Recent Campaigns -->
         
+                
         <!-- Footer -->
         <div id="site-footer"></div>
         <!-- End Footer -->
@@ -1546,6 +1717,98 @@
         <script src="assets/js/SplitText.min.js"></script>
         <script src="assets/js/smooth-scroll.js"></script>
         <script src="assets/js/custom.js"></script>
+        
+        <!-- Campaign Carousel JavaScript -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                let currentCampaign = 1;
+                const totalCampaigns = 5;
+                
+                const prevBtn = document.getElementById('campaignPrev');
+                const nextBtn = document.getElementById('campaignNext');
+                const indicators = document.querySelectorAll('.indicator');
+                const campaignItems = document.querySelectorAll('.campaign-item');
+                
+                function showCampaign(campaignNumber) {
+                    // Hide all campaigns
+                    campaignItems.forEach(item => {
+                        item.style.display = 'none';
+                        item.classList.remove('active');
+                    });
+                    
+                    // Show current campaign
+                    const currentCampaignItem = document.querySelector(`[data-campaign="${campaignNumber}"]`);
+                    if (currentCampaignItem) {
+                        currentCampaignItem.style.display = 'block';
+                        currentCampaignItem.classList.add('active');
+                    }
+                    
+                    // Update indicators
+                    indicators.forEach(indicator => {
+                        indicator.classList.remove('active');
+                        if (parseInt(indicator.dataset.slide) === campaignNumber) {
+                            indicator.classList.add('active');
+                        }
+                    });
+                    
+                    // Update button states
+                    prevBtn.disabled = campaignNumber === 1;
+                    nextBtn.disabled = campaignNumber === totalCampaigns;
+                    
+                    currentCampaign = campaignNumber;
+                }
+                
+                // Previous button click
+                prevBtn.addEventListener('click', function() {
+                    if (currentCampaign > 1) {
+                        showCampaign(currentCampaign - 1);
+                    }
+                });
+                
+                // Next button click
+                nextBtn.addEventListener('click', function() {
+                    if (currentCampaign < totalCampaigns) {
+                        showCampaign(currentCampaign + 1);
+                    }
+                });
+                
+                // Indicator clicks
+                indicators.forEach(indicator => {
+                    indicator.addEventListener('click', function() {
+                        const slideNumber = parseInt(this.dataset.slide);
+                        showCampaign(slideNumber);
+                    });
+                });
+                
+                // Initialize first campaign
+                showCampaign(1);
+                
+                // Auto-rotate campaigns every 5 seconds (optional)
+                let autoRotateInterval = setInterval(function() {
+                    if (currentCampaign < totalCampaigns) {
+                        showCampaign(currentCampaign + 1);
+                    } else {
+                        showCampaign(1);
+                    }
+                }, 5000);
+                
+                // Pause auto-rotate on hover
+                const carouselContainer = document.querySelector('.campaigns-carousel');
+                carouselContainer.addEventListener('mouseenter', function() {
+                    clearInterval(autoRotateInterval);
+                });
+                
+                carouselContainer.addEventListener('mouseleave', function() {
+                    autoRotateInterval = setInterval(function() {
+                        if (currentCampaign < totalCampaigns) {
+                            showCampaign(currentCampaign + 1);
+                        } else {
+                            showCampaign(1);
+                        }
+                    }, 5000);
+                });
+            });
+        </script>
         
         <!-- EmailJS Initialization and Form Submission -->
         <script type="text/javascript">
