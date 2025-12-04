@@ -2467,12 +2467,16 @@ p:last-child {
 
 .solution-item {
   margin-bottom: 60px;
+  position: relative;
 }
 .solution-item .number {
   width: 70px;
   height: 70px;
-  margin-bottom: 30px;
   background: #F7F7F7;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 10;
 }
 .solution-item h3 {
   font-size: 50px;
@@ -4116,16 +4120,16 @@ p:last-child {
 .contact-info-inner-area {
   background-color: #F7F7F7;
   border-radius: 35px;
-  padding: 70px 60px;
+  padding: 30px 60px;
 }
 .contact-info-inner-area .contact-info-box {
   gap: 25px;
 }
 .contact-info-inner-area .contact-info-box .icon {
   flex: none;
-  width: 80px;
-  height: 80px;
-  font-size: 40px;
+  width: 60px;
+  height: 60px;
+  font-size: 30px;
   color: var(--cityadsWhiteColor);
   transition: var(--cityadsTransition);
   background-color: var(--cityadsBlackColor);

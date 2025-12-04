@@ -84,15 +84,39 @@
 
         <!-- CSS Links -->
         <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-        <link rel="stylesheet" href="assets/css/scrollCue.css">
         <link rel="stylesheet" href="assets/css/remixicon.css">
-        <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
-        <link rel="stylesheet" href="assets/css/owl.theme.default.min.css">
-        <link rel="stylesheet" href="assets/css/magnific-popup.min.css">
-        <link rel="stylesheet" href="assets/css/MangoGrotesque.css">
-        <link rel="stylesheet" href="assets/css/PolySans.css">
         <link rel="stylesheet" href="assets/css/style.css">
         <link rel="stylesheet" href="assets/css/responsive.css">
+        
+        <!-- Performance optimizations -->
+        <style>
+            /* Optimize animations for better performance */
+            * {
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+            
+            /* Reduce paint operations */
+            .page-banner-area {
+                will-change: transform;
+            }
+            
+            /* Optimize shimmer animation */
+            .page-banner-area::before {
+                animation: shimmer 4s ease-in-out infinite;
+                will-change: transform;
+            }
+            
+            /* Optimize loader animations */
+            .loader-icon {
+                will-change: transform, opacity;
+            }
+            
+            /* Disable hover effects during scroll */
+            body.scrolling * {
+                pointer-events: none !important;
+            }
+        </style>
         
         <!-- Load header script -->
         <script src="js/load-header.js"></script>
@@ -206,7 +230,7 @@
         <!-- End Page Banner -->
         
         <!-- Contact Info -->
-        <div class="contact-info-area pt-150">
+        <div class="contact-info-area pt-150" style="padding-top: 50px;">
             <div class="container">
                 <div class="contact-info-inner-area">
                     <div class="row justify-content-center justify-content-lg-between">
@@ -220,9 +244,7 @@
                                         Address :
                                     </h3>
                                     <p>
-                                        Office No. A-9, 501, Chinmayee Shantidham CHS Ltd,<br>
-                                        Near Royal College, Mira Road East,<br>
-                                        Thane, Maharashtra - 401107
+                                       Office Thane, Maharashtra - 401107
                                     </p>
                                 </div>
                             </div>
@@ -264,7 +286,7 @@
         <!-- End Contact Info -->
         
         <!-- Contact Us -->
-        <div class="contact-area ptb-150">
+        <div class="contact-area ptb-150" style="padding-top: 50px; padding-bottom: 50px;">
             <div class="container">
                 <form class="contact-box style-two">
                     <div class="row g-0 align-items-end">
@@ -332,7 +354,7 @@
         <!-- End Contact Us -->
 
         <!-- Maps -->
-        <div class="maps-area pb-150">
+        <div class="maps-area pb-50">
             <div class="container">
                 <iframe src="https://maps.google.com/maps?q=Chinmayee%20Shantidham%20CHS%20Ltd,%20A-9,%20501,%20Mira%20Road%20East,%20Thane,%20Maharashtra%20401107&t=&z=17&ie=UTF8&iwloc=&output=embed" width="100%" height="450" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
@@ -345,17 +367,44 @@
 
         <script src="assets/js/include-footer.js"></script>
 
-        <!-- JS Links -->
+        <!-- JS Links (optimized loading) -->
         <script src="assets/js/jquery.min.js"></script>
         <script src="assets/js/bootstrap.bundle.min.js"></script>
-        <script src="assets/js/magnific-popup.min.js"></script>
-        <script src="assets/js/owl.carousel.min.js"></script>
-        <script src="assets/js/scrollCue.min.js"></script>
-        <script src="assets/js/gsap.min.js"></script>
-        <script src="assets/js/ScrollTrigger.min.js"></script>
-        <script src="assets/js/SplitText.min.js"></script>
-        <script src="assets/js/smooth-scroll.js"></script>
         <script src="assets/js/custom.js"></script>
+        
+        <!-- Scroll performance optimization -->
+        <script>
+            // Optimize scrolling performance
+            let scrollTimeout;
+            let isScrolling = false;
+            
+            window.addEventListener('scroll', function() {
+                if (!isScrolling) {
+                    document.body.classList.add('scrolling');
+                    isScrolling = true;
+                }
+                
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(function() {
+                    document.body.classList.remove('scrolling');
+                    isScrolling = false;
+                }, 150);
+            }, { passive: true });
+            
+            // Optimize animations
+            if ('IntersectionObserver' in window) {
+                const animatedElements = document.querySelectorAll('.text_animation');
+                const animationObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                        }
+                    });
+                }, { threshold: 0.1 });
+                
+                animatedElements.forEach(el => animationObserver.observe(el));
+            }
+        </script>
         
         <!-- EmailJS Initialization and Form Submission -->
         <script type="text/javascript">
