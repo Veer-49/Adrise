@@ -2,26 +2,71 @@
 <!-- Footer -->
 <footer class="footer-area pt-150 position-relative z-1">
     <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-6">
-                <div class="footer-content">
-                    <h2 class="mb-0 text-uppercase text-white text_animation">
-                        Let's make it happen together.
-                    </h2>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="footer-text">
-                    <p class="text-white">
-                        Every brand has a story — we make sure the world sees it.<br>
-Let’s turn attention into action.</br>
-                    </p>
-                    <a href="contact.html" class="primary-btn d-inline-block fw-medium text-uppercase">
-                        <span class="d-inline-block position-relative">
-                            Start a conversation
-                            <img src="assets/images/icons/black-bold-right-arrow.svg" alt="black-bold-right-arrow">
-                        </span>
-                    </a>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="service-filters-section">
+                    <div class="row">
+                        <!-- Left Side - Service Filter Table -->
+                        <div class="col-lg-4">
+                            <div class="service-filter-table">
+                                <h3 class="filter-title text-white mb-4">Service Categories</h3>
+                                <div class="filter-list">
+                                    <div class="filter-item" data-category="digital">
+                                        <i class="ri-global-line"></i>
+                                        <span>Digital</span>
+                                    </div>
+                                    <div class="filter-item" data-category="btl">
+                                        <i class="ri-store-2-line"></i>
+                                        <span>BTL</span>
+                                    </div>
+                                    <div class="filter-item" data-category="outdoor">
+                                        <i class="ri-map-pin-line"></i>
+                                        <span>Outdoor</span>
+                                    </div>
+                                    <div class="filter-item" data-category="magazine">
+                                        <i class="ri-book-2-line"></i>
+                                        <span>Magazine</span>
+                                    </div>
+                                    <div class="filter-item" data-category="newspaper">
+                                        <i class="ri-newspaper-line"></i>
+                                        <span>Newspaper</span>
+                                    </div>
+                                    <div class="filter-item" data-category="radio">
+                                        <i class="ri-radio-line"></i>
+                                        <span>Radio</span>
+                                    </div>
+                                    <div class="filter-item" data-category="television">
+                                        <i class="ri-tv-line"></i>
+                                        <span>Television</span>
+                                    </div>
+                                    <div class="filter-item" data-category="cinema">
+                                        <i class="ri-movie-2-line"></i>
+                                        <span>Cinema</span>
+                                    </div>
+                                    <div class="filter-item" data-category="airline">
+                                        <i class="ri-plane-line"></i>
+                                        <span>Airline</span>
+                                    </div>
+                                    <div class="filter-item" data-category="airport">
+                                        <i class="ri-flight-takeoff-line"></i>
+                                        <span>Airport</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Right Side - Service Cards Display -->
+                        <div class="col-lg-8">
+                            <div class="service-cards-display">
+                                <h3 class="cards-title text-white mb-4">Service Cards</h3>
+                                <div id="serviceCardsContainer" class="cards-grid">
+                                    <div class="no-selection text-white text-center">
+                                        <i class="ri-arrow-left-line"></i>
+                                        <p>Select a category to view service cards</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -132,56 +177,318 @@ Let’s turn attention into action.</br>
                 </div>
             </div>
                         <style>
-                .service-category h4 {
+                .service-filters-section {
+                    background: rgba(0, 0, 0, 0.3);
+                    border-radius: 15px;
+                    padding: 40px;
+                    margin-bottom: 30px;
+                    backdrop-filter: blur(10px);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                }
+                
+                .service-filter-table .filter-title,
+                .service-cards-display .cards-title {
+                    font-size: 24px;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    margin-bottom: 25px;
+                }
+                
+                .filter-list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0;
+                }
+                
+                .filter-item {
+                    display: flex;
+                    align-items: center;
+                    padding: 15px 20px;
+                    background: rgba(255, 255, 255, 0.05);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 0;
+                    cursor: pointer;
                     transition: all 0.3s ease;
-                    padding: 5px 0;
-                    border-bottom: 1px solid rgba(255,255,255,0.1);
+                    color: white;
+                    text-align: left;
+                    border-left: 4px solid transparent;
                 }
-                .service-category h4:hover {
-                    color: var(--primary-color);
+                
+                .filter-item:not(:last-child) {
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
                 }
-                .service-category h4 i {
-                    transition: transform 0.3s ease;
+                
+                .filter-item:hover {
+                    background: rgba(231, 3, 3, 0.2);
+                    border-color: var(--primary-color);
+                    border-left-color: var(--primary-color);
+                    transform: translateX(5px);
                 }
-                .service-category h4.collapsed i {
-                    transform: rotate(-90deg);
+                
+                .filter-item.active {
+                    background: var(--primary-color);
+                    border-color: var(--primary-color);
+                    border-left-color: var(--primary-color);
+                    transform: translateX(10px);
                 }
-                .service-category ul li {
-                    padding: 3px 0;
+                
+                .filter-item i {
+                    font-size: 20px;
+                    margin-right: 15px;
+                    transition: all 0.3s ease;
                 }
-                .service-category ul li a {
-                    opacity: 0.8;
-                    transition: all 0.2s ease;
+                
+                .filter-item span {
+                    font-size: 16px;
+                    font-weight: 500;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
                 }
-                .service-category ul li a:hover {
-                    opacity: 1;
-                    color: var(--primary-color);
-                    padding-left: 5px;
+                
+                .cards-grid {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 15px;
+                    min-height: 200px;
+                    overflow-x: auto;
+                    scroll-behavior: smooth;
+                    padding: 10px 0;
+                }
+                
+                .cards-row {
+                    display: flex;
+                    gap: 15px;
+                    min-width: max-content;
+                }
+                
+                .service-card {
+                    background: rgba(255, 255, 255, 0.05);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 10px;
+                    padding: 15px;
+                    color: white;
+                    transition: all 0.3s ease;
+                    cursor: pointer;
+                    text-align: center;
+                    width: 120px;
+                    min-width: 120px;
+                    height: 80px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                
+                .service-card:hover {
+                    background: rgba(231, 3, 3, 0.2);
+                    border-color: var(--primary-color);
+                    transform: translateY(-3px);
+                }
+                
+                .service-card h4 {
+                    font-size: 18px;
+                    font-weight: 300;
+                    margin: 0;
+                    color: white;
+                    line-height: 1.2;
+                    word-wrap: break-word;
+                    overflow: hidden;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 3;
+                    line-clamp: 3;
+                    -webkit-box-orient: vertical;
+                    box-orient: vertical;
+                }
+                
+                /* Custom scrollbar styling */
+                .cards-grid::-webkit-scrollbar {
+                    height: 8px;
+                }
+                
+                .cards-grid::-webkit-scrollbar-track {
+                    background: rgba(255, 255, 255, 0.1);
+                    border-radius: 4px;
+                }
+                
+                .cards-grid::-webkit-scrollbar-thumb {
+                    background: var(--primary-color);
+                    border-radius: 4px;
+                }
+                
+                .cards-grid::-webkit-scrollbar-thumb:hover {
+                    background: rgba(231, 3, 3, 0.8);
+                }
+                
+                .no-selection {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    min-height: 200px;
+                    opacity: 0.6;
+                }
+                
+                .no-selection i {
+                    font-size: 48px;
+                    margin-bottom: 15px;
+                }
+                
+                .no-selection p {
+                    font-size: 16px;
+                    margin: 0;
+                }
+                
+                @media (max-width: 768px) {
+                    .service-filters-section {
+                        padding: 20px;
+                    }
+                    
+                    .filter-list {
+                        gap: 8px;
+                    }
+                    
+                    .filter-item {
+                        padding: 12px 15px;
+                    }
+                    
+                    .filter-item i {
+                        font-size: 18px;
+                        margin-right: 12px;
+                    }
+                    
+                    .filter-item span {
+                        font-size: 14px;
+                    }
+                    
+                    .cards-grid {
+                        grid-template-columns: 1fr;
+                        gap: 15px;
+                    }
                 }
             </style>
             <script>
-                function toggleServiceCategory(categoryId) {
-                    const element = document.getElementById(categoryId + '-services');
-                    const header = element.previousElementSibling;
+                // Service data from services.html - complete list
+                const serviceData = {
+                    digital: [
+                        'Times of India', 'Hindustan Times', 'The Hindu', 'Indian Express', 'The Economic Times', 'Mint', 'Business Standard', 'Mid-Day', 'The Telegraph', 'Deccan Herald', 'The Tribune', 'The Statesman',
+                        'PinkVilla', 'ScoopWhoop', 'BuzzFeed India', 'PopXo', 'MissMalini', 'BollywoodLife', 'Radio City Digital', 'Mirchi Plus',
+                        'Ludo King', 'MPL', 'WinZO', 'Nazara Gaming', 'Cricbuzz', 'ESPN Cricinfo',
+                        'JioHotstar', 'Sony LIV', 'Zee5', 'MX Player', 'YouTube', 'Voot',
+                        'Economic Times', 'Business Insider', 'YourStory', 'Moneycontrol', 'LiveMint', 'Financial Express', 'BusinessLine', 'Reuters',
+                        'Samsung Ads', 'LG Smart TV', 'Fire TV Ads', 'Android TV', 'Tata Play Binge', 'JioFiber Ads', 'Dish TV OTT Ecosystem',
+                        'MakeMyTrip', 'Yatra', 'GoIbibo', 'TripAdvisor', 'Airbnb Ads', 'Agoda Ads',
+                        'Vogue India', 'Cosmopolitan India', 'MensXP', 'Nykaa Network', 'Ciceroni', 'Lifestyle Asia', 'Grazia India',
+                        'Spotify', 'JioSaavn', 'Wynk Music', 'Gaana', 'Hungama Music',
+                        'InMobi', 'Taboola', 'Outbrain', 'AdRoll', 'Google Ads (GDN)', 'Meta Audience Network', 'AppLovin', 'MoEngage Audience Ads',
+                        'Moneycontrol', 'Zerodha Varsity', 'Groww', 'Paytm', 'PhonePe', 'PolicyBazaar', 'BankBazaar', 'CoinSwitch',
+                        'Zomato', 'Swiggy', 'Dominos App', 'KFC & McDelivery Ad Networks', 'Tata Neu (Food Ecosystem)',
+                        'YourStory', 'Inc42', 'StartupIndia Platform', 'Pitchbook (Premium)', 'LinkedIn (SMB Targeting)',
+                        'Afaqs', 'Exchange4Media', 'Adgully', 'Social Samosa', 'Medianews4u'
+                    ],
+                    btl: [
+                        'Auto Rickshaw advertising', 'Cab advertising', 'Lookwalker advertising', 'Metro Train advertising', 'Bus advertising', 'Bicycle Shelter advertising', 'Bus Stand advertising', 'Metro Station advertising', 'AC Express Train advertising', 'Railway Station advertising', 'E-Rickshaw advertising', 'Local Train advertising', 'Tricycle Branding advertising', 'Canter Activity advertising', 'No Parking Board advertising', 'Electricity Bills advertising', 'Gas Bills advertising', 'RWA Branding advertising', 'Society Promotional advertising', 'Pamphlet Insertion advertising', 'Apartment advertising', 'Umbrella advertising', 'Shop Branding advertising', 'Mall advertising', 'Race Course advertising', 'Cricket Stadium advertising', 'Golf Course advertising', 'Sports Turf advertising', 'Dabbawala advertising', 'Cafe Coffee Day advertising', 'Food Packaging advertising', 'IRCTC Catering advertising', 'McDonald\'s advertising', 'Water Bottle advertising', 'Vending Machines advertising', 'Commercial Video advertising', 'Kite Branding advertising', 'Sky Balloon advertising', 'IT Parks advertising', 'In-Store Radio advertising', 'Billing Machine advertising', 'Salon advertising', 'Gym advertising', 'ATM advertising', 'Club advertising', 'Festival advertising', 'Ticket Window Digital Screen advertising', 'Business Hotels and Offices advertising', 'Diagnostic Center advertising', 'Business Process Consulting advertising', 'Strategic Management Consulting advertising'
+                    ],
+                    outdoor: [
+                        'Billboard', 'Unipole', 'Gantry', 'LED', 'Glowsign', 'Mobile Van', 'Rotational', 'FOB (Foot Over Bridge)', 'One Way Vision', 'Pole Kiosks', 'Glass Facade', 'Metro Signage', 'Tree Guards', 'Platform Panels', 'Guide Map', 'Traffic Signal', 'Police Booth', 'Skywalk', 'Wall Painting', 'Petrol Pump', 'Bus Shelter', 'Best Bus / NMMT Bus / TMT Bus / PMT Bus / PMPML Bus', 'Back Lit', 'Non Lit', 'Front Lit'
+                    ],
+                    magazine: [
+                        'Vogue India', 'Cosmopolitan India', 'India Today', 'Filmfare', 'Femina', 'GQ India', 'Harper\'s Bazaar', 'Elle', 'Good Housekeeping', 'Reader\'s Digest', 'Outlook', 'India Today', 'Business Today', 'Entrepreneur India', 'Fortune India'
+                    ],
+                    newspaper: [
+                        'Times of India', 'Hindustan Times', 'The Hindu', 'Indian Express', 'Economic Times', 'Mid-Day', 'The Telegraph', 'Deccan Herald', 'The Tribune', 'The Statesman', 'Mint', 'Business Standard', 'Financial Express', 'Business Line', 'LiveMint', 'Hindustan (Hindi)', 'Dainik Jagran', 'Amar Ujala', 'Rajasthan Patrika', 'Malayala Manorama', 'Ananda Bazar Patrika', 'Eenadu', 'Daily Thanthi', 'Mathrubhumi'
+                    ],
+                    radio: [
+                        'Radio Mirchi', 'Red FM', 'Radio Dhamaal', 'Radio One', 'Oye FM', 'Radio Indigo', 'My FM', 'Big FM', 'AIR FM Rainbow', 'All India Radio', 'Radio Mantra', 'Radio Mango', 'Radio Fever', 'Suryan FM', 'Radio City', 'Mirchi Love', 'Radio Nasha', 'Namm Radio', 'Tadka Group Radio', 'Vividh Bharati Radio', 'Mann Deshi Tarang Radio'
+                    ],
+                    television: [
+                        'Zee Network Channels', 'Sony Network Channels', 'Star Network Channels', 'Viacom18 Network Channels', 'Sun Network Channels', 'Network18 Channels', 'ABP Network Channels', 'TV9 Network Channels', 'NDTV Network Channels', 'Discovery Network Channels', 'Doordarshan (DD) Network Channels', '9XM Network Channels', 'Manoranjan Network Channels', 'Raj Network Channels', 'Enterr10 Network Channels', 'PTC Network Channels', 'Aastha & Spiritual Network Channels', 'India Today Network', 'Republic TV', 'Times Now', 'NewsX', 'CNN-News18', 'BBC World', 'AXN', 'HBO', 'Star Movies', 'Sony MAX', 'Zee Cinema', 'Colors TV', 'MTV India', 'Nickelodeon'
+                    ],
+                    cinema: [
+                        'PVR Cinemas', 'INOX Cinemas', 'Cinepolis', 'Carnival Cinemas', 'DT Cinemas', 'Fun Cinemas', 'Cinemax', 'Fame Cinemas', 'Satyam Cinemas', 'SPI Cinemas', 'Asian Cinemas', 'SRS Cinemas', 'Wave Cinemas', 'Delite Cinemas', 'Liberty Cinema'
+                    ],
+                    airline: [
+                        'Indigo Airlines', 'Air India', 'SpiceJet', 'Vistara', 'GoAir', 'AirAsia India', 'Vistara', 'Alliance Air', 'TruJet', 'Star Air', 'Air Deccan'
+                    ],
+                    airport: [
+                        'Mumbai Airport', 'Delhi Airport', 'Bangalore Airport', 'Hyderabad Airport', 'Chennai Airport', 'Kolkata Airport', 'Pune Airport', 'Goa Airport', 'Jaipur Airport', 'Lucknow Airport', 'Ahmedabad Airport', 'Cochin Airport', 'Guwahati Airport', 'Nagpur Airport', 'Trivandrum Airport'
+                    ]
+                };
+
+                // Function to initialize filter functionality
+                function initializeServiceFilters() {
+                    console.log('Initializing service filters...');
+                    const filterItems = document.querySelectorAll('.filter-item');
+                    const cardsContainer = document.getElementById('serviceCardsContainer');
                     
-                    if (element.style.display === 'none' || !element.style.display) {
-                        element.style.display = 'block';
-                        header.classList.remove('collapsed');
-                        header.querySelector('i').style.transform = 'rotate(0deg)';
-                    } else {
-                        element.style.display = 'none';
-                        header.classList.add('collapsed');
-                        header.querySelector('i').style.transform = 'rotate(-90deg)';
+                    console.log('Filter items found:', filterItems.length);
+                    console.log('Cards container found:', !!cardsContainer);
+                    
+                    if (!filterItems.length || !cardsContainer) {
+                        console.log('Elements not found, retrying in 100ms...');
+                        setTimeout(initializeServiceFilters, 100);
+                        return;
                     }
+                    
+                    function displayServiceCards(category) {
+                        console.log('Displaying cards for category:', category);
+                        const services = serviceData[category] || [];
+                        console.log('Services found:', services.length);
+                        
+                        if (services.length === 0) {
+                            cardsContainer.innerHTML = `
+                                <div class="no-selection text-white text-center">
+                                    <i class="ri-inbox-line"></i>
+                                    <p>No services available in this category</p>
+                                </div>
+                            `;
+                            return;
+                        }
+                        
+                        // Create rows of 10 cards each (3 rows = 30 cards visible)
+                        const cardsPerRow = 10;
+                        const rows = [];
+                        
+                        for (let i = 0; i < services.length; i += cardsPerRow) {
+                            const rowServices = services.slice(i, i + cardsPerRow);
+                            const rowHTML = rowServices.map(service => `
+                                <div class="service-card">
+                                    <h4>${service}</h4>
+                                </div>
+                            `).join('');
+                            
+                            rows.push(`<div class="cards-row">${rowHTML}</div>`);
+                        }
+                        
+                        cardsContainer.innerHTML = rows.join('');
+                        console.log('Cards HTML set');
+                    }
+                    
+                    filterItems.forEach(item => {
+                        item.addEventListener('click', function() {
+                            console.log('Filter item clicked:', this.getAttribute('data-category'));
+                            // Remove active class from all items
+                            filterItems.forEach(fi => fi.classList.remove('active'));
+                            // Add active class to clicked item
+                            this.classList.add('active');
+                            
+                            // Get category
+                            const category = this.getAttribute('data-category');
+                            
+                            // Display service cards
+                            displayServiceCards(category);
+                        });
+                    });
+                    
+                    console.log('Service filters initialized successfully!');
                 }
-                
-                // Open first category by default
-                document.addEventListener('DOMContentLoaded', function() {
-                    const firstCategory = document.querySelector('.service-category h4');
-                    if (firstCategory) {
-                        firstCategory.click();
-                    }
-                });
+
+                // Initialize immediately if DOM is ready, otherwise wait for DOMContentLoaded
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', initializeServiceFilters);
+                } else {
+                    // DOM is already ready, initialize now
+                    initializeServiceFilters();
+                }
             </script>
         </div>
         <div class="pb-125"></div>
@@ -198,9 +505,7 @@ Let’s turn attention into action.</br>
             </div>
         </div>
     </div>
-    <div class="vector-shape">
-        <img src="assets/images/vector.png" alt="vector">
-    </div>
+   
 </footer>
 <!-- End Footer -->
 
