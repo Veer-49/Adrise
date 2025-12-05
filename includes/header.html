@@ -14,26 +14,88 @@
 <link rel="stylesheet" href="assets/css/mobile-menu.css">
 <link rel="stylesheet" href="assets/css/quote-form.css">
 
-<!-- Top Header -->
-<style>
-    .top-header-area {
-        padding: 0.15rem 0;
-        font-size: 0.85rem;
+<!-- Hamburger Menu Script - Load First -->
+<script>
+console.log('SCRIPT IS LOADING - TEST 1');
+alert('Script is loading!'); // Test if script loads at all
+
+// Make functions globally available immediately
+function toggleMobileMenu() {
+    console.log('Toggle menu clicked - FUNCTION CALLED!');
+    alert('Hamburger clicked!'); // Test alert to confirm function is called
+    
+    const overlay = document.getElementById('mobileMenuOverlay');
+    const content = document.getElementById('mobileMenuContent');
+    const hamburgerBtn = document.querySelector('.hamburger-btn i');
+    
+    console.log('Elements found:', overlay, content, hamburgerBtn);
+    
+    if (overlay && content && hamburgerBtn) {
+        console.log('All elements found, toggling classes...');
+        overlay.classList.toggle('active');
+        content.classList.toggle('active');
+        
+        // Toggle hamburger icon
+        if (overlay.classList.contains('active')) {
+            hamburgerBtn.classList.remove('ri-menu-line');
+            hamburgerBtn.classList.add('ri-close-line');
+        } else {
+            hamburgerBtn.classList.remove('ri-close-line');
+            hamburgerBtn.classList.add('ri-menu-line');
+        }
+        console.log('Classes toggled. Overlay active:', overlay.classList.contains('active'));
+    } else {
+        console.error('Missing elements:', {overlay, content, hamburgerBtn});
     }
-    .top-header-info img {
-        width: 12px;
-        height: 12px;
-        filter: brightness(0) invert(1);
+}
+
+function closeMobileMenu() {
+    console.log('Close menu triggered');
+    const overlay = document.getElementById('mobileMenuOverlay');
+    const content = document.getElementById('mobileMenuContent');
+    const hamburgerBtn = document.querySelector('.hamburger-btn i');
+    
+    if (overlay && content && hamburgerBtn) {
+        overlay.classList.remove('active');
+        content.classList.remove('active');
+        hamburgerBtn.classList.remove('ri-close-line');
+        hamburgerBtn.classList.add('ri-menu-line');
     }
-    .top-header-info a {
-        color: inherit !important;
-        text-decoration: none;
+}
+
+// Close menu on Escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeMobileMenu();
     }
-    .top-header-info a:hover {
-        text-decoration: underline;
+});
+
+// Test function on page load
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM loaded, checking hamburger button');
+    const hamburgerBtn = document.querySelector('.hamburger-btn');
+    const overlay = document.getElementById('mobileMenuOverlay');
+    const content = document.getElementById('mobileMenuContent');
+    
+    console.log('Elements found on load:', {
+        hamburgerBtn: !!hamburgerBtn,
+        overlay: !!overlay,
+        content: !!content
+    });
+    
+    if (hamburgerBtn) {
+        console.log('Hamburger button found and clickable');
+    } else {
+        console.error('Hamburger button NOT found!');
     }
-</style>
-<div class="top-header-area">
+});
+
+console.log('Hamburger menu functions loaded');
+console.log('toggleMobileMenu function exists:', typeof toggleMobileMenu);
+</script>
+
+<!-- Top Header - Hidden -->
+<div class="top-header-area d-none">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-12">
@@ -65,93 +127,634 @@
 </div>
 <!-- End Top Header -->
 
-<!-- Navbar -->
+<!-- Hamburger Menu Only -->
 <style>
-    /* Custom navbar height and spacing */
-    .navbar-area {
-        padding: 0.1rem 0;
+    .hamburger-only-nav {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
     }
-    .navbar-brand {
-        padding: 0;
-        margin-right: 1.5rem;
-    }
-    .navbar-brand {
-        padding: 0;
-        margin-right: 1.5rem;
-        height: 100%;
+    
+    .hamburger-btn {
+        width: 50px;
+        height: 50px;
+        background: var(--cityadsPrimaryColor);
+        border: none;
+        border-radius: 50%;
         display: flex;
         align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 15px rgba(231, 3, 3, 0.3);
+        position: relative;
     }
-    .navbar-brand img {
-        height: 50px; /* Further reduced from 80px */
-        width: auto;
-        max-height: 100%;
-        object-fit: contain;
-        transition: all 0.3s ease;
+    
+    .hamburger-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(231, 3, 3, 0.4);
     }
-    .navbar-nav .nav-link {
-        padding: 0.15rem 0.75rem;
-        font-size: 0.9rem;
+    
+    .hamburger-btn i {
+        color: white;
+        font-size: 24px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1;
+    }
+    
+    .mobile-menu-content {
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: translateX(100%);
+        background: var(--cityadsBlackColor);
+        width: 100%;
+        height: 100vh;
+        z-index: 9999;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        padding: 60px 20px 20px;
+        overflow: hidden;
+    }
+    
+    .mobile-menu-content.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+    }
+    
+    .mobile-menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 9998;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .mobile-menu-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .menu-grid-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 30px;
+        height: 100%;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+    }
+    
+    .mobile-menu-content.active .menu-grid-container {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .menu-column {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .mobile-menu-content.active .menu-column:nth-child(1) {
+        transition-delay: 0.1s;
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .mobile-menu-content.active .menu-column:nth-child(2) {
+        transition-delay: 0.2s;
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .mobile-menu-content.active .menu-column:nth-child(3) {
+        transition-delay: 0.3s;
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .menu-column h4 {
+        color: var(--cityadsPrimaryColor);
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: var(--cityadsHeadingFontFamily);
+        flex-shrink: 0;
+    }
+    
+    .mobile-menu-nav {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        flex: 1;
+        overflow-y: auto;
+    }
+    
+    .mobile-menu-nav li {
+        margin-bottom: 8px;
+    }
+    
+    .mobile-menu-nav a {
+        color: var(--cityadsPrimaryColor);
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 500;
+        font-family: var(--cityadsFontFamily);
+        display: block;
+        padding: 8px 0;
+        transition: color 0.2s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .mobile-menu-nav a:hover {
+        color: white;
+    }
+    
+    .contact-info-compact {
+        margin-top: 20px;
+        padding: 15px;
+        background: rgba(231, 3, 3, 0.05);
+        border-radius: 8px;
+        border: 1px solid rgba(231, 3, 3, 0.1);
+        flex-shrink: 0;
+    }
+    
+    .contact-info-compact h4 {
+        color: var(--cityadsPrimaryColor);
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: var(--cityadsHeadingFontFamily);
+    }
+    
+    .contact-info-compact p {
+        color: #cccccc;
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 10px;
+    }
+    
+    .contact-info-compact strong {
+        color: var(--cityadsPrimaryColor);
+        font-weight: 600;
+    }
+    
+    .social-compact {
+        margin-top: 15px;
+        flex-shrink: 0;
+    }
+    
+    .social-compact h4 {
+        color: var(--cityadsPrimaryColor);
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: var(--cityadsHeadingFontFamily);
+    }
+    
+    .social-links {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-start;
+    }
+    
+    .social-link {
+        width: 30px;
+        height: 30px;
+        background: rgba(231, 3, 3, 0.1);
+        border: 1px solid var(--cityadsPrimaryColor);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: all var(--cityadsTransition);
+    }
+    
+    .social-link:hover {
+        background: var(--cityadsPrimaryColor);
+        transform: translateY(-2px);
+    }
+    
+    .social-link i {
+        color: var(--cityadsPrimaryColor);
+        font-size: 14px;
+        transition: all var(--cityadsTransition);
+    }
+    
+    .social-link:hover i {
+        color: white;
+    }
+    
+    .quote-compact {
+        margin-top: 15px;
+        flex-shrink: 0;
+    }
+    
+    .quote-compact .primary-btn {
+        background: var(--cityadsPrimaryColor) !important;
+        border-color: var(--cityadsPrimaryColor) !important;
+        color: white !important;
+        padding: 12px 24px;
+        border-radius: 20px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all var(--cityadsTransition);
+        font-weight: 500;
+        font-size: 14px;
+    }
+    
+    .quote-compact .primary-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(231, 3, 3, 0.3);
+    }
+    
+    .quote-compact-mobile {
+        text-align: center;
+        margin-bottom: 30px;
+        display: none;
+    }
+    
+    .quote-compact-mobile .primary-btn {
+        background: var(--cityadsPrimaryColor) !important;
+        border-color: var(--cityadsPrimaryColor) !important;
+        color: white !important;
+        padding: 15px 30px;
+        border-radius: 25px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all var(--cityadsTransition);
+        font-weight: 500;
+        font-size: 16px;
+        box-shadow: 0 4px 15px rgba(231, 3, 3, 0.3);
+    }
+    
+    .quote-compact-mobile .primary-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(231, 3, 3, 0.4);
+    }
+    
+    .close-menu {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: transparent;
+        border: none;
+        color: var(--cityadsPrimaryColor);
+        font-size: 28px;
+        cursor: pointer;
+        transition: all var(--cityadsTransition);
+        z-index: 10000;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .close-menu:hover {
+        color: white;
+        transform: scale(1.1);
+    }
+    
+    @media (max-width: 768px) {
+        .hamburger-only-nav {
+            top: 15px;
+            right: 15px;
+        }
+        
+        .hamburger-btn {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .hamburger-btn i {
+            font-size: 20px;
+        }
+        
+        .mobile-menu-content {
+            padding: 70px 25px 25px;
+        }
+        
+        .menu-grid-container {
+            grid-template-columns: 1fr;
+            gap: 25px;
+            height: auto;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        
+        .menu-column {
+            height: auto;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(231, 3, 3, 0.15);
+        }
+        
+        .menu-column:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .menu-column h4 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            text-align: left;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--cityadsPrimaryColor);
+        }
+        
+        .mobile-menu-nav {
+            margin-bottom: 0;
+        }
+        
+        .mobile-menu-nav li {
+            margin-bottom: 15px;
+            list-style: none;
+        }
+        
+        .mobile-menu-nav a {
+            font-size: 17px;
+            padding: 12px 15px;
+            text-align: left;
+            background: rgba(231, 3, 3, 0.05);
+            border-radius: 8px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu-nav a:hover {
+            background: rgba(231, 3, 3, 0.1);
+            border-left-color: var(--cityadsPrimaryColor);
+            transform: translateX(5px);
+        }
+        
+        .contact-info-compact {
+            margin-top: 25px;
+            padding: 25px;
+            text-align: left;
+            background: rgba(231, 3, 3, 0.08);
+            border-radius: 12px;
+        }
+        
+        .contact-info-compact h4 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: left;
+            color: var(--cityadsPrimaryColor);
+        }
+        
+        .contact-info-compact p {
+            font-size: 15px;
+            text-align: left;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .contact-info-compact strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--cityadsPrimaryColor);
+        }
+        
+        .social-compact {
+            margin-top: 25px;
+            text-align: left;
+        }
+        
+        .social-compact h4 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: left;
+            color: var(--cityadsPrimaryColor);
+        }
+        
+        .social-links {
+            justify-content: flex-start;
+            gap: 15px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(231, 3, 3, 0.1);
+            border: 2px solid var(--cityadsPrimaryColor);
+        }
+        
+        .social-link i {
+            font-size: 20px;
+        }
+        
+        .quote-compact {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .quote-compact-mobile .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 3, 3, 0.4);
+        }
+        
+        .quote-compact-mobile {
+            display: block !important;
+        }
+        
+        .quote-compact {
+            display: none !important;
+        }
     }
 </style>
-<div class="navbar-area navbar-sticky" id="navbarArea">
-    <div class="container">
-        <nav class="navbar navbar-expand-lg">
-            <a class="navbar-brand" href="index.html">
-                <img src="assets/images/logo.png" alt="AdRise Logo" width="80">
-            </a>
-            <a class="navbar-brand d-none" href="index.html">
-                <img src="assets/images/logo.png" alt="AdRise Logo" width="80">
-            </a>
-            <button class="navbar-toggler shadow-none p-0 border-0 d-flex align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="toggler-menu d-flex flex-column justify-content-center">
-                    <span class="d-block"></span>
-                    <span class="d-block my-1"></span>
-                    <span class="d-block"></span>
-                </span>
-            </button>
-            <div class="collapse navbar-collapse mobile-menu" id="navbarSupportedContent">
-                <ul class="navbar-nav">
-                    <li class="nav-item position-relative">
-                        <a class="nav-link position-relative" href="home.html">
-                            Home
-                        </a>
-                    </li>
-                    <li class="nav-item position-relative">
-                        <a class="nav-link position-relative" href="about.html">
-                            About
-                        </a>
-                    </li>
-                    <li class="nav-item position-relative">
-                        <a class="nav-link position-relative" href="services.html">
-                            Services
-                        </a>
-                    </li>
-                    <li class="nav-item position-relative">
-                        <a class="nav-link position-relative" href="contact.html">
-                            Contact
-                        </a>
-                    </li>
-                </ul>
+
+<div class="hamburger-only-nav">
+    <button class="hamburger-btn" onclick="
+        var overlay1 = document.getElementById('mobileMenuOverlay');
+        var content1 = document.getElementById('mobileMenuContent');
+        var hamburger1 = document.querySelector('.hamburger-btn i');
+        
+        if (overlay1 && content1 && hamburger1) {
+            overlay1.classList.toggle('active');
+            content1.classList.toggle('active');
+            
+            if (overlay1.classList.contains('active')) {
+                hamburger1.classList.remove('ri-menu-line');
+                hamburger1.classList.add('ri-close-line');
+            } else {
+                hamburger1.classList.remove('ri-close-line');
+                hamburger1.classList.add('ri-menu-line');
+            }
+        }
+    ">
+        <i class="ri-menu-line"></i>
+    </button>
+</div>
+
+<div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="
+    var overlay2 = document.getElementById('mobileMenuOverlay');
+    var content2 = document.getElementById('mobileMenuContent');
+    var hamburger2 = document.querySelector('.hamburger-btn i');
+    
+    if (overlay2 && content2 && hamburger2) {
+        overlay2.classList.remove('active');
+        content2.classList.remove('active');
+        hamburger2.classList.remove('ri-close-line');
+        hamburger2.classList.add('ri-menu-line');
+    }
+"></div>
+<div class="mobile-menu-content" id="mobileMenuContent">
+    <button class="close-menu" onclick="
+        var overlay3 = document.getElementById('mobileMenuOverlay');
+        var content3 = document.getElementById('mobileMenuContent');
+        var hamburger3 = document.querySelector('.hamburger-btn i');
+        
+        if (overlay3 && content3 && hamburger3) {
+            overlay3.classList.remove('active');
+            content3.classList.remove('active');
+            hamburger3.classList.remove('ri-close-line');
+            hamburger3.classList.add('ri-menu-line');
+        }
+    ">
+        <i class="ri-close-line"></i>
+    </button>
+    
+    <!-- Get a Quote Button at Top -->
+    <div class="quote-compact-mobile">
+        <a href="#" class="primary-btn" onclick="
+            // Close hamburger menu first
+            var overlay = document.getElementById('mobileMenuOverlay');
+            var content = document.getElementById('mobileMenuContent');
+            var hamburger = document.querySelector('.hamburger-btn i');
+            
+            if (overlay && content && hamburger) {
+                overlay.classList.remove('active');
+                content.classList.remove('active');
+                hamburger.classList.remove('ri-close-line');
+                hamburger.classList.add('ri-menu-line');
+            }
+            
+            // Open quote form after a short delay
+            setTimeout(function() {
+                // Trigger the modal
+                var quoteModal = new bootstrap.Modal(document.getElementById('quoteModal'));
+                quoteModal.show();
+            }, 300);
+            
+            return false;
+        ">
+            <span>Get a Quote</span>
+            <i class="ri-arrow-right-up-line"></i>
+        </a>
+    </div>
+    
+    <div class="menu-grid-container">
+        <!-- Useful Links Column -->
+        <div class="menu-column">
+            <h4>Quick Links</h4>
+            <ul class="mobile-menu-nav">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <h4>Useful Links</h4>
+            <ul class="mobile-menu-nav">
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="terms.html">Terms & Conditions</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+            </ul>
+        </div>
+        
+        <!-- Services Column -->
+        <div class="menu-column">
+            <h4>Services</h4>
+            <ul class="mobile-menu-nav">
+                <li><a href="services.html?filter=digital">Digital</a></li>
+                <li><a href="services.html?filter=btl">BTL</a></li>
+                <li><a href="services.html?filter=outdoor">Outdoor</a></li>
+                <li><a href="services.html?filter=magazine">Magazine</a></li>
+                <li><a href="services.html?filter=newspaper">Newspaper</a></li>
+                <li><a href="services.html?filter=radio">Radio</a></li>
+                <li><a href="services.html?filter=television">Television</a></li>
+                <li><a href="services.html?filter=cinema">Cinema</a></li>
+                <li><a href="services.html?filter=airline">Airline</a></li>
+                <li><a href="services.html?filter=airport">Airport</a></li>
+            </ul>
+        </div>
+        
+        <!-- Contact Info Column -->
+        <div class="menu-column">
+            <h4>Contact Information</h4>
+            <div class="contact-info-compact">
+                <p><strong>Office</strong>
+                 Thane, Maharashtra - 401107</p>
+                <p><strong>Email:</strong> info@adrisemedia.com</p>
+                <p><strong>Phone:</strong> +91 90223 36614</p>
             </div>
-            <div class="d-flex align-items-center ms-3">
-                <!-- Mobile Get Quote Button -->
-                <div class="d-lg-none me-3">
-                    <a href="#" class="primary-btn d-inline-flex align-items-center" data-bs-toggle="modal" data-bs-target="#quoteModal" style="background-color: #ff0000 !important; border-color: #ff0000 !important;">
-                        <span>Get a Quote</span>
-                        <i class="ri-arrow-right-up-line ms-1"></i>
-                    </a>
+            
+            <div class="social-compact">
+                <h4>Connect with Us</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="ri-facebook-fill"></i></a>
+                    <a href="#" class="social-link"><i class="ri-twitter-fill"></i></a>
+                    <a href="#" class="social-link"><i class="ri-instagram-fill"></i></a>
+                    <a href="#" class="social-link"><i class="ri-linkedin-fill"></i></a>
                 </div>
-                <!-- Desktop Get Quote Button -->
-                <a href="#" class="primary-btn d-none d-lg-inline-flex align-items-center" data-bs-toggle="modal" data-bs-target="#quoteModal" style="background-color: #ff0000 !important; border-color: #ff0000 !important;">
+            </div>
+            
+            <div class="quote-compact">
+                <a href="#" class="primary-btn" onclick="
+                    // Close hamburger menu first
+                    var overlay = document.getElementById('mobileMenuOverlay');
+                    var content = document.getElementById('mobileMenuContent');
+                    var hamburger = document.querySelector('.hamburger-btn i');
+                    
+                    if (overlay && content && hamburger) {
+                        overlay.classList.remove('active');
+                        content.classList.remove('active');
+                        hamburger.classList.remove('ri-close-line');
+                        hamburger.classList.add('ri-menu-line');
+                    }
+                    
+                    // Open quote form after a short delay
+                    setTimeout(function() {
+                        // Trigger the modal
+                        var quoteModal = new bootstrap.Modal(document.getElementById('quoteModal'));
+                        quoteModal.show();
+                    }, 300);
+                    
+                    return false;
+                ">
                     <span>Get a Quote</span>
-                    <i class="ri-arrow-right-up-line ms-2"></i>
+                    <i class="ri-arrow-right-up-line"></i>
                 </a>
             </div>
-        </nav>
+        </div>
     </div>
 </div>
-<!-- End Navbar -->
 
 <!-- Service Filters -->
 <style>
