@@ -478,32 +478,6 @@
         <script src="assets/js/SplitText.min.js"></script>
         <script src="assets/js/smooth-scroll.js"></script>
         <script src="assets/js/custom.js"></script>
-
-        <!-- Scroll to Top Fallback Script -->
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                const backToTopBtn = document.querySelector('.back-to-top');
-                if (backToTopBtn) {
-                    // Show/hide button based on scroll position
-                    window.addEventListener('scroll', function() {
-                        if (window.scrollY > 600) {
-                            backToTopBtn.classList.add('active');
-                        } else {
-                            backToTopBtn.classList.remove('active');
-                        }
-                    });
-                    
-                    // Scroll to top when clicked
-                    backToTopBtn.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        window.scrollTo({
-                            top: 0,
-                            behavior: 'smooth'
-                        });
-                    });
-                }
-            });
-        </script>
     </body>
 
 <!-- Mirrored from demo.nsatheme.com/html/cityads/team.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 20 Nov 2025 10:47:37 GMT -->
