@@ -153,6 +153,214 @@
 </div>
 <!-- End Navbar -->
 
+<!-- Service Filters -->
+<style>
+    /* Service Filters */
+    .service-filters {
+        padding: 2px 0;
+        background: var(--cityadsBlackColor);
+        border-bottom: 1px solid #333333;
+    }
+    
+    .slider-container {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+    }
+    
+    .slider-wrapper {
+        display: flex;
+        transition: transform var(--cityadsTransition);
+        will-change: transform;
+        animation: autoSlide 20s linear infinite;
+    }
+    
+    .slider-wrapper:hover {
+        animation-play-state: paused;
+    }
+    
+    @keyframes autoSlide {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+    
+    .filter-slide {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px 6px;
+        text-decoration: none;
+        color: var(--cityadsPrimaryColor);
+        font-size: 14px;
+        font-weight: 500;
+        font-family: var(--cityadsFontFamily);
+        white-space: nowrap;
+        transition: all var(--cityadsTransition);
+        cursor: pointer;
+        position: relative;
+        min-width: 90px;
+        gap: 5px;
+        line-height: 1;
+    }
+    
+    .filter-slide i {
+        font-size: 20px;
+        color: var(--cityadsPrimaryColor);
+        transition: all var(--cityadsTransition);
+    }
+    
+    .filter-slide span {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all var(--cityadsTransition);
+    }
+    
+    .filter-slide:hover {
+        background: rgba(231, 3, 3, 0.1);
+    }
+    
+    .filter-slide.active {
+        background: var(--cityadsPrimaryColor);
+        color: var(--cityadsWhiteColor);
+    }
+    
+    .filter-slide.active i,
+    .filter-slide.active span {
+        color: var(--cityadsWhiteColor);
+    }
+    
+    @media (max-width: 768px) {
+        .service-filters {
+            padding: 1px 0;
+        }
+        
+        .filter-slide {
+            padding: 2px 4px;
+            min-width: 70px;
+            gap: 3px;
+        }
+        
+        .filter-slide i {
+            font-size: 18px;
+        }
+        
+        .filter-slide span {
+            font-size: 11px;
+        }
+    }
+</style>
+<div class="service-filters">
+    <div class="container">
+        <div class="slider-container">
+            <div class="slider-wrapper" id="serviceSlider">
+                <!-- First set of slides -->
+                <a href="services.html?filter=digital" class="filter-slide">
+                    <i class="ri-global-line"></i>
+                    <span>Digital</span>
+                </a>
+                <a href="services.html?filter=btl" class="filter-slide">
+                    <i class="ri-store-2-line"></i>
+                    <span>BTL</span>
+                </a>
+                <a href="services.html?filter=outdoor" class="filter-slide">
+                    <i class="ri-map-pin-line"></i>
+                    <span>Outdoor</span>
+                </a>
+                <a href="services.html?filter=magazine" class="filter-slide">
+                    <i class="ri-book-2-line"></i>
+                    <span>Magazine</span>
+                </a>
+                <a href="services.html?filter=newspaper" class="filter-slide">
+                    <i class="ri-newspaper-line"></i>
+                    <span>Newspaper</span>
+                </a>
+                <a href="services.html?filter=radio" class="filter-slide">
+                    <i class="ri-radio-line"></i>
+                    <span>Radio</span>
+                </a>
+                <a href="services.html?filter=television" class="filter-slide">
+                    <i class="ri-tv-line"></i>
+                    <span>Television</span>
+                </a>
+                <a href="services.html?filter=cinema" class="filter-slide">
+                    <i class="ri-movie-2-line"></i>
+                    <span>Cinema</span>
+                </a>
+                <a href="services.html?filter=airline" class="filter-slide">
+                    <i class="ri-plane-line"></i>
+                    <span>Airline</span>
+                </a>
+                <a href="services.html?filter=airport" class="filter-slide">
+                    <i class="ri-flight-takeoff-line"></i>
+                    <span>Airport</span>
+                </a>
+                <!-- Duplicate set for seamless loop -->
+                <a href="services.html?filter=digital" class="filter-slide">
+                    <i class="ri-global-line"></i>
+                    <span>Digital</span>
+                </a>
+                <a href="services.html?filter=btl" class="filter-slide">
+                    <i class="ri-store-2-line"></i>
+                    <span>BTL</span>
+                </a>
+                <a href="services.html?filter=outdoor" class="filter-slide">
+                    <i class="ri-map-pin-line"></i>
+                    <span>Outdoor</span>
+                </a>
+                <a href="services.html?filter=magazine" class="filter-slide">
+                    <i class="ri-book-2-line"></i>
+                    <span>Magazine</span>
+                </a>
+                <a href="services.html?filter=newspaper" class="filter-slide">
+                    <i class="ri-newspaper-line"></i>
+                    <span>Newspaper</span>
+                </a>
+                <a href="services.html?filter=radio" class="filter-slide">
+                    <i class="ri-radio-line"></i>
+                    <span>Radio</span>
+                </a>
+                <a href="services.html?filter=television" class="filter-slide">
+                    <i class="ri-tv-line"></i>
+                    <span>Television</span>
+                </a>
+                <a href="services.html?filter=cinema" class="filter-slide">
+                    <i class="ri-movie-2-line"></i>
+                    <span>Cinema</span>
+                </a>
+                <a href="services.html?filter=airline" class="filter-slide">
+                    <i class="ri-plane-line"></i>
+                    <span>Airline</span>
+                </a>
+                <a href="services.html?filter=airport" class="filter-slide">
+                    <i class="ri-flight-takeoff-line"></i>
+                    <span>Airport</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Set active filter based on current page
+document.addEventListener('DOMContentLoaded', function() {
+    const currentUrl = window.location.href;
+    const filterSlides = document.querySelectorAll('.filter-slide');
+    
+    filterSlides.forEach(slide => {
+        if (currentUrl.includes(slide.getAttribute('href'))) {
+            slide.classList.add('active');
+        }
+    });
+});
+</script>
+<!-- End Service Filters -->
+
 <!-- Start Menu Popup Area -->
 <div class="menu-popup-area position-fixed start-0 end-0 top-0 bottom-0">
     <div class="d-table">
