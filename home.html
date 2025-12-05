@@ -1812,5 +1812,31 @@
                 });
             });
         </script>
+        
+        <!-- Scroll to Top Fallback Script -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const backToTopBtn = document.querySelector('.back-to-top');
+                if (backToTopBtn) {
+                    // Show/hide button based on scroll position
+                    window.addEventListener('scroll', function() {
+                        if (window.scrollY > 600) {
+                            backToTopBtn.classList.add('active');
+                        } else {
+                            backToTopBtn.classList.remove('active');
+                        }
+                    });
+                    
+                    // Scroll to top when clicked
+                    backToTopBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    });
+                }
+            });
+        </script>
     </body>
 </html>
