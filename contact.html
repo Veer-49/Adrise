@@ -78,6 +78,44 @@
                     opacity: 1;
                 }
             }
+            
+            /* Budget dropdown styling to match site theme */
+            .contact-box .contact-form select.form-control {
+                height: 72px;
+                letter-spacing: -1px;
+                background-color: transparent;
+                color: #050505;
+                transition: 0.5s;
+                border: 1px solid rgba(5, 5, 5, 0.1);
+                padding-top: 7px;
+                padding-left: 60px;
+                padding-right: 60px;
+                font-size: 19px;
+                font-weight: 300;
+                font-family: "PolySans", sans-serif;
+                cursor: pointer;
+                background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23050505' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+                background-repeat: no-repeat;
+                background-position: right 60px center;
+                background-size: 16px;
+                -webkit-appearance: none;
+                -moz-appearance: none;
+                appearance: none;
+            }
+            .contact-box .contact-form select.form-control:focus {
+                border-color: #E70303;
+                outline: none;
+                box-shadow: none;
+            }
+            .contact-box .contact-form select.form-control option {
+                background-color: #ffffff;
+                color: #050505;
+                padding: 10px;
+            }
+            .contact-box .contact-form .col-lg-12:nth-child(5) select.form-control {
+                border-left-width: 0;
+                border-right-width: 0;
+            }
         </style>
         <link rel="icon" type="image/png" href="assets/images/favicon.png">
         <link rel="apple-touch-icon" href="assets/images/favicon.png">
@@ -321,7 +359,16 @@
                                         </datalist>
                                     </div>
                                     <div class="col-lg-12">
-                                        <textarea class="form-control shadow-none rounded-0" placeholder="How can we help you?"></textarea>
+                                        <select class="form-control shadow-none rounded-0" placeholder="Budget Range">
+                                            <option value="">Select Budget Range</option>
+                                            <option value="10,000 - 25,000">10,000 - 25,000</option>
+                                            <option value="25,000 - 50,000">25,000 - 50,000</option>
+                                            <option value="50,000 - 1,00,000">50,000 - 1,00,000</option>
+                                            <option value="1,00,000 - 2,50,000">1,00,000 - 2,50,000</option>
+                                            <option value="2,50,000 - 5,00,000">2,50,000 - 5,00,000</option>
+                                            <option value="5,00,000 - 10,00,000">5,00,000 - 10,00,000</option>
+                                            <option value="10,00,000+">10,00,000+</option>
+                                        </select>
                                     </div>
                                     <div class="col-lg-12">
                                         <div class="agree-with-privacy-policy d-flex align-items-center justify-content-between">
@@ -341,7 +388,7 @@
                             <div class="contact-form-button">
                                 <button type="button" class="primary-btn text-start d-block w-100 fw-medium text-uppercase">
                                     <span class="d-block position-relative">
-                                        Leave a message
+                                        Submit
                                         <img src="assets/images/icons/bold-right-arrow.svg" alt="bold-right-arrow">
                                     </span>
                                 </button>
@@ -419,8 +466,12 @@
             // Initialize EmailJS with error handling
             (function() {
                 try {
-                    emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
-                    console.log('EmailJS initialized successfully');
+                    if (typeof emailjs !== 'undefined') {
+                        emailjs.init(EMAILJS_CONFIG.PUBLIC_KEY);
+                        console.log('EmailJS initialized successfully');
+                    } else {
+                        console.warn('EmailJS not loaded - form will use fallback');
+                    }
                 } catch (error) {
                     console.error('EmailJS initialization failed:', error);
                 }
@@ -432,9 +483,9 @@
                 
                 // Check if EmailJS is properly configured
                 function isEmailJSConfigured() {
-                    return EMAILJS_CONFIG.PUBLIC_KEY !== 'YOUR_PUBLIC_KEY' && 
-                           EMAILJS_CONFIG.SERVICE_ID !== 'YOUR_SERVICE_ID' && 
-                           EMAILJS_CONFIG.TEMPLATE_ID !== 'YOUR_TEMPLATE_ID';
+                    return EMAILJS_CONFIG.PUBLIC_KEY && 
+                           EMAILJS_CONFIG.SERVICE_ID && 
+                           EMAILJS_CONFIG.TEMPLATE_ID;
                 }
                 
                 submitButton.addEventListener('click', function(e) {
@@ -454,8 +505,8 @@
                     const name = contactForm.querySelector('input[placeholder="Your name"]').value.trim();
                     const email = contactForm.querySelector('input[placeholder="Your email"]').value.trim();
                     const phone = contactForm.querySelector('input[placeholder="Your number"]').value.trim();
-                    const service = contactForm.querySelector('input[placeholder="Your area"]').value.trim(); // Use area field as service
-                    const message = contactForm.querySelector('textarea').value.trim();
+                    const service = contactForm.querySelector('input[placeholder="Service option"]').value.trim();
+                    const message = contactForm.querySelector('select').value.trim();
                     const privacyChecked = contactForm.querySelector('#agreeWithPrivacyPolicy').checked;
                     
                     // Validate form
@@ -464,7 +515,7 @@
                     if (!email) errors.push('Email is required');
                     if (!phone) errors.push('Phone number is required');
                     if (!service) errors.push('Service selection is required');
-                    if (!message) errors.push('Message is required');
+                    if (!message) errors.push('Budget range is required');
                     if (!privacyChecked) errors.push('You must agree to the privacy policy');
                     
                     // Email validation
@@ -499,38 +550,49 @@
                     };
                     
                     // Send email
-                    emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, templateParams)
-                        .then(function(response) {
-                            console.log('Admin email sent successfully!', response.status, response.text);
-                            
-                            // Send auto-reply to user
-                            return emailjs.send(EMAILJS_CONFIG.SERVICE_ID, 'template_mdasw85', templateParams);
-                        })
-                        .then(function(response) {
-                            console.log('Auto-reply sent successfully!', response.status, response.text);
-                            alert('Message sent successfully! We will get back to you soon.');
-                            
-                            // Reset form
-                            contactForm.reset();
-                            submitButton.disabled = false;
-                            submitButton.innerHTML = '<span class="d-block position-relative">Leave a message <img src="assets/images/icons/bold-right-arrow.svg" alt="bold-right-arrow"></span>';
-                        }, function(error) {
-                            console.error('Email sending failed:', error);
-                            let errorMessage = 'Failed to send message. Please try again later.';
-                            
-                            // Provide specific error messages based on common issues
-                            if (error.text && error.text.includes('400')) {
-                                errorMessage = 'Configuration error. Please check EmailJS settings.';
-                            } else if (error.text && error.text.includes('401')) {
-                                errorMessage = 'Authentication error. Please check your EmailJS public key.';
-                            } else if (error.text && error.text.includes('403')) {
-                                errorMessage = 'Permission denied. Please check your EmailJS service and template IDs.';
-                            }
-                            
-                            alert(errorMessage);
-                            submitButton.disabled = false;
-                            submitButton.innerHTML = '<span class="d-block position-relative">Leave a message <img src="assets/images/icons/bold-right-arrow.svg" alt="bold-right-arrow"></span>';
-                        });
+                    if (typeof emailjs !== 'undefined' && isEmailJSConfigured()) {
+                        emailjs.send(EMAILJS_CONFIG.SERVICE_ID, EMAILJS_CONFIG.TEMPLATE_ID, templateParams)
+                            .then(function(response) {
+                                console.log('Admin email sent successfully!', response.status, response.text);
+                                
+                                // Send auto-reply to user
+                                return emailjs.send(EMAILJS_CONFIG.SERVICE_ID, 'template_mdasw85', templateParams);
+                            })
+                            .then(function(response) {
+                                console.log('Auto-reply sent successfully!', response.status, response.text);
+                                alert('Message sent successfully! We will get back to you soon.');
+                                
+                                // Reset form
+                                contactForm.reset();
+                                submitButton.disabled = false;
+                                submitButton.innerHTML = '<span class="d-block position-relative">Budget Range <img src="assets/images/icons/bold-right-arrow.svg" alt="bold-right-arrow"></span>';
+                            }, function(error) {
+                                console.error('Email sending failed:', error);
+                                let errorMessage = 'Failed to send message. Please try again later.';
+                                
+                                // Provide specific error messages based on common issues
+                                if (error.text && error.text.includes('400')) {
+                                    errorMessage = 'Configuration error. Please check EmailJS settings.';
+                                } else if (error.text && error.text.includes('401')) {
+                                    errorMessage = 'Authentication error. Please check your EmailJS public key.';
+                                } else if (error.text && error.text.includes('403')) {
+                                    errorMessage = 'Permission denied. Please check your EmailJS service and template IDs.';
+                                }
+                                
+                                alert(errorMessage);
+                                submitButton.disabled = false;
+                                submitButton.innerHTML = '<span class="d-block position-relative">Budget Range <img src="assets/images/icons/bold-right-arrow.svg" alt="bold-right-arrow"></span>';
+                            });
+                    } else {
+                        // Fallback: Create mailto link
+                        const subject = encodeURIComponent('New Contact Form Submission');
+                        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nService: ${service}\nBudget: ${message}`);
+                        window.location.href = `mailto:info@adrisemedia.com?subject=${subject}&body=${body}`;
+                        
+                        alert('Opening your email client... Please send the email to complete your submission.');
+                        submitButton.disabled = false;
+                        submitButton.innerHTML = '<span class="d-block position-relative">Budget Range <img src="assets/images/icons/bold-right-arrow.svg" alt="bold-right-arrow"></span>';
+                    }
                 });
             });
         </script>
