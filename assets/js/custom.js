@@ -225,7 +225,7 @@
 			$("html, body").animate({ scrollTop: "0" }, 800);
 		});
 	});
-
+	
     // Settings
     $(document).ready(function () {
         const themeSettingsHTML = `
@@ -239,6 +239,11 @@
                     <li>
                         <a href="tel:+919022336614" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Call">
                             <i class="ri-phone-fill"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:adrisemedia24@gmail.com" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Email">
+                            <i class="ri-mail-fill"></i>
                         </a>
                     </li>
                 </ul>
