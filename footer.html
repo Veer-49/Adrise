@@ -365,6 +365,48 @@
                         gap: 15px;
                     }
                 }
+                
+                /* Scroll to Top Button Styles */
+                .scroll-to-top-btn {
+                    position: fixed;
+                    bottom: 30px;
+                    right: 30px;
+                    width: 50px;
+                    height: 50px;
+                    background: var(--primary-color, #e70303);
+                    color: white;
+                    border: none;
+                    border-radius: 12px;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 20px;
+                    z-index: 1000;
+                    opacity: 0;
+                    visibility: hidden;
+                    transition: all 0.3s ease;
+                    box-shadow: 0 4px 15px rgba(231, 3, 3, 0.3);
+                }
+                
+                .scroll-to-top-btn:hover {
+                    background: rgba(231, 3, 3, 0.8);
+                    transform: translateY(-3px);
+                    box-shadow: 0 6px 20px rgba(231, 3, 3, 0.4);
+                }
+                
+                .scroll-to-top-btn.visible {
+                    opacity: 1;
+                    visibility: visible;
+                }
+                
+                .scroll-to-top-btn i {
+                    transition: transform 0.3s ease;
+                }
+                
+                .scroll-to-top-btn:hover i {
+                    transform: translateY(-2px);
+                }
             </style>
             <script>
                 // Service data from services.html - complete list
@@ -489,6 +531,49 @@
                     // DOM is already ready, initialize now
                     initializeServiceFilters();
                 }
+                
+                // Scroll to Top Button Functionality
+                function initializeScrollToTop() {
+                    const scrollToTopBtn = document.getElementById('scrollToTop');
+                    
+                    if (!scrollToTopBtn) {
+                        console.log('Scroll to top button not found');
+                        return;
+                    }
+                    
+                    // Show/hide button based on scroll position
+                    function toggleScrollButton() {
+                        if (window.pageYOffset > 300) {
+                            scrollToTopBtn.classList.add('visible');
+                        } else {
+                            scrollToTopBtn.classList.remove('visible');
+                        }
+                    }
+                    
+                    // Scroll to top when button is clicked
+                    function scrollToTop() {
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    }
+                    
+                    // Add event listeners
+                    scrollToTopBtn.addEventListener('click', scrollToTop);
+                    window.addEventListener('scroll', toggleScrollButton);
+                    
+                    // Initial check
+                    toggleScrollButton();
+                    
+                    console.log('Scroll to top button initialized');
+                }
+                
+                // Initialize scroll to top button
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', initializeScrollToTop);
+                } else {
+                    initializeScrollToTop();
+                }
             </script>
         </div>
         <div class="pb-125"></div>
@@ -509,6 +594,10 @@
 </footer>
 <!-- End Footer -->
 
+<!-- Scroll to Top Button -->
+<button id="scrollToTop" class="scroll-to-top-btn" title="Scroll to top">
+    <i class="ri-arrow-up-line"></i>
+</button>
 
 <!-- Quote Form Modal -->
 <div class="modal fade" id="quoteModal" tabindex="-1" aria-labelledby="quoteModalLabel" aria-hidden="true">
