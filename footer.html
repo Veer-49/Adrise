@@ -1,8 +1,6 @@
 <!-- Centralized Footer - included into pages via JavaScript -->
 <!-- Footer -->
 
-       
-     <div class="team-area bg-f7f7f7 position-relative z-1 pt-4 pb-4"></div>
         <div class="row">
             <div class="col-lg-4 col-sm-6">
                 <div class="footer-widget">
@@ -339,52 +337,7 @@
                 }
             </style>
             <script>
-                // Service data from services.html - complete list
-                const serviceData = {
-                    digital: [
-                        'Times of India', 'Hindustan Times', 'The Hindu', 'Indian Express', 'The Economic Times', 'Mint', 'Business Standard', 'Mid-Day', 'The Telegraph', 'Deccan Herald', 'The Tribune', 'The Statesman',
-                        'PinkVilla', 'ScoopWhoop', 'BuzzFeed India', 'PopXo', 'MissMalini', 'BollywoodLife', 'Radio City Digital', 'Mirchi Plus',
-                        'Ludo King', 'MPL', 'WinZO', 'Nazara Gaming', 'Cricbuzz', 'ESPN Cricinfo',
-                        'JioHotstar', 'Sony LIV', 'Zee5', 'MX Player', 'YouTube', 'Voot',
-                        'Economic Times', 'Business Insider', 'YourStory', 'Moneycontrol', 'LiveMint', 'Financial Express', 'BusinessLine', 'Reuters',
-                        'Samsung Ads', 'LG Smart TV', 'Fire TV Ads', 'Android TV', 'Tata Play Binge', 'JioFiber Ads', 'Dish TV OTT Ecosystem',
-                        'MakeMyTrip', 'Yatra', 'GoIbibo', 'TripAdvisor', 'Airbnb Ads', 'Agoda Ads',
-                        'Vogue India', 'Cosmopolitan India', 'MensXP', 'Nykaa Network', 'Ciceroni', 'Lifestyle Asia', 'Grazia India',
-                        'Spotify', 'JioSaavn', 'Wynk Music', 'Gaana', 'Hungama Music',
-                        'InMobi', 'Taboola', 'Outbrain', 'AdRoll', 'Google Ads (GDN)', 'Meta Audience Network', 'AppLovin', 'MoEngage Audience Ads',
-                        'Moneycontrol', 'Zerodha Varsity', 'Groww', 'Paytm', 'PhonePe', 'PolicyBazaar', 'BankBazaar', 'CoinSwitch',
-                        'Zomato', 'Swiggy', 'Dominos App', 'KFC & McDelivery Ad Networks', 'Tata Neu (Food Ecosystem)',
-                        'YourStory', 'Inc42', 'StartupIndia Platform', 'Pitchbook (Premium)', 'LinkedIn (SMB Targeting)',
-                        'Afaqs', 'Exchange4Media', 'Adgully', 'Social Samosa', 'Medianews4u'
-                    ],
-                    btl: [
-                        'Auto Rickshaw advertising', 'Cab advertising', 'Lookwalker advertising', 'Metro Train advertising', 'Bus advertising', 'Bicycle Shelter advertising', 'Bus Stand advertising', 'Metro Station advertising', 'AC Express Train advertising', 'Railway Station advertising', 'E-Rickshaw advertising', 'Local Train advertising', 'Tricycle Branding advertising', 'Canter Activity advertising', 'No Parking Board advertising', 'Electricity Bills advertising', 'Gas Bills advertising', 'RWA Branding advertising', 'Society Promotional advertising', 'Pamphlet Insertion advertising', 'Apartment advertising', 'Umbrella advertising', 'Shop Branding advertising', 'Mall advertising', 'Race Course advertising', 'Cricket Stadium advertising', 'Golf Course advertising', 'Sports Turf advertising', 'Dabbawala advertising', 'Cafe Coffee Day advertising', 'Food Packaging advertising', 'IRCTC Catering advertising', 'McDonald\'s advertising', 'Water Bottle advertising', 'Vending Machines advertising', 'Commercial Video advertising', 'Kite Branding advertising', 'Sky Balloon advertising', 'IT Parks advertising', 'In-Store Radio advertising', 'Billing Machine advertising', 'Salon advertising', 'Gym advertising', 'ATM advertising', 'Club advertising', 'Festival advertising', 'Ticket Window Digital Screen advertising', 'Business Hotels and Offices advertising', 'Diagnostic Center advertising', 'Business Process Consulting advertising', 'Strategic Management Consulting advertising'
-                    ],
-                    outdoor: [
-                        'Billboard', 'Unipole', 'Gantry', 'LED', 'Glowsign', 'Mobile Van', 'Rotational', 'FOB (Foot Over Bridge)', 'One Way Vision', 'Pole Kiosks', 'Glass Facade', 'Metro Signage', 'Tree Guards', 'Platform Panels', 'Guide Map', 'Traffic Signal', 'Police Booth', 'Skywalk', 'Wall Painting', 'Petrol Pump', 'Bus Shelter', 'Best Bus / NMMT Bus / TMT Bus / PMT Bus / PMPML Bus', 'Back Lit', 'Non Lit', 'Front Lit'
-                    ],
-                    magazine: [
-                        'Vogue India', 'Cosmopolitan India', 'India Today', 'Filmfare', 'Femina', 'GQ India', 'Harper\'s Bazaar', 'Elle', 'Good Housekeeping', 'Reader\'s Digest', 'Outlook', 'India Today', 'Business Today', 'Entrepreneur India', 'Fortune India'
-                    ],
-                    newspaper: [
-                        'Times of India', 'Hindustan Times', 'The Hindu', 'Indian Express', 'Economic Times', 'Mid-Day', 'The Telegraph', 'Deccan Herald', 'The Tribune', 'The Statesman', 'Mint', 'Business Standard', 'Financial Express', 'Business Line', 'LiveMint', 'Hindustan (Hindi)', 'Dainik Jagran', 'Amar Ujala', 'Rajasthan Patrika', 'Malayala Manorama', 'Ananda Bazar Patrika', 'Eenadu', 'Daily Thanthi', 'Mathrubhumi'
-                    ],
-                    radio: [
-                        'Radio Mirchi', 'Red FM', 'Radio Dhamaal', 'Radio One', 'Oye FM', 'Radio Indigo', 'My FM', 'Big FM', 'AIR FM Rainbow', 'All India Radio', 'Radio Mantra', 'Radio Mango', 'Radio Fever', 'Suryan FM', 'Radio City', 'Mirchi Love', 'Radio Nasha', 'Namm Radio', 'Tadka Group Radio', 'Vividh Bharati Radio', 'Mann Deshi Tarang Radio'
-                    ],
-                    television: [
-                        'Zee Network Channels', 'Sony Network Channels', 'Star Network Channels', 'Viacom18 Network Channels', 'Sun Network Channels', 'Network18 Channels', 'ABP Network Channels', 'TV9 Network Channels', 'NDTV Network Channels', 'Discovery Network Channels', 'Doordarshan (DD) Network Channels', '9XM Network Channels', 'Manoranjan Network Channels', 'Raj Network Channels', 'Enterr10 Network Channels', 'PTC Network Channels', 'Aastha & Spiritual Network Channels', 'India Today Network', 'Republic TV', 'Times Now', 'NewsX', 'CNN-News18', 'BBC World', 'AXN', 'HBO', 'Star Movies', 'Sony MAX', 'Zee Cinema', 'Colors TV', 'MTV India', 'Nickelodeon'
-                    ],
-                    cinema: [
-                        'PVR & INOX Cinemas', 'Cinepolis', 'Carnival Cinemas', 'DT Cinemas', 'Fun Cinemas', 'Cinemax', 'Fame Cinemas', 'Satyam Cinemas', 'SPI Cinemas', 'Asian Cinemas', 'SRS Cinemas', 'Wave Cinemas', 'Delite Cinemas', 'Liberty Cinema'
-                    ],
-                    airline: [
-                        'Indigo Airlines', 'Air India', 'SpiceJet', 'Vistara', 'GoAir', 'AirAsia India', 'Vistara', 'Alliance Air', 'TruJet', 'Star Air', 'Air Deccan'
-                    ],
-                    airport: [
-                        'Mumbai Airport', 'Delhi Airport', 'Bangalore Airport', 'Hyderabad Airport', 'Chennai Airport', 'Kolkata Airport', 'Pune Airport', 'Goa Airport', 'Jaipur Airport', 'Lucknow Airport', 'Ahmedabad Airport', 'Cochin Airport', 'Guwahati Airport', 'Nagpur Airport', 'Trivandrum Airport'
-                    ]
-                };
+               
 
                 // Function to initialize filter functionality
                 function initializeServiceFilters() {
@@ -506,7 +459,6 @@
                 }
             </script>
         </div>
-        <div class="pb-125"></div>
         <div class="copyright-area">
             <div class="row justify-content-center">
                 <div class="col-12 text-center">
