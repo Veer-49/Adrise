@@ -6038,7 +6038,7 @@ p:last-child {
 
 .solution-item h3,
 .category-item h3 {
-  font-size: clamp(18px, 3vw, 35px) !important;
+  font-size: clamp(14px, 2vw, 24px) !important;
 }
 
 .what-we-do-list .what-we-do-box h3,
@@ -6065,7 +6065,7 @@ p:last-child {
 
 /* Testimonials and feedback headings */
 .testimonials-content h3 {
-  font-size: clamp(24px, 4vw, 50px) !important;
+  font-size: clamp(16px, 2.5vw, 32px) !important;
 }
 
 .testimonials-slides .testimonial-item .user-info h3,
