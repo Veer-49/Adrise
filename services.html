@@ -208,12 +208,6 @@
                 <div class="filters-wrapper">
                     <div class="filters-scroll">
                         <div class="filters d-flex" id="serviceFilters">
-                            <button class="filter-card" data-filter="digital">
-                                <div class="filter-icon">
-                                    <i class="ri-global-line"></i>
-                                </div>
-                                <span>Digital</span>
-                            </button>
                             <button class="filter-card" data-filter="btl">
                                 <div class="filter-icon">
                                     <i class="ri-store-2-line"></i>
@@ -225,6 +219,12 @@
                                     <i class="ri-map-pin-line"></i>
                                 </div>
                                 <span>Outdoor</span>
+                            </button>
+                            <button class="filter-card" data-filter="digital">
+                                <div class="filter-icon">
+                                    <i class="ri-global-line"></i>
+                                </div>
+                                <span>Digital</span>
                             </button>
                             <button class="filter-card" data-filter="magazine">
                                 <div class="filter-icon">
@@ -748,21 +748,21 @@
                 const radioItems = [
                     { title: 'Radio Mirchi', desc: 'Where entertainment meets energy — perfect for catchy jingles and high-impact brand recall. Ideal for campaigns targeting young and vibrant audiences.', image: 'assets/images/services/MirchiPlus.png' },
                     { title: 'Red FM', desc: 'Known for bold content and strong listener loyalty. Great for brands looking to make a fun, memorable statement.', image: 'assets/images/services/RedFM.png' },
-                    { title: 'Radio Dhamaal', desc: 'A popular choice in regional markets with strong reach. Perfect for local promotions and mass-audience engagement.', image: 'assets/images/services/RadioDhamaal.jpg' },
+                    { title: 'Radio City', desc: 'A top urban station with mix of entertainment and information. Great for retail, food, tech, and metro-focused promotions.', image: 'assets/images/services/RadioCityDigital.jpg' },
+                    { title: 'Big FM', desc: 'Known for storytelling-based shows and strong market penetration. Perfect for continuous listening and high repeat impression campaigns.', image: 'assets/images/services/BigFM.png' },
+                    { title: 'Radio Fever', desc: 'High energy Bollywood music and celebrity-driven content. Great for trendy, fast-moving campaigns and product launches.', image: 'assets/images/services/RadioFever.jpg' },
+                    { title: 'Radio Nasha', desc: 'Retro and old-school Bollywood music lovers\' favourite. Perfect for nostalgic branding and emotional connectivity.', image: 'assets/images/services/RadioNasha.jpg' },
                     { title: 'Radio One', desc: 'Focused on premium English-speaking audiences with modern tastes. Ideal for luxury, lifestyle, tech, and high-value brands.', image: 'assets/images/services/RadioOne.jpg' },
+                    { title: 'My FM', desc: 'Strong presence in Tier-2 & Tier-3 cities with deep regional influence. Great for retail, government ads, and grassroots brand awareness.', image: 'assets/images/services/MyFM.png' },
+                    { title: 'Radio Dhamaal', desc: 'A popular choice in regional markets with strong reach. Perfect for local promotions and mass-audience engagement.', image: 'assets/images/services/RadioDhamaal.jpg' },
                     { title: 'Oye FM', desc: 'Full of retro hits and mass appeal content. Great for emotional storytelling and nostalgic brand connections.', image: 'assets/images/services/OyeFM.png' },
                     { title: 'Radio Indigo', desc: 'Targets upscale, urban listeners with international music. Perfect for fashion, travel, hospitality, and premium brands.', image: 'assets/images/services/RadioIndigo.png' },
-                    { title: 'My FM', desc: 'Strong presence in Tier-2 & Tier-3 cities with deep regional influence. Great for retail, government ads, and grassroots brand awareness.', image: 'assets/images/services/MyFM.png' },
-                    { title: 'Big FM', desc: 'Known for storytelling-based shows and strong market penetration. Perfect for continuous listening and high repeat impression campaigns.', image: 'assets/images/services/BigFM.png' },
                     { title: 'AIR FM Rainbow', desc: 'Government-backed channel with wide national listenership. Ideal for public campaigns and culturally diverse brand messaging.', image: 'assets/images/services/AIRFMRainbow.png' },
                     { title: 'All India Radio', desc: 'Trusted since decades with unmatched national reach. Perfect for government, corporate, and large-scale branding.', image: 'assets/images/services/AIRFm(AllIndiaRadio).png' },
                     { title: 'Radio Mantra', desc: 'A regional favourite known for cultural connection. Ideal for locally focused campaigns and brand activations.', image: 'assets/images/services/RadioMantra.jpg' },
                     { title: 'Radio Mango', desc: 'Kerala\'s top FM station with a young and engaged audience. Perfect for lifestyle, entertainment, and youth-focused brands.', image: 'assets/images/services/RadioMango.png' },
-                    { title: 'Radio Fever', desc: 'High energy Bollywood music and celebrity-driven content. Great for trendy, fast-moving campaigns and product launches.', image: 'assets/images/services/RadioFever.jpg' },
                     { title: 'Suryan FM', desc: 'Tamil Nadu\'s popular station with strong regional influence. Ideal for brands targeting local culture and high listener loyalty.', image: 'assets/images/services/SuryanFM.png' },
-                    { title: 'Radio City', desc: 'A top urban station with mix of entertainment and information. Great for retail, food, tech, and metro-focused promotions.', image: 'assets/images/services/RadioCityDigital.jpg' },
                     { title: 'Mirchi Love', desc: 'Focused on romantic and soft music audiences. Ideal for emotional, story-driven, and relationship-based messaging.', image: 'assets/images/services/MirchiLove.jpg' },
-                    { title: 'Radio Nasha', desc: 'Retro and old-school Bollywood music lovers\' favourite. Perfect for nostalgic branding and emotional connectivity.', image: 'assets/images/services/RadioNasha.jpg' },
                     { title: 'Namm Radio', desc: 'Digital Kannada radio with global listener base. Best for regional and diaspora-targeted advertising.', image: 'assets/images/services/NammRadio.jpg' },
                     { title: 'Tadka Group Radio', desc: 'Strong regional radio network known for vibrant local content. Suitable for brands targeting specific states and local communities.', image: 'assets/images/services/TadkaGroupRadio.jpg' },
                     { title: 'Vividh Bharati Radio', desc: 'One of India\'s oldest and most trusted entertainment networks. Perfect for government, FMCG, and large-audience communication.', image: 'assets/images/services/VividhBharatiRadio.jpg' },
@@ -1568,6 +1568,7 @@
                     { title: 'Canter Activity advertising', desc: 'Canter activity advertising uses branded vehicles with audio-visual displays for on-ground promotions and hyperlocal engagement.', image: 'assets/images/services/canter.png' },
                     { title: 'No Parking Board advertising', desc: 'No-parking board advertising provides long-term static visibility at residential and commercial spots with continuous brand recall.', image: 'assets/images/services/noparking.png' },
                     { title: 'E-Rickshaw advertising', desc: 'E-rickshaw advertising offers eco-friendly mobile branding across congested city areas with strong visibility at local touchpoints.', image: 'assets/images/services/e-richshaw.png' },
+                    { title: 'Pamphlet Insertion advertising', desc: 'Pamphlet insertion advertising delivers your message directly inside newspapers, ensuring doorstep reach with high local targeting.', image: 'assets/images/services/pamphlet.png' },
                     { title: 'Cab advertising', desc: 'Cab advertising delivers premium moving visibility, allowing brands to reach office commuters and urban travelers effectively.', image: 'assets/images/services/cab.png' },
                     { title: 'Lookwalker advertising', desc: 'Lookwalker advertising uses walking brand promoters with LED boards to grab attention in crowded public and commercial areas.', image: 'assets/images/services/lookwalker.png' },
                     { title: 'Railway Station advertising', desc: 'Railway station advertising reaches massive crowds with impactful displays to engage travelers across platforms and waiting areas.', image: 'assets/images/services/railwaystation.png' },
@@ -1589,7 +1590,7 @@
                     { title: 'Gas Bills advertising', desc: 'Gas bill advertising ensures guaranteed household reach by delivering your brand message through essential monthly gas receipts.', image: 'assets/images/services/gasbiill.png' },
                     { title: 'RWA Branding advertising', desc: 'RWA branding targets gated societies through notice boards, events, and resident touchpoints to build strong local brand trust.', image: 'assets/images/services/rwa.png' },
                     { title: 'Society Promotional advertising', desc: 'Society promotional advertising connects brands with families inside gated communities through stalls, banners, and outreach drives.', image: 'assets/images/services/society.png' },
-                    { title: 'Pamphlet Insertion advertising', desc: 'Pamphlet insertion advertising delivers your message directly inside newspapers, ensuring doorstep reach with high local targeting.', image: 'assets/images/services/pamphlet.png' },
+                    
                     { title: 'Apartment advertising', desc: 'Apartment advertising engages residents through lift panels, lobby displays, and gate branding for consistent daily visibility.', image: 'assets/images/services/apartment.png' },
                     { title: 'Umbrella advertising', desc: 'Umbrella advertising offers moving outdoor visibility with branded umbrellas placed at stalls, vendors, and crowded marketplaces.', image: 'assets/images/services/umbrella.png' },
                     { title: 'Shop Branding advertising', desc: 'Shop branding enhances store visibility with signboards, posters, and front-facade designs to attract local walk-in customers.', image: 'assets/images/services/shop.png' },
