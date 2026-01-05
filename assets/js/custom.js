@@ -232,12 +232,12 @@
             <div class="theme-settings-menu">
                 <ul class="p-0 m-0 list-unstyled">
                     <li>
-                        <a href="https://wa.me/919022336614" target="_blank" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="WhatsApp">
+                        <a href="https://wa.me/918451885991" target="_blank" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="WhatsApp">
                             <i class="ri-whatsapp-fill"></i>
                         </a>
                     </li>
                     <li>
-                        <a href="tel:+919022336614" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Call">
+                        <a href="tel:+918451885991" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Call">
                             <i class="ri-phone-fill"></i>
                         </a>
                     </li>
