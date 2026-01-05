@@ -440,6 +440,9 @@
                 border-radius: 10px;
                 padding: 15px;
                 background: rgb(99, 3, 3);
+                height: 100%;
+                display: flex;
+                flex-direction: column;
             }
             
             .solution-item .image img {
@@ -448,6 +451,36 @@
                 width: 100%;
                 height: 250px;
                 object-fit: cover;
+            }
+            
+            /* Ensure equal height for rows */
+            .row {
+                display: flex;
+                flex-wrap: wrap;
+            }
+            
+            .row > [class*="col-"] {
+                display: flex;
+                flex-direction: column;
+            }
+            
+            /* Make content area flexible */
+            .solution-item .content {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+            }
+            
+            .solution-item .content p {
+                flex: 1;
+            }
+            
+            /* Center all headings in solution items */
+            .solution-item h3,
+            .solution-item h4,
+            .solution-item h5,
+            .solution-item h6 {
+                text-align: center;
             }
             
             .solution-item.hidden {
@@ -887,6 +920,8 @@
 
                 // Outdoor items data (title + description) - rendered with same .solution-item markup
                 const outdoorItems = [
+                    { title: 'Bus Shelter', desc: 'Capture the attention of commuters waiting at bus stops. Perfect for local, high-frequency exposure in busy areas.', image: 'assets/images/services/busstand.png' },
+                    { title: 'Bus', desc: 'Advertise on popular buses for mobile, city-wide visibility. Reach commuters daily while your brand moves across the city.', image: 'assets/images/services/bus.png' },
                     { title: 'Billboard', desc: 'Maximize your brand\'s visibility with high-impact billboards on prime locations. Reach thousands daily with bold, eye-catching displays that leave a lasting impression.', image: 'assets/images/services/BILLBOARD.png' },
                     { title: 'Unipole', desc: 'Tower over the competition with massive unipole structures. Grab attention from far away with your brand displayed in full glory.', image: 'assets/images/services/unipole.png' },
                     { title: 'Gantry', desc: 'Position your message above highways for unbeatable exposure. Gantry advertising ensures your brand dominates high-traffic roads.', image: 'assets/images/services/gantry.png' },
@@ -902,17 +937,16 @@
                     { title: 'Traffic Signal', desc: 'Advertise right where traffic stops with signal ads. Guaranteed visibility for drivers and pedestrians alike.', image: 'assets/images/services/traffic.png' },
                     { title: 'Wall Painting', desc: 'Turn city walls into creative, memorable brand spaces. Bold, artistic, and impossible for passersby to ignore.', image: 'assets/images/services/wallpainting.png' },
                     { title: 'Petrol Pump', desc: 'Target vehicle owners directly at fuel stations. High dwell time ensures your ad gets noticed repeatedly.', image: 'assets/images/services/petrolpump.png' },
-                    { title: 'Bus Shelter', desc: 'Capture the attention of commuters waiting at bus stops. Perfect for local, high-frequency exposure in busy areas.', image: 'assets/images/services/busstand.png' },
-                    { title: 'Bus', desc: 'Advertise on popular buses for mobile, city-wide visibility. Reach commuters daily while your brand moves across the city.', image: 'assets/images/services/bus.png' },
+                    
                     ];
 
                 // Television items data
                 const televisionItems = [
                     { 
-                        title: 'Zee Network Channels', 
-                        desc: 'Advertise across all Zee Network channels with premium visibility—reach millions through top entertainment, news, movies and regional content that boosts brand impact.',
-                        channels: ['Zee TV', 'Zee Cinema', 'Zee News', 'Zee Business', 'Zee Talkies', 'Zee Kalinga', 'Zee Sarthak', 'Zee Punjabi', 'Zee Tamil', 'Zee Telugu', 'Zee Kannada', 'Zee Marathi', '&TV', 'Zee5'],
-                        image: 'assets/images/services/zeetc.jpg'
+                        title: 'Star Network Channels', 
+                        desc: 'Boost your brand with ads on all Star Network channels—leading entertainment, sports and regional content ensuring massive reach and audience engagement.',
+                        channels: ['Star Plus', 'Star Gold', 'Star Utsav', 'Star Sports', 'Star Sports 2', 'Star Sports 3', 'Star Suvarna', 'Star Jalsha', 'Star Pravah', 'Star Vijay', 'Asianet', 'Star Maisha'],
+                        image: 'assets/images/services/starsports.jpg'
                     },
                     { 
                         title: 'Sony Network Channels', 
@@ -921,10 +955,10 @@
                         image: 'assets/images/services/sony.jpg'
                     },
                     { 
-                        title: 'Star Network Channels', 
-                        desc: 'Boost your brand with ads on all Star Network channels—leading entertainment, sports and regional content ensuring massive reach and audience engagement.',
-                        channels: ['Star Plus', 'Star Gold', 'Star Utsav', 'Star Sports', 'Star Sports 2', 'Star Sports 3', 'Star Suvarna', 'Star Jalsha', 'Star Pravah', 'Star Vijay', 'Asianet', 'Star Maisha'],
-                        image: 'assets/images/services/starsports.jpg'
+                        title: 'Zee Network Channels', 
+                        desc: 'Advertise across all Zee Network channels with premium visibility—reach millions through top entertainment, news, movies and regional content that boosts brand impact.',
+                        channels: ['Zee TV', 'Zee Cinema', 'Zee News', 'Zee Business', 'Zee Talkies', 'Zee Kalinga', 'Zee Sarthak', 'Zee Punjabi', 'Zee Tamil', 'Zee Telugu', 'Zee Kannada', 'Zee Marathi', '&TV', 'Zee5'],
+                        image: 'assets/images/services/zeetc.jpg'
                     },
                     { 
                         title: 'Viacom18 Network Channels', 
@@ -939,10 +973,28 @@
                         image: 'assets/images/services/suntv.jpg'
                     },
                     { 
+                        title: 'Times Network Channels', 
+                        desc: 'Advertise across all Times Network channels—premium news, business and lifestyle networks for elite, high-value audience reach.',
+                        channels: ['Times Now', 'Mirror Now', 'ET Now', 'Zoom'],
+                        image: 'assets/images/services/times.png'
+                    },
+                    { 
                         title: 'Network18 Channels', 
                         desc: 'Promote your brand across all Network18 channels—leading news, business and entertainment networks offering trusted, high-value audience coverage.',
                         channels: ['CNBC TV18', 'CNN-News18', 'News18 India', 'News18 Lokmat', 'News18 Bangla', 'News18 Kerala', 'News18 Gujarati', 'News18 Rajasthan', 'News18 Urdu', 'Awaaz', 'In.com'],
                         image: 'assets/images/services/network18.png'
+                    },
+                    { 
+                        title: 'Discovery Network Channels', 
+                        desc: 'Showcase your brand across all Discovery channels—factual, lifestyle and infotainment content that reaches high-quality, engaged audiences.',
+                        channels: ['Discovery Channel', 'Discovery HD', 'Discovery Science', 'Discovery Turbo', 'TLC', 'Animal Planet', 'Food Food', 'Discovery Kids', 'Eurosport'],
+                        image: 'assets/images/services/discovery.jpg'
+                    },
+                    { 
+                        title: 'Asianet Network Channels', 
+                        desc: 'Advertise on all Asianet channels—Kerala\'s leading entertainment and news network offering strong, loyal regional audiences.',
+                        channels: ['Asianet', 'Asianet Plus', 'Asianet Suvarna', 'Asianet News', 'Asianet Movies'],
+                        image: 'assets/images/services/asianet.png'
                     },
                     { 
                         title: 'ABP Network Channels', 
@@ -963,10 +1015,22 @@
                         image: 'assets/images/services/ndtv.png'
                     },
                     { 
-                        title: 'Discovery Network Channels', 
-                        desc: 'Showcase your brand across all Discovery channels—factual, lifestyle and infotainment content that reaches high-quality, engaged audiences.',
-                        channels: ['Discovery Channel', 'Discovery HD', 'Discovery Science', 'Discovery Turbo', 'TLC', 'Animal Planet', 'Food Food', 'Discovery Kids', 'Eurosport'],
-                        image: 'assets/images/services/discovery.jpg'
+                        title: 'Republic Media Network Channels', 
+                        desc: 'Promote on all Republic channels—high-impact Hindi and English news platforms delivering massive national visibility and influence.',
+                        channels: ['Republic TV', 'Republic Bharat'],
+                        image: 'assets/images/services/republic.jpg'
+                    },
+                    { 
+                        title: 'PTC Network Channels', 
+                        desc: 'Reach Punjabi audiences with ads across all PTC channels—music, news and cultural content offering deep regional brand impact.',
+                        channels: ['PTC Punjabi', 'PTC News', 'PTC Chak De', 'PTC Simran'],
+                        image: 'assets/images/services/ptc.jpg'
+                    },
+                    { 
+                        title: 'Sun Network Channels', 
+                        desc: 'Expand your reach with all Sun Network channels—South India\'s strongest entertainment platforms delivering huge, loyal viewership for your brand.',
+                        channels: ['Sun TV', 'Sun Music', 'Sun NXT', 'Gemini TV', 'Gemini Movies', 'ETV', 'Udaya TV', 'Udaya Movies', 'Udaya News', 'Kiran TV', 'Surya TV', 'Surya Movies'],
+                        image: 'assets/images/services/suntv.jpg'
                     },
                     { 
                         title: 'Doordarshan (DD) Network Channels', 
@@ -975,10 +1039,22 @@
                         image: 'assets/images/services/dordarshan.png'
                     },
                     { 
+                        title: 'Aastha & Spiritual Network Channels', 
+                        desc: 'Promote on all Aastha spiritual channels—devotional audiences with daily high engagement perfect for trust-driven brand messaging.',
+                        channels: ['Aastha', 'Shemaroo', 'Sadhana', 'Sanskar'],
+                        image: 'assets/images/services/aastha.png'
+                    },
+                    { 
                         title: '9XM Network Channels', 
                         desc: 'Promote your brand on all 9XM channels—fun, youth-centric music networks perfect for high engagement and energetic brand connect.',
                         channels: ['9XM', '9X Jalwa', '9X Jhakaas', '9X Tashan'],
                         image: 'assets/images/services/9xm.png'
+                    },
+                    { 
+                        title: 'Enterr10 Network Channels', 
+                        desc: 'Advertise on all Enterr10 channels—regional entertainment networks delivering powerful reach across multiple states and audience groups.',
+                        channels: ['Dangal', 'Enterr10', 'Fakt Marathi', 'Maharashtra 1', 'Dhamaal TV', 'Fakt Marathi', 'Maiboli'],
+                        image: 'assets/images/services/enter10.jpg'
                     },
                     { 
                         title: 'Manoranjan Network Channels', 
@@ -993,82 +1069,16 @@
                         image: 'assets/images/services/raj.jpg'
                     },
                     { 
-                        title: 'Enterr10 Network Channels', 
-                        desc: 'Advertise on all Enterr10 channels—regional entertainment networks delivering powerful reach across multiple states and audience groups.',
-                        channels: ['Dangal', 'Enterr10', 'Fakt Marathi', 'Maharashtra 1', 'Dhamaal TV', 'Fakt Marathi', 'Maiboli'],
-                        image: 'assets/images/services/enter10.jpg'
-                    },
-                    { 
-                        title: 'PTC Network Channels', 
-                        desc: 'Reach Punjabi audiences with ads across all PTC channels—music, news and cultural content offering deep regional brand impact.',
-                        channels: ['PTC Punjabi', 'PTC News', 'PTC Chak De', 'PTC Simran'],
-                        image: 'assets/images/services/ptc.jpg'
-                    },
-                    { 
-                        title: 'Aastha & Spiritual Network Channels', 
-                        desc: 'Promote on all Aastha spiritual channels—devotional audiences with daily high engagement perfect for trust-driven brand messaging.',
-                        channels: ['Aastha', 'Shemaroo', 'Sadhana', 'Sanskar'],
-                        image: 'assets/images/services/aastha.png'
-                    },
-                    { 
-                        title: 'Sahara Network Channels', 
-                        desc: 'Advertise on all Sahara channels—regional and national programming offering diverse audiences and strong brand visibility.',
-                        channels: ['Sahara One', 'Sahara Samay', 'FILMY'],
-                        image: 'assets/images/services/sahara.jpg'
-                    },
-                    { 
-                        title: 'Naaptol Network Channels', 
-                        desc: 'Showcase your brand on Naaptol channels—direct selling networks ideal for product promotions, lead generation and instant customer conversion.',
-                        channels: ['Naaptol', 'Shop CJ', 'TV Shop'],
-                        image: 'assets/images/services/naaptop.jpg'
-                    },
-                    { 
-                        title: 'Asianet Network Channels', 
-                        desc: 'Advertise on all Asianet channels—Kerala\'s leading entertainment and news network offering strong, loyal regional audiences.',
-                        channels: ['Asianet', 'Asianet Plus', 'Asianet Suvarna', 'Asianet News', 'Asianet Movies'],
-                        image: 'assets/images/services/asianet.png'
-                    },
-                    { 
-                        title: 'Republic Media Network Channels', 
-                        desc: 'Promote on all Republic channels—high-impact Hindi and English news platforms delivering massive national visibility and influence.',
-                        channels: ['Republic TV', 'Republic Bharat'],
-                        image: 'assets/images/services/republic.jpg'
-                    },
-                    { 
-                        title: 'Times Network Channels', 
-                        desc: 'Advertise across all Times Network channels—premium news, business and lifestyle networks for elite, high-value audience reach.',
-                        channels: ['Times Now', 'Mirror Now', 'ET Now', 'Zoom'],
-                        image: 'assets/images/services/times.png'
-                    },
-                    { 
-                        title: 'GTPL Network Channels', 
-                        desc: 'Promote your brand across GTPL channels—powerful regional cable network with deep household penetration and strong local influence.',
-                        channels: ['GTPL', 'GTPL KB', 'GTPL Cable'],
-                        image: 'assets/images/services/gtpl.png'
-                    },
-                    { 
-                        title: 'DL Network Channels', 
-                        desc: 'Advertise on all DL channels—regional networks with consistent viewership, giving your brand smart and impactful exposure.',
-                        channels: ['DL TV', 'DL Music', 'DL News'],
-                        image: 'assets/images/services/dl.png'
-                    },
-                    { 
                         title: 'Polimer Network Channels', 
                         desc: 'Reach Tamil audiences through all Polimer channels—top entertainment platforms offering strong family viewership and brand recall.',
                         channels: ['Polimer TV', 'Polimer News', 'Polimer Music'],
                         image: 'assets/images/services/polimer.jpg'
                     },
                     { 
-                        title: 'Captain Network Channels', 
-                        desc: 'Advertise across all Captain channels—regional news and entertainment delivering targeted, impactful reach in Tamil Nadu.',
-                        channels: ['Captain TV', 'Captain News'],
-                        image: 'assets/images/services/captain.png'
-                    },
-                    { 
-                        title: 'Kasthuri Network Channels', 
-                        desc: 'Promote your brand on all Kasthuri channels—Kannada entertainment network with loyal viewership and strong regional engagement.',
-                        channels: ['Kasthuri TV', 'Kasthuri News'],
-                        image: 'assets/images/services/kasturi.jpg'
+                        title: 'GTPL Network Channels', 
+                        desc: 'Promote your brand across GTPL channels—powerful regional cable network with deep household penetration and strong local influence.',
+                        channels: ['GTPL', 'GTPL KB', 'GTPL Cable'],
+                        image: 'assets/images/services/gtpl.png'
                     },
                     { 
                         title: 'Mega TV Network', 
@@ -1087,8 +1097,38 @@
                         desc: 'Advertise on all Bansal channels—strong MP & Chhattisgarh regional coverage offering focused and impactful audience reach.',
                         channels: ['Bansal News', 'Bansal TV'],
                         image: 'assets/images/services/bansal.jpg'
-                    }
-                ];
+                    },
+                    { 
+                        title: 'Captain Network Channels', 
+                        desc: 'Advertise across all Captain channels—regional news and entertainment delivering targeted, impactful reach in Tamil Nadu.',
+                        channels: ['Captain TV', 'Captain News'],
+                        image: 'assets/images/services/captain.png'
+                    },
+                    { 
+                        title: 'Kasthuri Network Channels', 
+                        desc: 'Promote your brand on all Kasthuri channels—Kannada entertainment network with loyal viewership and strong regional engagement.',
+                        channels: ['Kasthuri TV', 'Kasthuri News'],
+                        image: 'assets/images/services/kasturi.jpg'
+                    },
+                    { 
+                        title: 'Sahara Network Channels', 
+                        desc: 'Advertise on all Sahara channels—regional and national programming offering diverse audiences and strong brand visibility.',
+                        channels: ['Sahara One', 'Sahara Samay', 'FILMY'],
+                        image: 'assets/images/services/sahara.jpg'
+                    },
+                    { 
+                        title: 'Naaptol Network Channels', 
+                        desc: 'Showcase your brand on Naaptol channels—direct selling networks ideal for product promotions, lead generation and instant customer conversion.',
+                        channels: ['Naaptol', 'Shop CJ', 'TV Shop'],
+                        image: 'assets/images/services/naaptop.jpg'
+                    },
+                    { 
+                        title: 'DL Network Channels', 
+                        desc: 'Advertise on all DL channels—regional networks with consistent viewership, giving your brand smart and impactful exposure.',
+                        channels: ['DL TV', 'DL Music', 'DL News'],
+                        image: 'assets/images/services/dl.png'
+                    },
+                    ];
 
                 // Magazine items data (title + description) - rendered with same .solution-item markup
                 const magazineItems = [
@@ -1111,13 +1151,17 @@
 
                 // Newspaper items data (title + description) - rendered with same .solution-item markup
                 const newspaperItems = [
+                    { title: 'Times of India', desc: 'Reach premium urban audiences across India with one of the country\'s most read English dailies. Ideal for brand campaigns that demand nationwide attention.', image: 'assets/images/services/timenowindia.png' },
+                    { title: 'Economic Times', desc: 'Reach business leaders and decision-makers with India\'s top financial daily. Perfect for B2B and high-value consumer campaigns.', image: 'assets/images/services/EconomicTimes.png' },
+                    { title: 'The Hindu', desc: 'Reach educated, premium audiences with India\'s most respected English daily. Ideal for campaigns that value credibility and influence.', image: 'assets/images/services/hindu.jpg' },
                     { title: 'Dainik Jagran', desc: 'Connect with India\'s largest Hindi readership and make your brand a household name. Perfect for mass-market reach across North and Central India.', image: 'assets/images/services/DainikJagran.jpg' },
                     { title: 'Dainik Bhaskar', desc: 'Engage millions of readers in Hindi heartland regions and boost your brand visibility. Trusted by readers, impactful for advertisers.', image: 'assets/images/services/DainikBhaskar.png' },
-                    { title: 'The Times of India', desc: 'Reach premium urban audiences across India with one of the country\'s most read English dailies. Ideal for brand campaigns that demand nationwide attention.', image: 'assets/images/services/timenowindia.png' },
                     { title: 'Hindustan Times', desc: 'Target influential professionals and urban readers in North India with high-impact advertising. Make your brand part of the daily conversation.', image: 'assets/images/services/hindustan.png' },
                     { title: 'Amar Ujala', desc: 'Connect with readers across Hindi-speaking regions with trusted content. Perfect for campaigns that need wide regional penetration.', image: 'assets/images/services/AmarUjala.jpg' },
+                    { title: 'Deccan Herald', desc: 'Reach readers in South India with a trusted English daily. Perfect for regional campaigns targeting Karnataka and neighboring states.', image: 'assets/images/services/DeccanHerald.jpg' },
+                    { title: 'The Statesman', desc: 'Engage with discerning readers through one of India\'s oldest English dailies. Ideal for premium brand positioning and heritage campaigns.', image: 'assets/images/services/Statesman.jpg' },
+                    { title: 'The Indian Express', desc: 'Reach readers across Southern and Eastern India with a trusted English daily. Perfect for advertisers seeking credibility and regional influence.', image: 'assets/images/services/indianexpress.jpg' },
                     { title: 'Malayala Manorama', desc: 'Engage Kerala\'s largest and most loyal readership. Ideal for advertisers aiming at South Indian audiences with high credibility.', image: 'assets/images/services/MalayalaManorama.jpg' },
-                    { title: 'The Hindu', desc: 'Reach educated, premium audiences with India\'s most respected English daily. Ideal for campaigns that value credibility and influence.', image: 'assets/images/services/hindu.jpg' },
                     { title: 'Lokmat', desc: 'Connect with Maharashtra\'s Marathi-speaking population through the state\'s leading daily. Perfect for regional dominance and local engagement.', image: 'assets/images/services/Lokmat.png' },
                     { title: 'Navbharat Times', desc: 'Advertise in Mumbai and other urban centers to reach active Hindi readers. A trusted choice for metropolitan campaigns.', image: 'assets/images/services/NavbharatTimes.png' },
                     { title: 'Anandabazar Patrika', desc: 'Reach millions of Bengali-speaking readers in West Bengal with India\'s largest regional daily. Ideal for brands looking for strong regional impact.', image: 'assets/images/services/AnandabazarPatrika.png' },
