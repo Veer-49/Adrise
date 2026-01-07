@@ -131,6 +131,21 @@ img {
   height: auto;
 }
 
+/* Logo styling - maintain original color, no hover effects */
+.logo img,
+.testimonials-content img {
+  filter: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+.logo img:hover,
+.testimonials-content img:hover {
+  filter: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
 p {
   font-size: var(--cityadsFontSize);
   color: var(--cityadsBlackColor);
@@ -1742,28 +1757,78 @@ p:last-child {
 }
 
 .capability-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: var(--cityadsTransition);
+  border: 2px solid rgba(231, 3, 3, 0.1);
   border-radius: 15px;
-  padding: 2rem 1.5rem;
+  padding: 30px 20px;
+  background: var(--cityadsWhiteColor);
+  position: relative;
+  overflow: hidden;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.capability-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
   height: 100%;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
+  background: linear-gradient(135deg, #E70303, #cc0000);
+  opacity: 1;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.capability-card .icon-box {
+  position: relative;
+  z-index: 2;
+  transition: all 0.4s ease;
+}
+
+.capability-card .capability-icon {
+  font-size: 4rem;
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 2;
+  color: var(--cityadsWhiteColor);
+}
+
+.capability-card h4,
+.capability-card p {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .capability-card:hover {
-  transform: translateY(-10px);
-  background: rgba(255, 255, 255, 0.1);
   border-color: var(--cityadsPrimaryColor);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  background-color: var(--cityadsBlackColor);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(231, 3, 3, 0.2);
 }
 
-.capability-icon {
+.capability-card:hover::before {
+  opacity: 0;
+}
+
+.capability-card:hover .icon-box {
+  transform: scale(0.8);
+}
+
+.capability-card:hover .capability-icon {
   font-size: 3rem;
-  display: inline-block;
-  margin-bottom: 1rem;
-  filter: grayscale(0%);
-  transition: transform 0.3s ease;
+  color: inherit;
+}
+
+.capability-card:hover h4,
+.capability-card:hover p {
+  opacity: 1;
 }
 
 .capability-card:hover .capability-icon {
