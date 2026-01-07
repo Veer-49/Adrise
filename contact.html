@@ -112,6 +112,33 @@
                 color: #050505;
                 padding: 10px;
             }
+            
+            /* Floating labels for contact form */
+            .contact-box .contact-form .form-group {
+                position: relative;
+                margin-bottom: 25px;
+            }
+            .contact-box .contact-form .form-control {
+                padding-top: 20px !important;
+            }
+            .contact-box .contact-form .form-control:focus + .floating-label,
+            .contact-box .contact-form .form-control:not(:placeholder-shown) + .floating-label {
+                transform: translateY(-25px) translateX(-10px);
+                font-size: 0.75rem;
+                color: #E70303;
+               
+                padding: 0 5px;
+            }
+            .floating-label {
+                position: absolute;
+                left: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                transition: all 0.3s ease;
+                pointer-events: none;
+                color: #666;
+                font-size: 1rem;
+            }
             .contact-box .contact-form .col-lg-12:nth-child(5) select.form-control {
                 border-left-width: 0;
                 border-right-width: 0;
@@ -334,17 +361,21 @@
                                     Get In Touch
                                 </h3>
                                 <div class="row g-0">
-                                    <div class="col-lg-6">
-                                        <input type="text" class="form-control shadow-none rounded-0" placeholder="Your name">
+                                    <div class="col-lg-6 form-group">
+                                        <input type="text" class="form-control shadow-none rounded-0" id="name" placeholder=" ">
+                                        <label class="floating-label" for="name">Your name</label>
                                     </div>
-                                    <div class="col-lg-6">
-                                        <input type="text" class="form-control shadow-none rounded-0" placeholder="Your email">
+                                    <div class="col-lg-6 form-group">
+                                        <input type="text" class="form-control shadow-none rounded-0" id="email" placeholder=" ">
+                                        <label class="floating-label" for="email">Your email</label>
                                     </div>
-                                    <div class="col-lg-6">
-                                        <input type="text" class="form-control shadow-none rounded-0" placeholder="Your number">
+                                    <div class="col-lg-6 form-group">
+                                        <input type="text" class="form-control shadow-none rounded-0" id="number" placeholder=" ">
+                                        <label class="floating-label" for="number">Your number</label>
                                     </div>
-                                    <div class="col-lg-6">
-                                        <input type="text" class="form-control shadow-none rounded-0" placeholder="Service option" list="services">
+                                    <div class="col-lg-6 form-group">
+                                        <input type="text" class="form-control shadow-none rounded-0" id="service" placeholder=" " list="services">
+                                        <label class="floating-label" for="service">Service option</label>
                                         <datalist id="services">
                                             <option value="Digital">
                                             <option value="BTL">
@@ -358,8 +389,8 @@
                                             <option value="Airport">
                                         </datalist>
                                     </div>
-                                    <div class="col-lg-12">
-                                        <select class="form-control shadow-none rounded-0" placeholder="Budget Range">
+                                    <div class="col-lg-12 form-group">
+                                        <select class="form-control shadow-none rounded-0" id="budget">
                                             <option value="">Select Budget Range</option>
                                             <option value="10,000 - 25,000">10,000 - 25,000</option>
                                             <option value="25,000 - 50,000">25,000 - 50,000</option>

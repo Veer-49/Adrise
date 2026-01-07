@@ -11,8 +11,6 @@ function loadHeader() {
             // Insert the header at the beginning of the body
             document.body.insertAdjacentHTML('afterbegin', data);
             
-            console.log('Header loaded successfully');
-            
             // Hide loader after header loads
             const loader = document.getElementById('pageLoader');
             if (loader) {
@@ -20,8 +18,6 @@ function loadHeader() {
             }
         })
         .catch(error => {
-            console.error('Error loading header:', error);
-            
             // Hide loader on error too
             const loader = document.getElementById('pageLoader');
             if (loader) {
@@ -50,7 +46,6 @@ document.addEventListener('DOMContentLoaded', loadHeader);
 setTimeout(() => {
     const loader = document.getElementById('pageLoader');
     if (loader && !loader.classList.contains('hidden')) {
-        console.log('Force hiding loader after 5 second timeout');
         loader.classList.add('hidden');
     }
 }, 5000);

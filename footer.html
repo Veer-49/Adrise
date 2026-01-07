@@ -341,23 +341,16 @@
 
                 // Function to initialize filter functionality
                 function initializeServiceFilters() {
-                    console.log('Initializing service filters...');
                     const filterItems = document.querySelectorAll('.filter-item');
                     const cardsContainer = document.getElementById('serviceCardsContainer');
                     
-                    console.log('Filter items found:', filterItems.length);
-                    console.log('Cards container found:', !!cardsContainer);
-                    
                     if (!filterItems.length || !cardsContainer) {
-                        console.log('Elements not found, retrying in 100ms...');
                         setTimeout(initializeServiceFilters, 100);
                         return;
                     }
                     
                     function displayServiceCards(category) {
-                        console.log('Displaying cards for category:', category);
                         const services = serviceData[category] || [];
-                        console.log('Services found:', services.length);
                         
                         if (services.length === 0) {
                             cardsContainer.innerHTML = `
@@ -385,12 +378,10 @@
                         }
                         
                         cardsContainer.innerHTML = rows.join('');
-                        console.log('Cards HTML set');
                     }
                     
                     filterItems.forEach(item => {
                         item.addEventListener('click', function() {
-                            console.log('Filter item clicked:', this.getAttribute('data-category'));
                             // Remove active class from all items
                             filterItems.forEach(fi => fi.classList.remove('active'));
                             // Add active class to clicked item
@@ -404,7 +395,6 @@
                         });
                     });
                     
-                    console.log('Service filters initialized successfully!');
                 }
 
                 // Initialize immediately if DOM is ready, otherwise wait for DOMContentLoaded
@@ -420,7 +410,6 @@
                     const scrollToTopBtn = document.getElementById('scrollToTop');
                     
                     if (!scrollToTopBtn) {
-                        console.log('Scroll to top button not found');
                         return;
                     }
                     
