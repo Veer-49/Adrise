@@ -1586,7 +1586,10 @@
 
             document.addEventListener('DOMContentLoaded', function() {
                 const contactForm = document.querySelector('.contact-box');
-                const submitButton = contactForm.querySelector('button[type="button"]');
+                
+                // Only proceed if contact form exists
+                if (contactForm) {
+                    const submitButton = contactForm.querySelector('button[type="button"]');
                 
                 // Check if EmailJS is properly configured
                 function isEmailJSConfigured() {
@@ -1687,6 +1690,7 @@
                             submitButton.innerHTML = '<span class="d-block position-relative">Leave a message <img src="assets/images/icons/bold-right-arrow.svg" alt="bold-right-arrow"></span>';
                         });
                 });
+                } // Close the if (contactForm) statement
             });
         </script>
     </body>

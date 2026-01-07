@@ -2230,6 +2230,7 @@
   .footer-widget h3 {
     margin-bottom: 18px;
     font-size: 20px;
+    word-spacing: normal !important;
   }
   .footer-widget-two .logo {
     margin-bottom: 15px;
@@ -4130,6 +4131,7 @@
   .footer-widget h3 {
     margin-bottom: 20px;
     font-size: 22px;
+    word-spacing: normal !important;
   }
   .footer-widget-two .logo {
     margin-bottom: 15px;

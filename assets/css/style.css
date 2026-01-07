@@ -1760,7 +1760,7 @@ p:last-child {
   border: 2px solid rgba(231, 3, 3, 0.1);
   border-radius: 15px;
   padding: 30px 20px;
-  background: var(--cityadsWhiteColor);
+  background: var(--cityadsBlackColor);
   position: relative;
   overflow: hidden;
   min-height: 280px;
@@ -1768,19 +1768,6 @@ p:last-child {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-}
-
-.capability-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, #E70303, #cc0000);
-  opacity: 1;
-  transition: opacity 0.4s ease;
-  z-index: 1;
 }
 
 .capability-card .icon-box {
@@ -1794,44 +1781,15 @@ p:last-child {
   transition: all 0.4s ease;
   position: relative;
   z-index: 2;
-  color: var(--cityadsWhiteColor);
+  color: var(--cityadsPrimaryColor);
 }
 
 .capability-card h4,
 .capability-card p {
   position: relative;
   z-index: 2;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.capability-card:hover {
-  border-color: var(--cityadsPrimaryColor);
-  background-color: var(--cityadsBlackColor);
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(231, 3, 3, 0.2);
-}
-
-.capability-card:hover::before {
-  opacity: 0;
-}
-
-.capability-card:hover .icon-box {
-  transform: scale(0.8);
-}
-
-.capability-card:hover .capability-icon {
-  font-size: 3rem;
-  color: inherit;
-}
-
-.capability-card:hover h4,
-.capability-card:hover p {
   opacity: 1;
-}
-
-.capability-card:hover .capability-icon {
-  transform: scale(1.2);
+  transition: opacity 0.3s ease;
 }
 
 .capability-card h4 {
@@ -4771,7 +4729,7 @@ p:last-child {
 }
 .footer-widget h3 {
   margin-bottom: 40px;
-  word-spacing: -8px;
+  word-spacing: normal;
   font-size: 30px;
   font-family: var(--cityadsFontFamily);
 }
