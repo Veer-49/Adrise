@@ -450,7 +450,10 @@
                 transition: var(--cityadsTransition);
                 width: 100%;
                 height: 250px;
-                object-fit: cover;
+                object-fit: contain;
+                background: #f8f9fa;
+                padding: 10px;
+                box-sizing: border-box;
             }
             
             /* Ensure equal height for rows */
@@ -777,7 +780,7 @@
                     { title: 'Hindustan Times', desc: 'Engage audiences across India with impactful English news coverage. Perfect for building brand authority alongside credible reporting.', category: 'news', image: 'assets/images/services/hindustan.png' },
                     { title: 'The Hindu', desc: 'Target educated, engaged readers with one of India\'s most respected newspapers. Strengthen your brand presence among informed audiences.', category: 'news', image: 'assets/images/services/hindu.jpg' },
                     { title: 'Indian Express', desc: 'Connect with premium audiences through in-depth journalism and analysis. Ideal for brands that value context and credibility.', category: 'news', image: 'assets/images/services/indianexpress.jpg' },
-                    { title: 'The Economic Times', desc: 'Reach business leaders and decision-makers with India\'s top financial daily. Perfect for B2B and high-value consumer campaigns.', category: 'news', image: 'assets/images/services/EconomicTimes.png' },
+                    { title: 'The Economic Times', desc: 'Reach business leaders and decision-makers with India\'s top financial daily. Perfect for B2B and high-value consumer campaigns.', category: 'news', image: 'assets/images/services/EconomicTimes.jpg' },
                     { title: 'Mint', desc: 'Engage with young, urban professionals through business and financial news. Ideal for premium brand positioning and thought leadership.', category: 'news', image: 'assets/images/services/LiveMint.png' },
                     { title: 'Business Standard', desc: 'Target business executives and policymakers with comprehensive economic coverage. Build trust with India\'s corporate decision-makers.', category: 'news', image: 'assets/images/services/BusinessStandard.jpg' },
                     { title: 'Mid-Day', desc: 'Engage with urban readers through a mix of hard news and entertainment. Perfect for brands targeting young, metropolitan audiences.', category: 'news', image: 'assets/images/services/MidDay.jpg' },
@@ -816,7 +819,7 @@
                     { title: 'Voot', desc: 'Target viewers of popular shows and original content on digital OTT. Drive engagement through contextual and immersive video ads.', category: 'ott', image: 'assets/images/services/Voot.jpg' },
                     
                     // Business Platforms
-                    { title: 'Economic Times', desc: 'Reach India\'s business professionals with trusted financial and market news. Perfect for campaigns targeting corporates, investors, and decision-makers.', category: 'business', image: 'assets/images/services/EconomicTimes.png' },
+                    { title: 'Economic Times', desc: 'Reach India\'s business professionals with trusted financial and market news. Perfect for campaigns targeting corporates, investors, and decision-makers.', category: 'business', image: 'assets/images/services/EconomicTimes.jpg' },
                     { title: 'Business Insider', desc: 'Deliver your brand to an informed, business-savvy audience. Boost visibility alongside trending business stories and insights.', category: 'business', image: 'assets/images/services/BusinessInsider.png' },
                     { title: 'YourStory', desc: 'Connect with entrepreneurs, startups, and small business audiences. Ideal for campaigns in the startup ecosystem and innovation space.', category: 'business', image: 'assets/images/services/YourStory.png' },
                     { title: 'Moneycontrol', desc: 'Engage investors and finance enthusiasts with real-time market updates. Drive brand awareness among high-value, informed users.', category: 'business', image: 'assets/images/services/Moneycontrol.png' },
@@ -1152,7 +1155,7 @@
                 // Newspaper items data (title + description) - rendered with same .solution-item markup
                 const newspaperItems = [
                     { title: 'Times of India', desc: 'Reach premium urban audiences across India with one of the country\'s most read English dailies. Ideal for brand campaigns that demand nationwide attention.', image: 'assets/images/services/timenowindia.png' },
-                    { title: 'Economic Times', desc: 'Reach business leaders and decision-makers with India\'s top financial daily. Perfect for B2B and high-value consumer campaigns.', image: 'assets/images/services/EconomicTimes.png' },
+                    { title: 'Economic Times', desc: 'Reach business leaders and decision-makers with India\'s top financial daily. Perfect for B2B and high-value consumer campaigns.', image: 'assets/images/services/EconomicTimes.jpg' },
                     { title: 'The Hindu', desc: 'Reach educated, premium audiences with India\'s most respected English daily. Ideal for campaigns that value credibility and influence.', image: 'assets/images/services/hindu.jpg' },
                     { title: 'Dainik Jagran', desc: 'Connect with India\'s largest Hindi readership and make your brand a household name. Perfect for mass-market reach across North and Central India.', image: 'assets/images/services/DainikJagran.jpg' },
                     { title: 'Dainik Bhaskar', desc: 'Engage millions of readers in Hindi heartland regions and boost your brand visibility. Trusted by readers, impactful for advertisers.', image: 'assets/images/services/DainikBhaskar.png' },
