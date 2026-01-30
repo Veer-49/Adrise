@@ -3010,7 +3010,7 @@
 
                     { title: 'Sportstar', desc: 'Sportstar covers sports news, interviews, and in-depth analyses. The perfect magazine for passionate sports enthusiasts across India.', image: 'assets/images/services/Sportstar.png' },
 
-                    { title: 'Business World', desc: 'Business World brings corporate news, market trends, and business insights. Stay ahead in the business world with expert reporting and analysis.', image: 'assets/images/services/Businessworls.png' },
+                    { title: 'Business World', desc: 'Business World brings corporate news, market trends, and business insights. Stay ahead in the business world with expert reporting and analysis.', image: 'assets/images/services/BusinessWorld.png' },
 
                     { title: 'Competition Success Review', desc: 'Competition Success Review helps aspirants with exams and general knowledge. Boost your preparation with current affairs, practice questions, and tips.', image: 'assets/images/services/CompetitionSuccessReview.png' },
 
@@ -3190,7 +3190,7 @@
 
                     const filteredItems = digitalItems.filter(item => item.category === category);
 
-                    let html = '<div class="mb-4"><button class="btn btn-secondary back-to-categories" onclick="renderDigitalItems()">← Back to Categories</button></div><div class="row justify-content-center">';
+                    let html = '<div class="mb-4"><button class="btn btn-secondary back-to-categories" data-action="back-to-categories">← Back to Categories</button></div><div class="row justify-content-center">';
 
                     
 
@@ -3247,6 +3247,12 @@
                     html += '</div>';
 
                     $servicesContainer.html(html);
+
+                    // Add event delegation for Back to Categories button
+                    $servicesContainer.off('click', '[data-action="back-to-categories"]').on('click', '[data-action="back-to-categories"]', function(e) {
+                        e.preventDefault();
+                        renderDigitalItems();
+                    });
 
                     
 
