@@ -268,6 +268,12 @@
                                 </div>
                                 <span>Airport</span>
                             </button>
+                            <button class="filter-card" data-filter="cms" id="cmsFilterBtn" style="display:none;">
+                                <div class="filter-icon">
+                                    <i class="ri-database-2-line"></i>
+                                </div>
+                                <span>CMS</span>
+                            </button>
                         </div>
                     </div>
                     <div class="scroll-indicator-container">
@@ -291,7 +297,7 @@
                         <label for="serviceSearchInput" class="visually-hidden">Search services</label>
                         <div class="search-input-wrapper">
                             <i class="ri-search-line" aria-hidden="true"></i>
-                            <input type="text" id="serviceSearchInput" placeholder="Search services, channels, or publications" autocomplete="off">
+                            <input type="text" id="serviceSearchInput" placeholder="Search any categories cards." autocomplete="off">
                             <button type="button" id="clearServiceSearch" class="clear-search-btn" aria-label="Clear search">
                                 <i class="ri-close-line"></i>
                             </button>
@@ -1075,7 +1081,7 @@
                     if (!Array.isArray(items)) return;
                     items.forEach(function(item) {
                         const title = item.title || 'Untitled';
-                        const desc = item.desc || '';
+                        const desc = item.desc || item.description || ''; // Handle both 'desc' and 'description' properties
                         searchIndex.push({
                             title,
                             desc,
@@ -1989,6 +1995,8 @@
                 function renderBtlItems() {
                     isGlobalSearchMode = false;
                     let html = '<div class="row justify-content-center">';
+                    
+                    // Add hardcoded BTL items
                     btlItems.forEach(function(item, idx) {
                         const num = (idx + 1).toString().padStart(2, '0');
                         html += `
@@ -2006,6 +2014,30 @@
                             </div>
                         `;
                     });
+                    
+                    // Add CMS cards with BTL category
+                    const btlCmsCards = cmsCards.filter(card => 
+                        card.badge && card.badge.toLowerCase() === 'btl'
+                    );
+                    btlCmsCards.forEach(function(item, idx) {
+                        const num = (btlItems.length + idx + 1).toString().padStart(2, '0');
+                        html += `
+                            <div class="col-lg-4 col-sm-6" data-category="btl">
+                                <div class="solution-item">
+                                    ${item.image ? `<a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="${item.image}" alt="${item.title}">
+                                    </a>` : ''}
+                                    <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
+                                    <div class="search-badge">${item.badge || 'BTL'}</div>
+                                    <h3 class="text-uppercase">
+                                        <a href="#">${item.title}</a>
+                                    </h3>
+                                    <p>${item.description || ''}</p>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
                     html += '</div>';
                     $servicesContainer.html(html);
                 }
@@ -2013,6 +2045,8 @@
                 function renderCinemaItems() {
                     isGlobalSearchMode = false;
                     let html = '<div class="row justify-content-center">';
+                    
+                    // Add hardcoded Cinema items
                     cinemaItems.forEach(function(item, idx) {
                         const num = (idx + 1).toString().padStart(2, '0');
                         html += `
@@ -2030,6 +2064,30 @@
                             </div>
                         `;
                     });
+                    
+                    // Add CMS cards with Cinema category
+                    const cinemaCmsCards = cmsCards.filter(card => 
+                        card.badge && card.badge.toLowerCase() === 'cinema'
+                    );
+                    cinemaCmsCards.forEach(function(item, idx) {
+                        const num = (cinemaItems.length + idx + 1).toString().padStart(2, '0');
+                        html += `
+                            <div class="col-lg-4 col-sm-6" data-category="cinema">
+                                <div class="solution-item">
+                                    ${item.image ? `<a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="${item.image}" alt="${item.title}">
+                                    </a>` : ''}
+                                    <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
+                                    <div class="search-badge">${item.badge || 'Cinema'}</div>
+                                    <h3 class="text-uppercase">
+                                        <a href="#">${item.title}</a>
+                                    </h3>
+                                    <p>${item.description || ''}</p>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
                     html += '</div>';
                     $servicesContainer.html(html);
                 }
@@ -2054,6 +2112,22 @@
                     { title: 'Airport Lounge advertising', desc: 'Airport lounge advertising engages high-value flyers through exclusive branding inside premium waiting areas with long dwell time.', image: 'assets/images/services/airportlaunge.png' }
                 ];
 
+                const STORAGE_KEY = 'adrise_service_cards';
+                let cmsCards = [];
+
+                // Load CMS cards from localStorage
+                function loadCmsCards() {
+                    try {
+                        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                        if (Array.isArray(stored)) {
+                            cmsCards = stored;
+                            console.log('Loaded CMS cards:', cmsCards.length);
+                        }
+                    } catch (err) {
+                        console.warn('Could not parse stored CMS cards', err);
+                    }
+                }
+
                 // Build global search index for instant lookup even before a category is selected
                 registerItemsForSearch(radioItems, 'radio');
                 registerItemsForSearch(digitalItems, 'digital');
@@ -2065,6 +2139,46 @@
                 registerItemsForSearch(btlItems, 'btl');
                 registerItemsForSearch(airlineItems, 'airline');
                 registerItemsForSearch(airportItems, 'airport');
+
+                // Register CMS cards for search
+                loadCmsCards();
+                if (cmsCards.length > 0) {
+                    registerItemsForSearch(cmsCards, 'cms');
+                    // Show CMS filter button if there are CMS cards
+                    $('#cmsFilterBtn').show();
+                }
+
+                // Function to render CMS cards
+                function renderCmsCards() {
+                    isGlobalSearchMode = false;
+                    if (cmsCards.length === 0) {
+                        $servicesContainer.html('<div class="row justify-content-center"><div class="col-12 text-center"><p class="text-muted">No custom cards found. Add cards through the CMS admin panel.</p></div></div>');
+                        return;
+                    }
+                    
+                    let html = '<div class="row justify-content-center">';
+                    cmsCards.forEach(function(item, idx) {
+                        const num = (idx + 1).toString().padStart(2, '0');
+                        const category = (item.badge || 'cms').toLowerCase();
+                        html += `
+                            <div class="col-lg-4 col-sm-6" data-category="${category}">
+                                <div class="solution-item">
+                                    ${item.image ? `<a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="${item.image}" alt="${item.title}">
+                                    </a>` : ''}
+                                    <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
+                                    <div class="search-badge">${item.badge || 'CMS'}</div>
+                                    <h3 class="text-uppercase">
+                                        <a href="#">${item.title}</a>
+                                    </h3>
+                                    <p>${item.description || ''}</p>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    $servicesContainer.html(html);
+                }
 
                 function renderAirportItems() {
                     isGlobalSearchMode = false;
@@ -2192,6 +2306,13 @@
                         return;
                     }
 
+                    // CMS special case: render CMS cards
+                    if (filterValue === 'cms') {
+                        renderCmsCards();
+                        $('#servicesContainer').find('.solution-item').removeClass('hidden');
+                        return;
+                    }
+
                     // Restore original markup if 'all' clicked
                     if (filterValue === 'all') {
                         // Show empty container instead of static cards
@@ -2227,6 +2348,4 @@
         <script src="assets/js/smooth-scroll.js"></script>
         <script src="assets/js/custom.js"></script>
     </body>
-
-
 </html>
