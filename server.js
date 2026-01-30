@@ -12,6 +12,8 @@ const server = http.createServer((req, res) => {
     // Handle URLs without extensions (serve as HTML)
     if (!path.extname(urlWithoutQuery) && urlWithoutQuery !== '/') {
         filePath = path.join(__dirname, urlWithoutQuery + '.html');
+    } else if (urlWithoutQuery === '/') {
+        filePath = path.join(__dirname, 'index.html');
     }
     
     const extname = path.extname(filePath);
