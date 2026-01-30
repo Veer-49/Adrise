@@ -365,15 +365,26 @@
             .orbit-2 {
                 width: 280px !important;
                 height: 280px !important;
-                animation-duration: 25s !important;
+                animation-duration: 22s !important;
                 animation-direction: reverse !important;
+            }
+            .orbit-3 {
+                width: 340px !important;
+                height: 340px !important;
+                animation-duration: 30s !important;
             }
             @keyframes rotate {
                 0% { transform: rotate(0deg); }
                 100% { transform: rotate(360deg); }
             }
             .orbit-item {
+                --angle: 0deg;
+                --radius: 110px;
+                --scale: 1;
+
                 position: absolute !important;
+                top: 50% !important;
+                left: 50% !important;
                 width: 40px !important;
                 height: 40px !important;
                 background: rgba(255,255,255,0.1) !important;
@@ -385,22 +396,31 @@
                 font-size: 1.2rem !important;
                 border: 1px solid rgba(255,255,255,0.3) !important;
                 transition: all 0.3s ease !important;
+                transform-origin: center !important;
+                transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--radius))) rotate(calc(-1 * var(--angle))) scale(var(--scale)) !important;
             }
+
             .orbit-item:hover {
                 background: rgba(255,0,0,0.3) !important;
-                transform: scale(1.2) !important;
+                --scale: 1.2;
                 border-color: #ff0000 !important;
             }
-            .digital-icon { top: -20px; left: 50%; transform: translateX(-50%); }
-            .btl-icon { top: 50%; left: -20px; transform: translateY(-50%); }
-            .outdoor-icon { bottom: -20px; left: 50%; transform: translateX(-50%); }
-            .magazine-icon { top: -20px; left: 50%; transform: translateX(-50%); }
-            .newspaper-icon { top: 50%; right: -20px; transform: translateY(-50%); }
-            .radio-icon { top: -20px; left: 50%; transform: translateX(-50%); }
-            .television-icon { bottom: -20px; left: 50%; transform: translateX(-50%); }
-            .cinema-icon { top: 50%; left: -20px; transform: translateY(-50%); }
-            .airline-icon { bottom: -20px; left: 50%; transform: translateX(-50%); }
-            .airport-icon { top: 50%; right: -20px; transform: translateY(-50%); }
+
+            .orbit-1 .orbit-item { --radius: 100px; }
+            .orbit-2 .orbit-item { --radius: 140px; }
+            .orbit-3 .orbit-item { --radius: 170px; }
+
+            .digital-icon { --angle: -90deg; }
+            .magazine-icon { --angle: 0deg; }
+            .newspaper-icon { --angle: 90deg; }
+            .radio-icon { --angle: 180deg; }
+            .btl-icon { --angle: -45deg; }
+            .outdoor-icon { --angle: 45deg; }
+            .television-icon { --angle: -135deg; }
+            .cinema-icon { --angle: 135deg; }
+            .airline-icon { --angle: -60deg; }
+            .airport-icon { --angle: 120deg; }
+
             .floating-stats {
                 position: absolute !important;
                 top: 0 !important;
@@ -505,15 +525,17 @@
                                         </div>
                                         <div class="orbit orbit-1">
                                             <div class="orbit-item digital-icon"><i class="ri-global-line"></i></div>
-                                            <div class="orbit-item btl-icon"><i class="ri-store-2-line"></i></div>
-                                            <div class="orbit-item outdoor-icon"><i class="ri-map-pin-line"></i></div>
                                             <div class="orbit-item magazine-icon"><i class="ri-book-2-line"></i></div>
                                             <div class="orbit-item newspaper-icon"><i class="ri-newspaper-line"></i></div>
+                                            <div class="orbit-item radio-icon"><i class="ri-radio-line"></i></div>
                                         </div>
                                         <div class="orbit orbit-2">
-                                            <div class="orbit-item radio-icon"><i class="ri-radio-line"></i></div>
-                                            <div class="orbit-item television-icon"><i class="ri-tv-line"></i></div>
+                                            <div class="orbit-item btl-icon"><i class="ri-store-2-line"></i></div>
+                                            <div class="orbit-item outdoor-icon"><i class="ri-map-pin-line"></i></div>
                                             <div class="orbit-item cinema-icon"><i class="ri-movie-2-line"></i></div>
+                                            <div class="orbit-item television-icon"><i class="ri-tv-line"></i></div>
+                                        </div>
+                                        <div class="orbit orbit-3">
                                             <div class="orbit-item airline-icon"><i class="ri-plane-line"></i></div>
                                             <div class="orbit-item airport-icon"><i class="ri-flight-takeoff-line"></i></div>
                                         </div>
