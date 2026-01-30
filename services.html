@@ -287,6 +287,17 @@
                             </button>
                         </div>
                     </div>
+                    <div class="service-search-bar" aria-live="polite">
+                        <label for="serviceSearchInput" class="visually-hidden">Search services</label>
+                        <div class="search-input-wrapper">
+                            <i class="ri-search-line" aria-hidden="true"></i>
+                            <input type="text" id="serviceSearchInput" placeholder="Search services, channels, or publications" autocomplete="off">
+                            <button type="button" id="clearServiceSearch" class="clear-search-btn" aria-label="Clear search">
+                                <i class="ri-close-line"></i>
+                            </button>
+                        </div>
+                        <p class="search-feedback" id="searchFeedback">Type to filter the services currently in view.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -589,6 +600,126 @@
                 stroke: #999;
             }
             
+            .service-search-bar {
+                margin: 25px auto 10px;
+                max-width: 720px;
+                padding: 15px 20px;
+                background: rgba(255,255,255,0.04);
+                border: 1px solid rgba(255,255,255,0.08);
+                border-radius: 14px;
+                backdrop-filter: blur(6px);
+            }
+
+            .search-input-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                background: #ffffff;
+                border-radius: 999px;
+                padding: 10px 16px;
+                border: 2px solid transparent;
+                transition: border-color 0.2s ease;
+            }
+
+            .search-input-wrapper:focus-within {
+                border-color: var(--cityadsPrimaryColor);
+                box-shadow: 0 0 0 4px rgba(231,3,3,0.1);
+            }
+
+            #serviceSearchInput {
+                flex: 1;
+                border: none;
+                outline: none;
+                background: transparent;
+                font-size: 16px;
+                font-weight: 500;
+                color: var(--cityadsBlackColor);
+            }
+
+            #serviceSearchInput::placeholder {
+                color: #8c8c8c;
+            }
+
+            .search-input-wrapper i {
+                font-size: 20px;
+                color: var(--cityadsPrimaryColor);
+            }
+
+            .clear-search-btn {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                border: none;
+                background: rgba(0,0,0,0.05);
+                color: var(--cityadsBlackColor);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            .clear-search-btn.visible {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .clear-search-btn:hover {
+                background: rgba(231,3,3,0.1);
+                color: var(--cityadsPrimaryColor);
+            }
+
+            .search-feedback {
+                margin: 12px 0 0;
+                font-size: 14px;
+                color: rgba(255,255,255,0.8);
+            }
+
+            .search-hidden {
+                display: none !important;
+            }
+
+            .search-empty-state {
+                padding: 40px 20px;
+                text-align: center;
+                color: rgba(255,255,255,0.8);
+            }
+
+            .search-empty-state i {
+                font-size: 42px;
+                color: var(--cityadsPrimaryColor);
+                display: block;
+                margin-bottom: 12px;
+            }
+
+            .search-badge {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 4px 12px;
+                border-radius: 999px;
+                background: rgba(255,255,255,0.1);
+                color: #fff;
+                font-size: 12px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                margin-bottom: 10px;
+            }
+
+            .visually-hidden {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                padding: 0;
+                margin: -1px;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                border: 0;
+            }
+
             @media (max-width: 767px) {
                 .filters {
                     gap: 10px;
@@ -647,6 +778,25 @@
                 const $leftArrow = $('.left-arrow');
                 const $rightArrow = $('.right-arrow');
                 const $filtersScroll = $('.filters-scroll');
+                const $serviceSearchInput = $('#serviceSearchInput');
+                const $clearServiceSearch = $('#clearServiceSearch');
+                const $searchFeedback = $('#searchFeedback');
+                const categoryLabelMap = {
+                    radio: 'Radio',
+                    digital: 'Digital',
+                    outdoor: 'Outdoor',
+                    television: 'Television',
+                    magazine: 'Magazine',
+                    newspaper: 'Newspaper',
+                    cinema: 'Cinema',
+                    airline: 'Airline',
+                    airport: 'Airport',
+                    btl: 'BTL'
+                };
+                const defaultCardImage = 'assets/images/solutions/solution1.jpg';
+                let searchIndex = [];
+                let isGlobalSearchMode = false;
+                let currentSearchQuery = '';
                 
                 // Initialize scroll thumb position
                 function updateScrollThumb() {
@@ -746,6 +896,214 @@
                 // Save original services markup so we can restore on 'All'
                 const $servicesContainer = $('#servicesContainer');
                 const originalServicesMarkup = $servicesContainer.html();
+
+                function toggleClearSearchState() {
+                    if (!$clearServiceSearch.length) return;
+                    if (currentSearchQuery.trim()) {
+                        $clearServiceSearch.addClass('visible');
+                    } else {
+                        $clearServiceSearch.removeClass('visible');
+                    }
+                }
+
+                function updateSearchFeedback(total, matches, query) {
+                    if (!$searchFeedback.length) return;
+                    if (!total) {
+                        $searchFeedback.text('Select a category above or start typing to explore services.');
+                        return;
+                    }
+                    if (!query) {
+                        $searchFeedback.text(`Showing ${total} service option${total === 1 ? '' : 's'}. Type to filter instantly.`);
+                        return;
+                    }
+                    if (matches) {
+                        $searchFeedback.text(`Showing ${matches} result${matches === 1 ? '' : 's'} for "${query}".`);
+                    } else {
+                        $searchFeedback.text(`No matches for "${query}". Try another keyword.`);
+                    }
+                }
+
+                function showSelectCategoryMessage(message) {
+                    $servicesContainer.html(`
+                        <div class="search-empty-state">
+                            <i class="ri-compass-discover-line"></i>
+                            <p>${message || 'Select a category above or start typing to search across all services.'}</p>
+                        </div>
+                    `);
+                }
+
+                function renderGlobalSearchResults(query) {
+                    const trimmed = (query || '').trim();
+                    if (!trimmed) {
+                        isGlobalSearchMode = false;
+                        showSelectCategoryMessage();
+                        updateSearchFeedback(searchIndex.length, 0, '');
+                        return;
+                    }
+
+                    const normalized = trimmed.toLowerCase();
+                    const scoredMatches = searchIndex
+                        .map(item => ({ item, score: computeMatchScore(item, normalized, trimmed) }))
+                        .filter(entry => entry.score > 0)
+                        .sort((a, b) => {
+                            if (b.score !== a.score) return b.score - a.score;
+                            return a.item.title.localeCompare(b.item.title);
+                        });
+
+                    if (!scoredMatches.length) {
+                        isGlobalSearchMode = true;
+                        $servicesContainer.html(`
+                            <div class="search-empty-state">
+                                <i class="ri-search-eye-line"></i>
+                                <p>No services found for "${trimmed}".</p>
+                            </div>
+                        `);
+                        updateSearchFeedback(searchIndex.length, 0, trimmed);
+                        return;
+                    }
+
+                    isGlobalSearchMode = true;
+                    let html = '<div class="row justify-content-center">';
+                    scoredMatches.slice(0, 60).forEach(function(entry, idx) {
+                        const item = entry.item;
+                        const num = (idx + 1).toString().padStart(2, '0');
+                        html += `
+                            <div class="col-lg-4 col-sm-6" data-category="${item.category}">
+                                <div class="solution-item">
+                                    <a href="#" class="image d-block text-center overflow-hidden">
+                                        <img src="${item.image}" alt="${item.title}">
+                                    </a>
+                                    <div class="number d-flex align-items-center justify-content-center rounded-circle">${num}</div>
+                                    <div class="search-badge">${item.badge}</div>
+                                    <h3 class="text-uppercase">
+                                        <a href="#">${item.title}</a>
+                                    </h3>
+                                    <p>${item.desc || ''}</p>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    $servicesContainer.html(html);
+                    updateSearchFeedback(scoredMatches.length, Math.min(scoredMatches.length, 60), trimmed);
+                }
+
+                function applySearchFilter() {
+                    const query = currentSearchQuery.trim();
+                    const normalizedQuery = query.toLowerCase();
+                    const activeFilter = $('.filter-card.active').data('filter');
+                    const $cards = $('#servicesContainer [data-category]');
+
+                    if (isGlobalSearchMode) {
+                        if (query) {
+                            renderGlobalSearchResults(query);
+                        } else {
+                            isGlobalSearchMode = false;
+                            showSelectCategoryMessage();
+                            updateSearchFeedback(searchIndex.length, 0, '');
+                        }
+                        return;
+                    }
+
+                    if ((!activeFilter || activeFilter === 'all') && query) {
+                        renderGlobalSearchResults(query);
+                        return;
+                    }
+
+                    if ((!activeFilter || activeFilter === 'all') && !query) {
+                        showSelectCategoryMessage();
+                        updateSearchFeedback(searchIndex.length, 0, '');
+                        return;
+                    }
+
+                    if (!$cards.length) {
+                        return;
+                    }
+
+                    let matches = 0;
+                    $cards.each(function() {
+                        const $card = $(this);
+                        if (!normalizedQuery) {
+                            $card.removeClass('search-hidden');
+                            matches++;
+                            return;
+                        }
+
+                        const text = $card.text().toLowerCase();
+                        if (text.includes(normalizedQuery)) {
+                            $card.removeClass('search-hidden');
+                            matches++;
+                        } else {
+                            $card.addClass('search-hidden');
+                        }
+                    });
+
+                    updateSearchFeedback($cards.length, matches, query);
+                }
+
+                $serviceSearchInput.on('input', function() {
+                    currentSearchQuery = $(this).val();
+                    toggleClearSearchState();
+                    applySearchFilter();
+                });
+
+                $serviceSearchInput.on('keydown', function(e) {
+                    if (e.key === 'Escape') {
+                        $(this).val('');
+                        currentSearchQuery = '';
+                        toggleClearSearchState();
+                        applySearchFilter();
+                    }
+                });
+
+                $clearServiceSearch.on('click', function() {
+                    $serviceSearchInput.val('');
+                    currentSearchQuery = '';
+                    toggleClearSearchState();
+                    applySearchFilter();
+                    $serviceSearchInput.trigger('focus');
+                });
+
+                function buildTitleKeywords(title) {
+                    return (title || '')
+                        .toLowerCase()
+                        .split(/[^a-z0-9]+/)
+                        .filter(Boolean);
+                }
+
+                function registerItemsForSearch(items, categoryKey) {
+                    if (!Array.isArray(items)) return;
+                    items.forEach(function(item) {
+                        const title = item.title || 'Untitled';
+                        const desc = item.desc || '';
+                        searchIndex.push({
+                            title,
+                            desc,
+                            image: item.image || defaultCardImage,
+                            category: categoryKey,
+                            badge: categoryLabelMap[categoryKey] || categoryKey,
+                            titleLower: title.toLowerCase(),
+                            descLower: desc.toLowerCase(),
+                            titleKeywords: buildTitleKeywords(title)
+                        });
+                    });
+                }
+
+                function computeMatchScore(item, normalizedQuery, rawQuery) {
+                    if (!normalizedQuery) return 0;
+                    let score = 0;
+
+                    if (item.titleLower === normalizedQuery) score = Math.max(score, 100);
+                    if (item.titleLower.startsWith(normalizedQuery)) score = Math.max(score, 90);
+                    if (item.titleKeywords.some(keyword => keyword.startsWith(normalizedQuery))) score = Math.max(score, 80);
+                    if (item.titleLower.includes(normalizedQuery)) score = Math.max(score, 70);
+
+                    if (rawQuery.length >= 3 && item.descLower.includes(normalizedQuery)) {
+                        score = Math.max(score, 30);
+                    }
+
+                    return score;
+                }
 
                 // Radio items data (title + description) - rendered with same .solution-item markup
                 const radioItems = [
@@ -1168,6 +1526,7 @@
                 ];
 
                 function renderRadioItems() {
+                    isGlobalSearchMode = false;
                     let html = '<div class="row justify-content-center">';
                     radioItems.forEach(function(item, idx) {
                         const num = (idx + 1).toString().padStart(2, '0');
@@ -1188,9 +1547,11 @@
                     });
                     html += '</div>';
                     $servicesContainer.html(html);
+                    applySearchFilter();
                 }
 
                 function renderDigitalItems() {
+                    isGlobalSearchMode = false;
                     // First show category filters
                     let html = '<div class="digital-categories mb-5"><h3 class="text-center mb-4">Choose a Digital Category</h3><div class="row justify-content-center">';
                     
@@ -1224,6 +1585,7 @@
                 }
 
                 function renderDigitalCategoryItems(category) {
+                    isGlobalSearchMode = false;
                     const filteredItems = digitalItems.filter(item => item.category === category);
                     let html = '<div class="mb-4"><button class="btn btn-secondary back-to-categories" onclick="renderDigitalItems()">← Back to Categories</button></div><div class="row justify-content-center">';
                     
@@ -1251,6 +1613,7 @@
                     });
                     html += '</div>';
                     $('#digital-platforms').html(html).show();
+                    applySearchFilter();
                     
                     // Add CSS animation dynamically
                     if (!$('#digital-animation-css').length) {
@@ -1277,6 +1640,7 @@
                 }
 
                 function renderOutdoorItems() {
+                    isGlobalSearchMode = false;
                     let html = '<div class="row justify-content-center">';
                     outdoorItems.forEach(function(item, idx) {
                         const num = (idx + 1).toString().padStart(2, '0');
@@ -1297,9 +1661,11 @@
                     });
                     html += '</div>';
                     $servicesContainer.html(html);
+                    applySearchFilter();
                 }
 
                 function renderTelevisionItems() {
+                    isGlobalSearchMode = false;
                     let html = '<div class="row justify-content-center">';
                     televisionItems.forEach(function(item, idx) {
                         const num = (idx + 1).toString().padStart(2, '0');
@@ -1360,6 +1726,7 @@
                 }
 
                 function renderMagazineItems() {
+                    isGlobalSearchMode = false;
                     let html = '<div class="row justify-content-center">';
                     magazineItems.forEach(function(item, idx) {
                         const num = (idx + 1).toString().padStart(2, '0');
@@ -1383,6 +1750,7 @@
                 }
 
                 function renderNewspaperItems() {
+                    isGlobalSearchMode = false;
                     // Show featured newspapers first with option to see complete list
                     let html = '<div class="row justify-content-center">';
                     
@@ -1619,6 +1987,7 @@
                 ];
 
                 function renderBtlItems() {
+                    isGlobalSearchMode = false;
                     let html = '<div class="row justify-content-center">';
                     btlItems.forEach(function(item, idx) {
                         const num = (idx + 1).toString().padStart(2, '0');
@@ -1642,6 +2011,7 @@
                 }
 
                 function renderCinemaItems() {
+                    isGlobalSearchMode = false;
                     let html = '<div class="row justify-content-center">';
                     cinemaItems.forEach(function(item, idx) {
                         const num = (idx + 1).toString().padStart(2, '0');
@@ -1684,7 +2054,20 @@
                     { title: 'Airport Lounge advertising', desc: 'Airport lounge advertising engages high-value flyers through exclusive branding inside premium waiting areas with long dwell time.', image: 'assets/images/services/airportlaunge.png' }
                 ];
 
+                // Build global search index for instant lookup even before a category is selected
+                registerItemsForSearch(radioItems, 'radio');
+                registerItemsForSearch(digitalItems, 'digital');
+                registerItemsForSearch(outdoorItems, 'outdoor');
+                registerItemsForSearch(televisionItems, 'television');
+                registerItemsForSearch(magazineItems, 'magazine');
+                registerItemsForSearch(newspaperItems, 'newspaper');
+                registerItemsForSearch(cinemaItems, 'cinema');
+                registerItemsForSearch(btlItems, 'btl');
+                registerItemsForSearch(airlineItems, 'airline');
+                registerItemsForSearch(airportItems, 'airport');
+
                 function renderAirportItems() {
+                    isGlobalSearchMode = false;
                     let html = '<div class="row justify-content-center">';
                     airportItems.forEach(function(item, idx) {
                         const num = (idx + 1).toString().padStart(2, '0');
@@ -1708,6 +2091,7 @@
                 }
 
                 function renderAirlineItems() {
+                    isGlobalSearchMode = false;
                     let html = '<div class="row justify-content-center">';
                     airlineItems.forEach(function(item, idx) {
                         const num = (idx + 1).toString().padStart(2, '0');
@@ -1812,6 +2196,7 @@
                     if (filterValue === 'all') {
                         // Show empty container instead of static cards
                         $servicesContainer.html('<div class="row justify-content-center"><div class="col-12 text-center"><p class="text-muted">Please select a service category to view available services.</p></div></div>');
+                        applySearchFilter();
                         return;
                     }
 
@@ -1825,7 +2210,11 @@
                             $(this).addClass('hidden');
                         }
                     });
+                    applySearchFilter();
                 });
+
+                toggleClearSearchState();
+                applySearchFilter();
             });
         </script>
         <script src="assets/js/bootstrap.bundle.min.js"></script>
