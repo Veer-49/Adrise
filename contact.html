@@ -48,6 +48,15 @@
             .loader-icon:nth-child(2) { animation-delay: 0.1s; }
             .loader-icon:nth-child(3) { animation-delay: 0.2s; }
             .loader-icon:nth-child(4) { animation-delay: 0.3s; }
+            
+            /* Privacy policy checkbox styling */
+            #agreeWithPrivacyPolicy {
+                border: 2px solid red !important;
+            }
+            #agreeWithPrivacyPolicy:checked {
+                border: 2px solid red !important;
+                background-color: red;
+            }
             .loader-icon:nth-child(5) { animation-delay: 0.4s; }
             .loader-icon:nth-child(6) { animation-delay: 0.5s; }
             .loader-icon:nth-child(7) { animation-delay: 0.6s; }
@@ -441,6 +450,7 @@
         <!-- JS Links (optimized loading) -->
         <script src="assets/js/jquery.min.js"></script>
         <script src="assets/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/scrollCue.min.js"></script>
         <script src="assets/js/custom.js"></script>
         
         <!-- Scroll performance optimization -->
@@ -526,11 +536,11 @@
                     }
                     
                     // Get form values
-                    const name = contactForm.querySelector('input[placeholder="Your name"]').value.trim();
-                    const email = contactForm.querySelector('input[placeholder="Your email"]').value.trim();
-                    const phone = contactForm.querySelector('input[placeholder="Your number"]').value.trim();
-                    const service = contactForm.querySelector('input[placeholder="Service option"]').value.trim();
-                    const message = contactForm.querySelector('select').value.trim();
+                    const name = contactForm.querySelector('#name').value.trim();
+                    const email = contactForm.querySelector('#email').value.trim();
+                    const phone = contactForm.querySelector('#number').value.trim();
+                    const service = contactForm.querySelector('#service').value.trim();
+                    const message = contactForm.querySelector('#budget').value.trim();
                     const privacyChecked = contactForm.querySelector('#agreeWithPrivacyPolicy').checked;
                     
                     // Validate form
