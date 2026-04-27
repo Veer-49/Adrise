@@ -8,6 +8,15 @@
         
         <!-- Inline Loader CSS - Loads First for Immediate Display -->
         <style>
+            /* Hide scrollbars */
+            body, html {
+                scrollbar-width: none; /* Firefox */
+                -ms-overflow-style: none; /* IE and Edge */
+            }
+            body::-webkit-scrollbar, html::-webkit-scrollbar {
+                display: none; /* Chrome, Safari, Opera */
+            }
+
             .page-loader {
                 position: fixed;
                 top: 0;
